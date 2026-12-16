@@ -1,5 +1,5 @@
 // Every orbit entry uses a detail from its own article, project or report.
-const projectNames={bunny:'Bunny Byte · 终端编程助手',scroll:'Scroll2Learn · 碎片成课',trace:'Trace · 代码智能体演示',field:'Field · 风场',study:'教育背景'};
+const projectNames={bunny:'Bunny Byte · 终端编程助手',scroll:'Scroll2Learn · 碎片成课',study:'教育背景'};
 const orbitItems={
   'agentmemory':['记忆的纠错','agentmemory-4.webp'],
   'harness':['策略生成','harness.png'],
@@ -11,11 +11,11 @@ const orbitItems={
   'scroll':['碎片成课','scroll.png'],
   'pace':['AI 研究','rsi-2.webp'],
   'evaluation':['评测归因','judge-design.svg'],
-  'trace':['Trace','trace.png'],
+  'dreaming':['Claude Dreaming','dreaming.svg'],
   'memory':['MemoryOS','f-memory1.webp'],
   'prune':['游戏编辑器','prune.webp'],
   'rsi':['递归自改进','rsi-process.svg'],
-  'field':['风场','field.png'],
+  'improver':['模型与 Harness','rsi-harness.svg'],
   'study':['电子科技大学','study.jpg'],
   'budget':['资源与评测','budget-2.webp'],
   'recursive':['改进器对照','rsi-scatter.webp']
@@ -24,7 +24,11 @@ const covers=Object.keys(orbitItems);
 const coverLabels=Object.fromEntries(covers.map(id=>[id,orbitItems[id][0]]));
 const coverTitles={...coverLabels,...projectNames};
 const coverTitle=id=>coverTitles[id];
-const assetPath=path=>window.packedFiles?.[path]||path;
-const coverFiles=new Set(['bunny.svg','harness.png','field.png','study.jpg','team.webp','prune.webp','scroll.png','trace.png']);
+const revisedAssets=new Set([
+  'assets/previews/orbit.webp','assets/previews/orbit-hd.webp',
+  'assets/figures/recursive-loop.svg','assets/figures/rsi-process.svg','assets/figures/rsi-stacked.svg'
+]);
+const assetPath=path=>window.packedFiles?.[path] || (revisedAssets.has(path)&&location.protocol!=='file:'?path+'?v=7':path);
+const coverFiles=new Set(['bunny.svg','harness.png','study.jpg','team.webp','prune.webp','scroll.png']);
 const figureURL=file=>assetPath((coverFiles.has(file)?'assets/covers/':'assets/figures/')+file);
 const coverURL=id=>figureURL(orbitItems[id][1]);

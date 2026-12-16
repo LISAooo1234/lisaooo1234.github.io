@@ -1,64 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="name desc">
-<title id="name">改进程序的两种去向</title><desc id="desc">对照固定改进程序与让新改进程序接手下轮的两种情形。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="figure-title figure-desc" viewBox="0 0 840 896" width="840" height="896">
+<title id="figure-title">从一次漏单到下一版复盘程序</title><desc id="figure-desc">模型保持不变。取数只拿到了 100 笔。验收端核对原始清单，提案端改写查错方法，独立选择器用新题比较，验证后由新版复盘程序分析下一次失败。</desc>
 <defs>
- <marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse"><path d="m1 1 9 5-9 5" fill="none" stroke="#06c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
- <filter id="paper" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#213e63" flood-opacity=".085"/></filter>
+<filter id="shade" x="-25%" width="150%" y="-40%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#234065" flood-opacity=".085"/></filter>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle fill="#7e94af" fill-opacity=".20" r="1.25" cx="12" cy="12"/></pattern>
+<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#475569"/><stop offset=".72" stop-color="#17202e"/><stop offset="1" stop-color="#283649"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#b2c1d4"/><stop offset=".47" stop-color="#ebf2ff"/><stop offset="1" stop-color="#a3b3c9"/></linearGradient>
+<linearGradient id="film" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f5fbff"/><stop offset="1" stop-color="#c3defd"/></linearGradient>
+<marker id="blue" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#0564cf" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="green" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#04785d" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="slate" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#49566a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ink" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#18202d" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ruby" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#b04d26" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>
 <style>
- text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
- text.mono{font-family:"SFMono-Regular",Consolas,monospace}
- .signal {opacity:0}
- :is(#s1:target ~ .stage,.stage.focus1) .p2,:is(#s1:target ~ .stage,.stage.focus1) .p3,:is(#s2:target ~ .stage,.stage.focus2) .p3{opacity:.18}
- :is(#s1:target ~ .stage,.stage.focus1) .signal.s1,:is(#s2:target ~ .stage,.stage.focus2) .signal.s2,:is(#s3:target ~ .stage,.stage.focus3) .signal.s3{opacity:1}
- @media(prefers-reduced-motion:no-preference){
-  .stage.focus1 .p1,.stage.focus2 .p2,.stage.focus3 .p3{animation:enter .58s cubic-bezier(.19,.74,.2,1) backwards}
-  .stage.focus1 .p1 .route,.stage.focus2 .p2 .route,.stage.focus3 .p3 .route{stroke-dasharray:1;animation:trace 1.15s ease-in-out both}
-  .stage.focus1 .p1 .pop,.stage.focus2 .p2 .pop,.stage.focus3 .p3 .pop{animation:rise .6s .44s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes enter{from{opacity:.35}to{opacity:1}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.01em}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.025em}
+.on,.next-version{opacity:0}
+:is(#s3:target ~ .stage,.stage.focus3) .next-version{opacity:1}
+:is(#s3:target ~ .stage,.stage.focus3) .active-version{opacity:0}
+.stage .phase{transition:opacity .35s}
+:is(#s1:target ~ .stage,.stage.focus1) :is(.p2,.p3),:is(#s2:target ~ .stage,.stage.focus2) .p3{opacity:.23}
+:is(#s1:target ~ .stage,.stage.focus1) .on.s1,:is(#s2:target ~ .stage,.stage.focus2) .on.s2,:is(#s3:target ~ .stage,.stage.focus3) .on.s3{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .focus1 .p1 .draw,.focus2 .p2 .draw,.focus3 .p3 .draw{animation:draw .84s .08s ease-in-out both;stroke-dasharray:1}
+  .focus1 .p1 .rise,.focus2 .p2 .rise,.focus3 .p3 .rise{animation:rise .6s .22s cubic-bezier(.22,.76,.26,1) both}
+  .focus1 .p1 .ink,.focus2 .p2 .ink,.focus3 .p3 .ink{animation:ink .7s .08s ease-out both;transform-box:fill-box;transform-origin:left}
+  .focus3 .next-version{animation:appear .4s .95s ease-out both}
+  .focus3 .active-version{animation:disappear .35s .8s ease-out both}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+  @keyframes disappear{from{opacity:1}to{opacity:0}}
+  .focus3 .p3 .flow{animation:travel 1.5s linear 2}
+  @keyframes travel{to{stroke-dashoffset:-72}}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
- }
+  @keyframes ink{from{opacity:.2;transform:scaleX(.08)}to{opacity:1;transform:scaleX(1)}}
+}
 </style>
 <g id="s1"/><g id="s2"/><g id="s3"/>
 <g class="stage">
-<rect x="0" y="0" width="960" height="600" rx="0" fill="#eef1f6" stroke="none" stroke-width="2" />
-<g class="p1">
-<text x="58" y="75" font-weight="600" font-size="35" fill="#1d1d1f" text-anchor="start">固定改进者</text>
-<text x="895" y="73" font-weight="500" font-size="27" fill="#525761" text-anchor="end">只更新任务程序</text>
-<rect x="56" y="109" width="324" height="110" rx="20" fill="#fff" stroke="#d5dae0" stroke-width="2" filter="url(#paper)"/>
-<text x="218" y="177" font-weight="570" font-size="35" fill="#1d1d1f" text-anchor="middle">原改进程序</text>
-<path d="M385 164H571" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
-<text x="477" y="146" font-weight="500" font-size="26" fill="#06c" text-anchor="middle">改写</text>
-<g class="pop">
-<rect x="580" y="109" width="324" height="110" rx="20" fill="#fff" stroke="#d5dae0" stroke-width="2" />
-<text x="742" y="177" font-weight="570" font-size="35" fill="#1d1d1f" text-anchor="middle">任务程序</text>
+<rect x="0" y="0" width="840" height="896" rx="0" fill="#f4f7fb" stroke="none" stroke-width="2" />
+<rect x="0" y="0" width="840" height="896" rx="0" fill="url(#grid)" stroke="none" stroke-width="2" />
+<g class="phase p1" >
+<rect x="46" y="33" width="676" height="100" rx="17" fill="#ffffff" stroke="#99bde7" stroke-width="2" filter="url(#shade)"/>
+<g class="active-version" >
+<text x="75" y="75" font-size="31" fill="#18202d" font-weight="650" text-anchor="start">当前复盘程序</text>
+<text x="75" y="111" font-size="25" fill="#49566a" font-weight="500" text-anchor="start">v1 只检查请求是否报错</text>
 </g>
-<g class="signal s1">
-<rect x="56" y="109" width="324" height="110" rx="20" fill="none" stroke="#06c" stroke-width="2" />
+<g class="next-version" >
+<text x="75" y="75" font-size="31" fill="#0564cf" font-weight="650" text-anchor="start">复盘程序 v2 已接手</text>
+<text x="75" y="111" font-size="25" fill="#49566a" font-weight="500" text-anchor="start">下次先找完整性证据</text>
+</g>
+<rect x="529" y="81" width="26" height="19" rx="4" fill="#49566a" stroke="none" stroke-width="2" />
+<path d="M534 81v-5a8 8 0 0 1 16 0v5" stroke="#49566a" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="542" cy="89" r="2.5" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<path d="M542 90v4" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="571" y="94" font-size="26" fill="#49566a" font-weight="520" text-anchor="start">模型冻结</text>
+<path d="M384 134v44" stroke="#49566a" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#slate)"/>
+<rect x="46" y="183" width="676" height="157" rx="17" fill="#1b2535" stroke="none" stroke-width="2" />
+<circle cx="77" cy="216" r="6" fill="#76adff" stroke="none" stroke-width="1.8"/>
+<text x="97" y="225" font-size="23" fill="#c2d6ef" font-weight="500" text-anchor="start">TRACE   /   退货清单</text>
+<text x="693" y="225" font-size="22" fill="#b6c7dc" font-weight="460" text-anchor="end">示例</text>
+<text x="75" y="270" font-size="28" fill="#97dfc7" font-weight="560" text-anchor="start" class="mono">HTTP 200</text>
+<text x="260" y="270" font-size="26" fill="#ffffff" font-weight="500" text-anchor="start">返回 100 笔</text>
+<text x="75" y="315" font-size="28" fill="#f4c68d" font-weight="550" text-anchor="start" class="mono">next = p2</text>
+<text x="260" y="315" font-size="26" fill="#ffdeb1" font-weight="500" text-anchor="start">仍有下一页</text>
+<rect x="499" y="255" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="531" y="255" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="563" y="255" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="595" y="255" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="627" y="255" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="659" y="255" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="499" y="287" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="531" y="287" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="563" y="287" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="595" y="287" width="22" height="22" rx="4" fill="#85baff" stroke="none" stroke-width="2" />
+<rect x="627" y="287" width="22" height="22" rx="4" fill="none" stroke="#ffcca1" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="659" y="287" width="22" height="22" rx="4" fill="none" stroke="#ffcca1" stroke-width="2" stroke-dasharray="4 4"/>
+</g>
+<g class="phase p2" >
+<path d="M384 341v13q0 12-12 12H215q-12 0-12 12v18" stroke="#04785d" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#green)"/>
+<path d="M384 341v13q0 12 12 12h158q12 0 12 12v18" stroke="#0564cf" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#blue)"/>
+<g class="rise" >
+<rect x="46" y="400" width="315" height="173" rx="16" fill="#ffffff" stroke="#9ccfb9" stroke-width="2" filter="url(#shade)"/>
+<text x="70" y="440" font-size="25" fill="#04785d" font-weight="610" text-anchor="start" class="mono">Verifier</text>
+<text x="70" y="484" font-size="28" fill="#18202d" font-weight="610" text-anchor="start">独立清单 120 笔</text>
+<text x="70" y="536" font-size="25" fill="#04785d" font-weight="550" text-anchor="start">实收 100，缺 20 笔</text>
+<rect x="406" y="400" width="316" height="173" rx="16" fill="#ffffff" stroke="#9bbfe9" stroke-width="2" filter="url(#shade)"/>
+<text x="430" y="440" font-size="25" fill="#0564cf" font-weight="610" text-anchor="start" class="mono">Proposer</text>
+<text x="430" y="484" font-size="29" fill="#18202d" font-weight="610" text-anchor="start">改复盘清单</text>
+<text x="430" y="523" font-size="24" fill="#49566a" font-weight="500" text-anchor="start">新增检查</text>
+<text x="430" y="554" font-size="25" fill="#0564cf" font-weight="550" text-anchor="start">数据是否读完？</text>
 </g>
 </g>
-<path d="M56 259H904" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#d0d6df" stroke-width="2" />
-<g class="p2">
-<text x="58" y="322" font-weight="600" font-size="35" fill="#1d1d1f" text-anchor="start">改进者也能换代</text>
-<text x="900" y="320" font-weight="500" font-size="27" fill="#525761" text-anchor="end">先验收，再接手</text>
-<rect x="56" y="351" width="324" height="110" rx="20" fill="#fff" stroke="#d5dae0" stroke-width="2" filter="url(#paper)"/>
-<text x="218" y="419" font-weight="570" font-size="35" fill="#1d1d1f" text-anchor="middle">原改进程序</text>
-<path d="M385 406H571" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
-<text x="477" y="388" font-weight="500" font-size="26" fill="#06c" text-anchor="middle">改写</text>
-<g class="pop">
-<rect x="580" y="351" width="324" height="110" rx="20" fill="#1267c2" stroke="none" stroke-width="2" />
-<text x="742" y="419" font-weight="580" font-size="34" fill="#fff" text-anchor="middle">新版改进程序</text>
+<g class="phase p3" >
+<path d="M204 574v46" stroke="#04785d" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#green)"/>
+<path d="M565 574v46" stroke="#0564cf" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#blue)"/>
+<g class="rise" >
+<rect x="46" y="626" width="676" height="151" rx="18" fill="#ffffff" stroke="#ccd6e2" stroke-width="2" filter="url(#shade)"/>
+<text x="73" y="668" font-size="25" fill="#0564cf" font-weight="610" text-anchor="start" class="mono">Selector</text>
+<text x="227" y="668" font-size="25" fill="#49566a" font-weight="520" text-anchor="start">同预算，换一批未见任务</text>
+<path d="M73 692H694" stroke="#ccd6e2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="92" cy="733" r="16" fill="#04785d" stroke="none" stroke-width="1.8"/>
+<path d="M84.16 733l5.44 5.44 10.56 -11.2" stroke="#ffffff" stroke-width="2.72" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="121" y="743" font-size="29" fill="#18202d" font-weight="600" text-anchor="start">通过才启用 v2，否则保留 v1</text>
 </g>
-<g class="signal s2">
-<rect x="56" y="351" width="324" height="110" rx="20" fill="none" stroke="#06c" stroke-width="2" />
+<path d="M724 704H765Q794 704 794 675V112Q794 83 765 83H728" stroke="#0564cf" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#blue)"/>
+<path d="M794 670V128" stroke="#92cbff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" class="flow" stroke-dasharray="4 32"/>
+<g class="rise" >
+<rect x="768" y="233" width="52" height="343" rx="10" fill="#f4f7fb" stroke="none" stroke-width="2" />
+<text x="794" y="272" font-size="29" fill="#0564cf" font-weight="600" text-anchor="middle">新</text>
+<text x="794" y="312" font-size="29" fill="#0564cf" font-weight="600" text-anchor="middle">版</text>
+<text x="794" y="352" font-size="29" fill="#0564cf" font-weight="600" text-anchor="middle">接</text>
+<text x="794" y="392" font-size="29" fill="#0564cf" font-weight="600" text-anchor="middle">手</text>
+<text x="794" y="432" font-size="29" fill="#0564cf" font-weight="600" text-anchor="middle">下</text>
+<text x="794" y="472" font-size="29" fill="#0564cf" font-weight="600" text-anchor="middle">轮</text>
+<text x="794" y="512" font-size="29" fill="#0564cf" font-weight="600" text-anchor="middle">复</text>
+<text x="794" y="552" font-size="29" fill="#0564cf" font-weight="600" text-anchor="middle">盘</text>
 </g>
-</g>
-<g class="p3">
-<path d="M742 465V505Q742 538 709 538H250Q218 538 218 505V466" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
-<g class="pop">
-<rect x="319" y="508" width="322" height="58" rx="0" fill="#eef1f6" stroke="none" stroke-width="2" />
-<text x="480" y="549" font-weight="580" font-size="34" fill="#06c" text-anchor="middle">接手下一轮修改</text>
-</g>
+<text x="46" y="842" font-size="24" fill="#49566a" font-weight="550" text-anchor="start">任务修补</text>
+<text x="180" y="842" font-size="24" fill="#18202d" font-weight="520" text-anchor="start">让工具翻页</text>
+<path d="M349 819V850" stroke="#ccd6e2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="383" y="842" font-size="24" fill="#0564cf" font-weight="600" text-anchor="start">方法换代</text>
+<text x="516" y="842" font-size="24" fill="#18202d" font-weight="550" text-anchor="start">让助手主动查漏</text>
 </g>
 </g>
 </svg>

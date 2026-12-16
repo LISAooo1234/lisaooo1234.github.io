@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>朱鲁悦 Luyue Zhu — AI & Creative Coding</title>
+  <title>朱鲁悦 Luyue Zhu — AI Agent 研发与评测</title>
   <meta name="description" content="朱鲁悦的个人网站。百度反作弊团队实习记录、开源项目 Bunny Byte 和 Scroll2Learn，以及关于智能体的阅读笔记。">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/mark.svg">
@@ -17,17 +17,17 @@
       preview.rel = 'preload';
       preview.as = 'image';
       preview.fetchPriority = 'high';
-      preview.href = 'assets/previews/orbit.webp';
+      preview.href = 'assets/previews/orbit.webp?v=7';
       document.head.append(preview);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="writing.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="writing.js?v=7" defer></script>
   <script src="orbit.js?v=2" defer></script>
-  <script src="cases.js?v=6" fetchpriority="low" defer></script>
-  <script src="essays.js?v=6" fetchpriority="low" defer></script>
-  <script src="app.js?v=3" defer></script>
-  <script src="reader.js?v=6" defer></script>
+  <script src="cases.js?v=7" fetchpriority="low" defer></script>
+  <script src="essays.js?v=7" fetchpriority="low" defer></script>
+  <script src="app.js?v=7" defer></script>
+  <script src="reader.js?v=7" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -156,14 +156,15 @@
         <article id="rsi" class="rsi-feature">
           <div class="rsi-lead reveal">
             <p class="folio">项目二专题 <span></span> RSI 方案设计</p>
-            <h3>让复盘助手改进<br>自己的查错方法</h3>
-            <p>园区培训时，很多员工共用同一个网络出口。总请求量很高，每个人却只登录了一两次。只给这个园区加个例外，下一次遇到共用设备，还会犯同样的错。</p>
-            <p>在这套方案里，助手可以修改自己的检查步骤。通过独立测试后，<strong>新版助手接手下一轮复盘</strong>，再拿遇到的新问题检验、修订这套方法。</p>
+            <h3>同样 100 次登录，<br>为什么会误拦？</h3>
+            <p>培训时，100 个员工共用一个网络出口，每人登录一次。另一种情况是同一个账号登录了 100 次。只看出口总量，助手分不清两者。</p>
+            <p>我设计了一套递归自改进（RSI）方案。复盘助手先找出误判的原因，再修改自己的检查清单。<strong>新方法通过独立验收后，由新版助手接手下一次复盘。</strong></p>
             <div class="case-links"><button class="pill" data-design="rsi">读完整设计 <svg><use href="#external"/></svg></button><button class="expand-loop">放大流程图 <svg><use href="#external"/></svg></button></div>
+            <button class="rsi-deeper" data-panel="improver">延伸阅读<span>模型权重没动，算不算 RSI？</span><svg><use href="#external"/></svg></button>
           </div>
           <figure class="loop-figure reveal">
-            <button class="diagram-link expand-loop" aria-label="放大查看 RSI 循环"><img class="wide-loop" width="1320" height="804" decoding="async" loading="lazy" src="assets/figures/rsi-process.svg" alt="从误判到复盘、独立验证与更新，再由新版助手复盘下一次误判。"><img class="phone-loop" width="705" height="1480" decoding="async" loading="lazy" src="assets/figures/rsi-stacked.svg" alt="策略评测中的三轮改进"></button>
-            <figcaption>三轮案例推演。橙色箭头表示，经过验证的复盘方法重新参与下一轮查错。</figcaption>
+            <button class="diagram-link expand-loop" aria-label="放大查看 RSI 循环"><img class="wide-loop" width="1040" height="786" decoding="async" loading="lazy" src="assets/figures/rsi-process.svg?v=7" alt="从误判到复盘、独立验证与更新，再由新版助手复盘下一次误判。"><img class="phone-loop" width="960" height="1628" decoding="async" loading="lazy" src="assets/figures/rsi-stacked.svg?v=7" alt="从共享出口误判，到修改复盘清单、独立验收，再由新版查下一次误判。"></button>
+            <figcaption>案例推演。蓝色箭头指向下一轮的复盘程序。沿箭头回来时，检查清单已经换了版本。</figcaption>
           </figure>
         </article>
       </div>
@@ -214,33 +215,6 @@
           </span>
           <span class="project-title"><strong>Scroll2Learn <span>/</span> 碎片成课</strong><svg><use href="#external"/></svg></span>
           <span class="description">把收藏的抖音知识视频、小红书笔记，整理成有图解和自测的离线学习页。</span>
-        </button>
-      </div>
-      <div class="lab-title reveal"><h3>交互实验</h3><span>点开就能试</span></div>
-      <div class="projects lab">
-        <button data-panel="trace" class="project reveal">
-          <span class="poster trace">
-            <span class="poster-id">03 / CODE WALKTHROUGH</span>
-            <span class="console">
-              <span class="console-head"><i></i><i></i><i></i>Trace</span>
-              <span class="console-line"><b>›</b> 给收藏按钮加上心跳动效</span>
-              <span class="console-line">✓ &nbsp; read &nbsp;·&nbsp; HeartButton.css</span>
-              <span class="console-line">✓ &nbsp; edit &nbsp;·&nbsp; 4 lines</span>
-              <span class="console-line pending">⏵ &nbsp; waiting for review<span class="cursor"></span></span>
-            </span>
-            <span class="poster-action">运行 Demo <svg><use href="#external"/></svg></span>
-          </span>
-          <span class="project-title"><strong>Trace <span>/</span> 代码智能体</strong><svg><use href="#external"/></svg></span>
-          <span class="description">跟着一次动效迭代，看智能体读文件、改代码、验证结果。</span>
-        </button>
-        <button data-panel="field" class="project reveal">
-          <span class="poster field">
-            <canvas aria-hidden="true"></canvas>
-            <span class="poster-id">04 / CREATIVE CODING</span>
-            <span class="poster-action">运行 Demo <svg><use href="#external"/></svg></span>
-          </span>
-          <span class="project-title"><strong>Field <span>/</span> 风场</strong><svg><use href="#external"/></svg></span>
-          <span class="description">移动指尖，改变一片风的方向。把喜欢的瞬间存下来。</span>
         </button>
       </div>
     </section>

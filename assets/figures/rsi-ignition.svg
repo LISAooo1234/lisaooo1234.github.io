@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="figure-title figure-desc" viewBox="0 0 960 690" width="960" height="690">
+<title id="figure-title">AIDE² 的改进者对照实验</title><desc id="figure-desc">两边都从 AIDE47 开始，分别由原版外层和晋升的 AIDE47 负责继续改进，单组 3 个随机种子，各跑 50 步，终点平均分相近。</desc>
+<defs>
+<filter id="shade" x="-25%" width="150%" y="-40%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#234065" flood-opacity=".085"/></filter>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle fill="#7e94af" fill-opacity=".20" r="1.25" cx="12" cy="12"/></pattern>
+<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#475569"/><stop offset=".72" stop-color="#17202e"/><stop offset="1" stop-color="#283649"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#b2c1d4"/><stop offset=".47" stop-color="#ebf2ff"/><stop offset="1" stop-color="#a3b3c9"/></linearGradient>
+<linearGradient id="film" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f5fbff"/><stop offset="1" stop-color="#c3defd"/></linearGradient>
+<marker id="blue" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#0564cf" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="green" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#04785d" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="slate" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#49566a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ink" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#18202d" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ruby" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#b04d26" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.01em}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.025em}
+.on,.next-version{opacity:0}
+:is(#s3:target ~ .stage,.stage.focus3) .next-version{opacity:1}
+:is(#s3:target ~ .stage,.stage.focus3) .active-version{opacity:0}
+.stage .phase{transition:opacity .35s}
+:is(#s1:target ~ .stage,.stage.focus1) :is(.p2,.p3),:is(#s2:target ~ .stage,.stage.focus2) .p3{opacity:.23}
+:is(#s1:target ~ .stage,.stage.focus1) .on.s1,:is(#s2:target ~ .stage,.stage.focus2) .on.s2,:is(#s3:target ~ .stage,.stage.focus3) .on.s3{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .focus1 .p1 .draw,.focus2 .p2 .draw,.focus3 .p3 .draw{animation:draw .84s .08s ease-in-out both;stroke-dasharray:1}
+  .focus1 .p1 .rise,.focus2 .p2 .rise,.focus3 .p3 .rise{animation:rise .6s .22s cubic-bezier(.22,.76,.26,1) both}
+  .focus1 .p1 .ink,.focus2 .p2 .ink,.focus3 .p3 .ink{animation:ink .7s .08s ease-out both;transform-box:fill-box;transform-origin:left}
+  .focus3 .next-version{animation:appear .4s .95s ease-out both}
+  .focus3 .active-version{animation:disappear .35s .8s ease-out both}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+  @keyframes disappear{from{opacity:1}to{opacity:0}}
+  .focus3 .p3 .flow{animation:travel 1.5s linear 2}
+  @keyframes travel{to{stroke-dashoffset:-72}}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes ink{from{opacity:.2;transform:scaleX(.08)}to{opacity:1;transform:scaleX(1)}}
+}
+</style>
+<g id="s1"/><g id="s2"/><g id="s3"/>
+<g class="stage">
+<rect x="0" y="0" width="960" height="690" rx="0" fill="#f4f6f9" stroke="none" stroke-width="2" />
+<g class="phase p1" >
+<text x="480" y="61" font-size="39" fill="#18202d" font-weight="620" text-anchor="middle">给两位改进者同一份起点</text>
+<rect x="272" y="94" width="416" height="85" rx="18" fill="#202b3d" stroke="none" stroke-width="2" />
+<text x="480" y="148" font-size="34" fill="#ffffff" font-weight="570" text-anchor="middle">内层起点   AIDE47</text>
+<path d="M480 181V203Q480 216 465 216H265Q247 216 247 236V260" stroke="#49566a" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#slate)"/>
+<path d="M480 181V203Q480 216 495 216H696Q714 216 714 236V260" stroke="#0564cf" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#blue)"/>
+</g>
+<g class="phase p2" >
+<g class="rise" >
+<rect x="48" y="268" width="398" height="115" rx="17" fill="#ffffff" stroke="#ccd6e2" stroke-width="2" filter="url(#shade)"/>
+<text x="247" y="309" font-size="26" fill="#49566a" font-weight="480" text-anchor="middle">人设计的改进程序</text>
+<text x="247" y="355" font-size="36" fill="#18202d" font-weight="600" text-anchor="middle" class="mono">AIDEhuman</text>
+<rect x="515" y="268" width="398" height="115" rx="17" fill="#eff5fe" stroke="#a7c7f0" stroke-width="2" filter="url(#shade)"/>
+<text x="714" y="309" font-size="26" fill="#0564cf" font-weight="520" text-anchor="middle">新版接手改进</text>
+<text x="714" y="355" font-size="36" fill="#0564cf" font-weight="640" text-anchor="middle" class="mono">AIDE47</text>
+</g>
+<text x="480" y="448" font-size="29" fill="#49566a" font-weight="500" text-anchor="middle">两组各跑 3 次，每次 50 步</text>
+</g>
+<g class="phase p3" >
+<g class="rise" >
+<text x="247" y="545" font-size="72" fill="#18202d" font-weight="550" text-anchor="middle">0.782</text>
+<text x="714" y="545" font-size="72" fill="#0564cf" font-weight="550" text-anchor="middle">0.780</text>
+<text x="480" y="533" font-size="25" fill="#49566a" font-weight="530" text-anchor="middle">终点均分</text>
+<path d="M51 583H909" stroke="#ccd6e2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="480" y="643" font-size="32" fill="#18202d" font-weight="550" text-anchor="middle">终点接近，三次重复不足以判断谁改得快</text>
+</g>
+</g>
+</g>
+</svg>

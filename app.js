@@ -41,7 +41,7 @@ $('.close',detail).onclick=()=>detail.close();
 detail.addEventListener('close',()=>{
   $('.panel-body').replaceChildren();
   endReading();
-  choose(-1);onScroll();refreshPoster();
+  choose(-1);onScroll();
 });
 detail.addEventListener('click',e=>{
   if(e.target!==detail)return;
@@ -80,14 +80,6 @@ const pages={
       ['看一份成品','Docker 镜像与容器','下面是我放在仓库里的教学样例，依据 Docker 官方文档整理。沿着图找出 Linux 内核在哪里，然后试试文末自测。']
     ],
     demo:'docker'
-  },
-  trace:{
-    section:'03 / INTERACTIVE DEMO',title:'Trace · 代码智能体',lead:'这是一次模拟运行。点「下一步」，跟着智能体给收藏按钮加上心跳动效。',demo:'trace',
-    rows:[['从哪里开始','','当一个智能体说「改好了」，我想先看看它动过哪些文件。这里把一次修改拆成读取、写入、预览和验证四步，每一步都留下可以回看的证据。'],['试试看','','切到「对比预览」，点一下红心。再回到上一步，看看新增的几行样式怎样改变了这次点击。']]
-  },
-  field:{
-    section:'04 / INTERACTIVE DEMO',title:'Field · 风场',lead:'在画布上划过，给风一个方向。切换模式和颜色，暂停后可以把这一帧保存为图片。',demo:'field',
-    rows:[['一个小问题','','只用短线，怎样让人看到风？我把画面拆成许多互相靠近的点，每个点只决定一根线的方向。邻近的线一起偏转，眼睛就会把它们连成一股风。'],['试试看','','把指尖放在同一个地方，再缓缓移动。试试涟漪和漩涡，看看同一个动作怎样画出不同的轨迹。']]
   },
   talk:{
     section:'Q & A / LUYUE',title:'实习问答',lead:'一些面试中被问到的问题，以及我对这些设计的思考。',
@@ -136,12 +128,6 @@ function openPanel(id,restoring=false){
     link.textContent='看 Docker 学习页 ↓';
     link.onclick=()=>$('.lesson-head',body).scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
     $('.project-actions').append(link);
-  }
-  if (p.demo && id!=='scroll') {
-    const demo=document.createElement('iframe');
-    demo.title=p.title+'演示';
-    demo.src='demos/'+p.demo+'.html';
-    body.append(demo);
   }
   if (p.rows) {
     const rows=p.rows.map(([a,b,c,d])=>'<article><h3>'+a+(d?'<b>'+d+'</b>':'')+'</h3><p>'+(b?'<b>'+b+'</b>':'')+c+'</p></article>');
@@ -251,48 +237,6 @@ orbit.addEventListener('pointerover',e=>{
   const i=targetIndex(e);
   if(i!==-1&&sound.getAttribute('aria-pressed')==='true'&&!drag)chime([587,659,740,880,987][i%5],.032,.8);
 });
-
-// Small live preview for the Field project. Only draw when it's on screen.
-const poster = $('.field canvas'), pen = poster.getContext('2d');
-let fieldActive=false, fieldHover=0, fieldRAF, px=.5,py=.5;
-function paint(now){
-  const w=poster.clientWidth,h=poster.clientHeight;
-  if(!w || !h) return;
-  const scale=Math.min(2,window.devicePixelRatio||1);
-  if(poster.width!==Math.round(w*scale)||poster.height!==Math.round(h*scale)){
-    poster.width=Math.round(w*scale);poster.height=Math.round(h*scale);
-    pen.setTransform(scale,0,0,scale,0,0);
-  }
-  pen.clearRect(0,0,w,h);
-  const t=motion.matches?0:now*.0005;
-  const space=w/47;
-  pen.lineWidth=Math.max(1.3,space*.157);pen.lineCap='round';
-  for(let j=0;j<=h/space+1;j++){
-    for(let i=0;i<=48;i++){
-      const x=i*space,y=j*space;
-
-      let a = Math.sin(i*.123+t)*1.75+Math.cos(j*.175+i*.05-t)*1.14;
-      const d=Math.hypot(x/w-px,y/h-py);
-      a+=fieldHover*Math.exp(-9*d)*3;
-      const dx=space*.395*Math.cos(a),dy=space*.395*Math.sin(a);
-      pen.strokeStyle=(i*67+j*37)%113===0?'#fc5a29':'hsl('+(222+Math.cos(a)*12)+' 76% '+(52+Math.sin(a)*14)+'%)';
-      pen.beginPath();pen.moveTo(x-dx,y-dy);pen.lineTo(x+dx,y+dy);pen.stroke();
-    }
-  }
-  if(fieldActive&&!motion.matches&&!document.querySelector('dialog[open]'))fieldRAF=requestAnimationFrame(paint);
-}
-poster.onpointermove=e=>{
-  const b=poster.getBoundingClientRect();fieldHover=1;
-  px=(e.clientX-b.left)/b.width;py=(e.clientY-b.top)/b.height;
-};
-poster.onpointerleave=()=>fieldHover=0;
-function refreshPoster(){
-  cancelAnimationFrame(fieldRAF);
-  if(fieldActive) fieldRAF=requestAnimationFrame(paint);
-}
-new IntersectionObserver(([entry])=>{fieldActive=entry.isIntersecting;refreshPoster()}).observe(poster);
-motion.addEventListener('change',refreshPoster);
-window.addEventListener('resize',refreshPoster);
 
 // Portfolio illustrations show the mechanism locally and never call a live agent.
 function mountShots(body){

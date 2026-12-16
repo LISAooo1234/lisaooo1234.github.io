@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="figure-title figure-desc" viewBox="0 0 960 600" width="960" height="600">
+<title id="figure-title">同一个模型，三种改动权限</title><desc id="figure-desc">冻结模型参数，允许提出工具、提示词和记忆策略的补丁。把验收用例和执行证据交给独立评测端。</desc>
+<defs>
+<filter id="shade" x="-25%" width="150%" y="-40%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#234065" flood-opacity=".085"/></filter>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle fill="#7e94af" fill-opacity=".20" r="1.25" cx="12" cy="12"/></pattern>
+<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#475569"/><stop offset=".72" stop-color="#17202e"/><stop offset="1" stop-color="#283649"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#b2c1d4"/><stop offset=".47" stop-color="#ebf2ff"/><stop offset="1" stop-color="#a3b3c9"/></linearGradient>
+<linearGradient id="film" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f5fbff"/><stop offset="1" stop-color="#c3defd"/></linearGradient>
+<marker id="blue" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#0564cf" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="green" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#04785d" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="slate" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#49566a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ink" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#18202d" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ruby" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#b04d26" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.01em}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.025em}
+.on,.next-version{opacity:0}
+:is(#s3:target ~ .stage,.stage.focus3) .next-version{opacity:1}
+:is(#s3:target ~ .stage,.stage.focus3) .active-version{opacity:0}
+.stage .phase{transition:opacity .35s}
+:is(#s1:target ~ .stage,.stage.focus1) :is(.p2,.p3),:is(#s2:target ~ .stage,.stage.focus2) .p3{opacity:.23}
+:is(#s1:target ~ .stage,.stage.focus1) .on.s1,:is(#s2:target ~ .stage,.stage.focus2) .on.s2,:is(#s3:target ~ .stage,.stage.focus3) .on.s3{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .focus1 .p1 .draw,.focus2 .p2 .draw,.focus3 .p3 .draw{animation:draw .84s .08s ease-in-out both;stroke-dasharray:1}
+  .focus1 .p1 .rise,.focus2 .p2 .rise,.focus3 .p3 .rise{animation:rise .6s .22s cubic-bezier(.22,.76,.26,1) both}
+  .focus1 .p1 .ink,.focus2 .p2 .ink,.focus3 .p3 .ink{animation:ink .7s .08s ease-out both;transform-box:fill-box;transform-origin:left}
+  .focus3 .next-version{animation:appear .4s .95s ease-out both}
+  .focus3 .active-version{animation:disappear .35s .8s ease-out both}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+  @keyframes disappear{from{opacity:1}to{opacity:0}}
+  .focus3 .p3 .flow{animation:travel 1.5s linear 2}
+  @keyframes travel{to{stroke-dashoffset:-72}}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes ink{from{opacity:.2;transform:scaleX(.08)}to{opacity:1;transform:scaleX(1)}}
+}
+</style>
+<g id="s1"/><g id="s2"/><g id="s3"/>
+<g class="stage">
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#f3f6fa" stroke="none" stroke-width="2" />
+<rect x="0" y="0" width="520" height="600" rx="0" fill="url(#grid)" stroke="none" stroke-width="2" />
+<path d="M74 130V469" stroke="#a7bbd1" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 9"/>
+<path d="M254 130V469" stroke="#a7bbd1" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 9"/>
+<path d="M434 130V469" stroke="#a7bbd1" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 9"/>
+<g class="phase p3" >
+<g class="rise" >
+<path d="M60 471v10q0 6 10 11l163 78q21 10 42 0l163-78q10-5 10-11v-10" stroke="#6bb69a" stroke-width="2" fill="#a6d5c0" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M70 462l163-78q21-10 42 0l163 78q20 10 0 20L275 560q-21 10-42 0L70 482q-20-10 0-20Z" stroke="#6bb69a" stroke-width="2.6" fill="#eaf6f1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M150 457l18 1 5-14" stroke="#04785d" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M191 450l81-39" stroke="#6cae99" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M203 482l18 1 5-14" stroke="#04785d" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M244 475l81-39" stroke="#6cae99" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M256 507l18 1 5-14" stroke="#04785d" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M297 500l81-39" stroke="#6cae99" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M437 472H535" stroke="#04785d" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1"/>
+<circle cx="437" cy="472" r="5" fill="#04785d" stroke="none" stroke-width="1.8"/>
+<circle cx="561" cy="435" r="6" fill="#04785d" stroke="none" stroke-width="1.8"/>
+<text x="582" y="445" font-size="35" fill="#18202d" font-weight="620" text-anchor="start">独立验收</text>
+<text x="558" y="495" font-size="27" fill="#49566a" font-weight="450" text-anchor="start">对照原始记录</text>
+<text x="558" y="532" font-size="27" fill="#49566a" font-weight="450" text-anchor="start">单独保管测试和判据</text>
+</g>
+<g class="phase p1" >
+<g class="rise" >
+<path d="M60 288v23q0 6 10 11l163 78q21 10 42 0l163-78q10-5 10-11v-23" stroke="#0f1827" stroke-width="2" fill="#101928" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M70 279l163-78q21-10 42 0l163 78q20 10 0 20L275 377q-21 10-42 0L70 299q-20-10 0-20Z" stroke="#0f1827" stroke-width="2.6" fill="url(#chip)" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M94 324v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M414 324v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M106.9 330.2v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M401.1 330.2v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M119.8 336.4v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M388.2 336.4v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M132.7 342.6v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M375.3 342.6v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M145.6 348.8v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M362.4 348.8v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M158.5 355v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M349.5 355v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M171.4 361.2v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M336.6 361.2v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M184.3 367.4v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M323.7 367.4v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M197.2 373.6v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M310.8 373.6v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M210.10000000000002 379.8v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M297.9 379.8v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M223 386v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M285 386v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M235.9 392.2v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M272.1 392.2v9" stroke="#abc1da" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M128 288l126-60 126 60-126 60Z" stroke="#65788f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="254" y="301" font-size="44" fill="#ffffff" font-weight="630" text-anchor="middle" class="mono">LLM</text>
+</g>
+<path d="M437 289H535" stroke="#18202d" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1"/>
+<circle cx="437" cy="289" r="5" fill="#18202d" stroke="none" stroke-width="1.8"/>
+<circle cx="561" cy="252" r="6" fill="#18202d" stroke="none" stroke-width="1.8"/>
+<text x="582" y="262" font-size="35" fill="#18202d" font-weight="620" text-anchor="start">模型权重</text>
+<text x="558" y="312" font-size="27" fill="#49566a" font-weight="450" text-anchor="start">全程固定同一模型</text>
+<text x="558" y="349" font-size="27" fill="#49566a" font-weight="450" text-anchor="start">不做参数更新</text>
+<rect x="893" y="245" width="26" height="19" rx="4" fill="#49566a" stroke="none" stroke-width="2" />
+<path d="M898 245v-5a8 8 0 0 1 16 0v5" stroke="#49566a" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="906" cy="253" r="2.5" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<path d="M906 254v4" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="phase p2" >
+<g class="rise" >
+<path d="M60 112v10q0 6 10 11l163 78q21 10 42 0l163-78q10-5 10-11v-10" stroke="#629fdf" stroke-width="2" fill="#9bcafa" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M70 103l163-78q21-10 42 0l163 78q20 10 0 20L275 201q-21 10-42 0L70 123q-20-10 0-20Z" stroke="#629fdf" stroke-width="2.6" fill="url(#film)" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M99 113l137-65 47 22-137 65Z" stroke="#0564cf" stroke-width="1.9" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M130 107l82 -39" stroke="#77abe9" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M140 111.6l55 -26" stroke="#77abe9" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M150 116.2l82 -39" stroke="#77abe9" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M164 144l137-65 47 22-137 65Z" stroke="#0564cf" stroke-width="1.9" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M195 138l82 -39" stroke="#ffffff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M205 142.6l55 -26" stroke="#ffffff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M215 147.2l82 -39" stroke="#ffffff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M229 175l137-65 47 22-137 65Z" stroke="#0564cf" stroke-width="1.9" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M260 169l82 -39" stroke="#77abe9" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M270 173.6l55 -26" stroke="#77abe9" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M280 178.2l82 -39" stroke="#77abe9" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<path d="M437 113H535" stroke="#0564cf" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1"/>
+<circle cx="437" cy="113" r="5" fill="#0564cf" stroke="none" stroke-width="1.8"/>
+<circle cx="561" cy="76" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
+<text x="582" y="86" font-size="35" fill="#18202d" font-weight="620" text-anchor="start">Harness</text>
+<text x="558" y="136" font-size="27" fill="#49566a" font-weight="450" text-anchor="start">提示词、工具与记忆</text>
+<text x="558" y="173" font-size="27" fill="#49566a" font-weight="450" text-anchor="start">由改进程序提补丁</text>
+</g>
+</g>
+</svg>

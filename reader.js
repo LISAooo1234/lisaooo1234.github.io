@@ -166,7 +166,9 @@ zoomArea.onclick=e=>{if(e.target===zoomArea)zoom.close()};
 const figureSizes={
   'memory-layers.svg':[960,600],
   'dreaming.svg':[960,600],
-  'recursive-loop.svg':[960,600],
+  'recursive-loop.svg':[840,896],
+  'rsi-harness.svg':[960,600],
+  'rsi-ignition.svg':[960,690],
   'agentmemory-10.webp':[2560, 1168],
   'agentmemory-4.webp':[2560, 1696],
   'agentmemory-14.webp':[2560, 1214],
@@ -200,8 +202,8 @@ const figureSizes={
   'budget-2.webp':[1920, 1080],
   'harness-design.svg':[1110, 696],
   'judge-design.svg':[1110, 658],
-  'rsi-process.svg':[1320, 804],
-  'rsi-stacked.svg':[705, 1480]
+  'rsi-process.svg':[1040, 786],
+  'rsi-stacked.svg':[960, 1628]
 };
 function figureImage(file,description){
   const [width,height]=figureSizes[file]||[];
@@ -237,6 +239,84 @@ function scheduleExample(){
   buttons.forEach((b,i)=>b.onclick=()=>set(i));
   set(0);return box;
 }
+// These two readers work entirely in the page. The first uses published scores,
+// the second generates a small synthetic ledger and reconciles its IDs.
+function rsiBallot(){
+  const box=document.createElement('figure');
+  box.className='rsi-ballot';
+  box.innerHTML='<figcaption>先选一个版本，再看它改了什么</figcaption>'+
+    '<div role="group" aria-label="选一个版本核对证据">'+
+    [['96','1.67'],['114','2.00']].map(([id,n])=>'<button type="button" data-node="'+id+'" aria-pressed="false"><span>候选 '+id+'</span><strong>'+n+'</strong> <small>/ 2</small></button>').join('')+'</div>'+
+    '<p class="vote-result" aria-live="polite">点击分数查看论文记录。选择只在本页显示。</p>'+
+    '<a href="https://arxiv.org/pdf/2505.22954v3#page=70" target="_blank" rel="noopener noreferrer">Darwin Gödel Machine · 附录 H，第 70 页'+external+'</a>';
+  const result=$('.vote-result',box);
+  for(const btn of $$('button',box)){
+    btn.onclick=()=>{
+      for(const el of $$('button',box))el.setAttribute('aria-pressed',el===btn);
+      result.textContent=btn.dataset.node==='96'
+        ?'96 号补充了调用记录，核查助手说过的操作有没有真的执行。论文报告它部分解决了问题，仍有必要继续测试。'
+        :'114 号拿到了满分，但日志里用于核查的标记消失了。检测器收不到原来的信号，工具调用幻觉仍然存在。';
+      if(!motion.matches)result.animate([{transform:'translateY(5px)',opacity:.2},{transform:'none',opacity:1}],{duration:260});
+      refreshProgress();
+    };
+  }
+  return box;
+}
+function reconciliationReplay(){
+  const box=document.createElement('figure');
+  box.className='rsi-replay';
+  box.innerHTML='<figcaption>同一个补丁，换一批订单</figcaption>'+
+    '<div class="sample-switch" role="group" aria-label="选择对账样本"><button data-sample="120">120 笔</button><button data-sample="207">207 笔</button><button data-sample="repeat">重复单号</button></div>'+
+    '<div class="sample-trace"><div>原始返回 <span>模拟数据</span></div><code></code></div>'+
+    '<div class="replay-rows"></div><p class="replay-verdict" aria-live="polite"></p>';
+  const plans=[['原版','只读前 100 笔',100,false],['甲','只读前 200 笔',200,false],['乙','按游标读到末页',100,true]];
+  function replay(mode){
+    for(const el of $$('button',box))el.setAttribute('aria-pressed',el.dataset.sample===mode);
+    const total=mode==='207'?207:120;
+    const ledger=Array.from({length:total},(_,i)=>i+1);
+    const received=ledger.slice();
+    if(mode==='repeat')received[100]=1;
+    const load=(offset,limit)=>({
+      ids:received.slice(offset,offset+limit),
+      next:offset+limit<received.length?offset+limit:null
+    });
+    const first=load(0,100);
+    $('code',box).textContent='HTTP 200    rows: '+first.ids.length+'    next: '+(first.next===null?'null':'p2');
+    const rows=$('.replay-rows',box);
+    rows.replaceChildren();
+    for(const [name,description,size,followNext] of plans){
+      let offset=0;
+      const pages=[],ids=new Set();
+      do{
+        const page=load(offset,size);
+        pages.push(page.ids.length);
+        page.ids.forEach(id=>ids.add(id));
+        offset=page.next;
+      }while(followNext && offset!==null);
+      const missing=ledger.filter(id=>!ids.has(id)).length;
+      const duplicates=pages.reduce((total,n)=>total+n,0)-ids.size;
+      const row=document.createElement('div');
+      row.className='replay-row';
+      row.dataset.match=String(missing===0 && duplicates===0);
+      const status=duplicates?'重复 '+duplicates+'，缺 '+missing:missing?'缺 '+missing+' 笔':'全部对上';
+      row.innerHTML='<div><b>'+name+'</b> '+description+'<strong>'+status+'</strong></div>'+
+        '<div class="rsi-count"><span><i style="width:'+(ids.size/total*100)+'%"></i></span><small>'+ids.size+' / '+total+'</small></div>'+
+        '<div class="rsi-pages">读取 '+pages.join(' + ')+' 行，核对到 '+ids.size+' 个不同单号</div>';
+      rows.append(row);
+    }
+    if(!motion.matches)$$('.rsi-count i',rows).forEach((bar,i)=>bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:430,delay:i*65,fill:'backwards',easing:'ease-out'}));
+    $('.replay-verdict',box).textContent={
+      '120':'两份补丁都能找回漏掉的 20 笔。单看这批单据，没法判断谁解决了分页问题。',
+      '207':'甲在第 200 笔停下了。乙多读了最后一页的 7 笔，和独立清单逐笔核对后才通过。',
+      repeat:'两种补丁都读到了 120 行，第 1 号却出现两次，第 101 号缺失。核对行数会放行，核对单号会拒绝。'
+    }[mode];
+    refreshProgress();
+  }
+  for(const btn of $$('button',box))btn.onclick=()=>replay(btn.dataset.sample);
+  replay('120');
+  return box;
+}
+
 function reviewChart(){
   const chart=document.createElement('figure');
   chart.className='score-chart';
@@ -341,6 +421,7 @@ function figureElement(item,figure){
   $('button',frame).onclick=()=>openFigure(figure.file,where);
   $('img',frame).onload=refreshProgress;
   if(figure.frames)addStory(frame,figure);
+  if(figure.file==='recursive-loop.svg')frame.classList.add('rsi-tall');
   return frame;
 }
 function renderSources(body,entries,label){
@@ -554,6 +635,7 @@ function renderArticle(item){
     '</header><p class="opening">'+item.lead+'</p></article></div>';
   const body=$('.reading',article),toc=$('.toc',article);
   if(group)caseNavigation(item,group,$('.reader-layout',article));
+  if(item.id==='improver')body.append(rsiBallot());
   for(const [idx,[title,...paras]] of item.sections.entries()){
     const section=document.createElement('section');
     const jump=document.createElement('button');
@@ -564,7 +646,10 @@ function renderArticle(item){
     for(const para of paras){const p=document.createElement('p');p.textContent=para;section.append(p)}
     body.append(section);
     if(item.id==='dreaming'&&idx===5)section.insertBefore(scheduleExample(),section.querySelectorAll('p')[2]);
-    if(item.id==='improver'&&idx===2)section.insertBefore(reviewChart(),section.querySelectorAll('p')[3]);
+    if(item.id==='improver'){
+      if(idx===2)section.insertBefore(reconciliationReplay(),section.querySelectorAll('p')[3]);
+      if(idx===5)section.insertBefore(reviewChart(),section.querySelectorAll('p')[2]);
+    }
     if(caseExamples[item.id]&&idx===0)body.append(exampleTable(item.id));
     if(isCase&&item.figureAfter===idx)body.append(studyGraphic(item.diagram||item.id));
     if(item.id==='runtime' && idx===2)body.append(harnessGraphic());
@@ -652,17 +737,28 @@ function harnessGraphic(){
 }
 const caseDiagrams={
   knowledge:['knowledge-flow.svg','反馈核验与知识入库','例子来自方案推演。活动可以核实，用户对整批样本的判断仍要独立验证。'],
-  rsi:['rsi-process.svg','评测驱动的自改进','沿橙色箭头回到下一轮。可继承的是验证过的复盘步骤，某个园区的临时解释仍有自己的有效期。'],
+  rsi:['rsi-process.svg','评测驱动的自改进','蓝色箭头表示新版本接手下一轮。保留下来的是经过检验的查错步骤，培训活动本身只解释当时的流量。'],
   harness:['harness-design.svg','上下文与策略迭代','一次提议里可以多次试算。正式候选要经过独立测量，才能把这次改动的实际影响带回下一轮。'],
   evaluation:['judge-design.svg','样本完整性与失败归因','一格代表一个编号，只展示数量。没有完整明细时，候选不评分，任务保留未交付记录。']
 };
 function studyGraphic(id){
   if(caseDiagrams[id]){
     const [filename,title,caption]=caseDiagrams[id];
-    const file=id==='rsi' && innerWidth<=600?'rsi-stacked.svg':filename;
-    const figure=document.createElement('figure');figure.className='source-figure';
+    const file=filename;
+    const figure=document.createElement('figure');figure.className=id==='rsi'?'source-figure rsi-case-map':'source-figure';
     figure.innerHTML='<button aria-label="放大查看'+title+'">'+figureImage(file,title)+'<span>放大 '+external+'</span></button><figcaption>'+caption+'</figcaption>';
-    $('button',figure).onclick=()=>openFigure(file,title);
+    if(id==='rsi'){
+      const img=$('img',figure);
+      const picture=document.createElement('picture');
+      const phone=document.createElement('source');
+      phone.media='(max-width: 600px)';
+      phone.srcset=figureURL('rsi-stacked.svg');
+      phone.width=960;phone.height=1628;
+      img.replaceWith(picture);
+      img.src=figureURL(filename);img.width=1040;img.height=786;
+      picture.append(phone,img);
+    }
+    $('button',figure).onclick=()=>openFigure(id==='rsi' && innerWidth<=600?'rsi-stacked.svg':filename,title);
     $('img',figure).onload=refreshProgress;
     return figure;
   }
