@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>朱鲁悦 Luyue Zhu — AI & Creative Coding</title>
+  <meta name="description" content="朱鲁悦的个人作品集。百度策略智能体实习、开源工具，以及我对 Harness、评测和学习的思考。">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="cases.js" defer></script>
+  <script src="essays.js" defer></script>
+  <script src="writing.js" defer></script>
+  <script src="orbit.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="ink" viewBox="0 0 164 15"><path pathLength="1" d="M3 12Q79 0 161 5" stroke-width="3.5" stroke-linecap="round"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M13 3H5v18h14V9zM13 3v6h6M9 13h6M9 17h4"/></symbol>
+    <symbol id="logo" viewBox="0 0 116 62">
+      <path d="M5 29C15 33 35 14 33 6 30-2 18 29 8 43 19 37 30 36 37 40M35 25C22 45 37 37 46 23 35 42 44 42 53 25 46 42 56 39 65 22 59 35 51 61 43 57 37 53 53 41 69 34M74 23C60 45 78 36 85 22 73 44 94 37 100 26 104 18 91 21 89 32 88 40 97 39 107 31" stroke-width="3.1"/>
+      <path d="M6 45Q11 39 25 11M57 39 64 24" stroke-width="2.5"/>
+      <circle cx="110" cy="35" r="2.6" fill="var(--orange)" stroke="none"/>
+    </symbol>
+  </svg>
+  <header class="topbar">
+    <a href="#home" class="signature" aria-label="Luyue 主页"><svg><use href="#logo"/></svg></a>
+    <nav aria-label="主导航" id="primary">
+      <a href="#about">关于我</a>
+      <a href="#internship">实习</a>
+      <a href="#rsi">RSI</a>
+      <a href="#work">作品</a>
+      <a href="#notes">碎碎念</a>
+    </nav>
+    <button data-panel="resume" class="resume-link"><svg><use href="#doc"/></svg>简历</button>
+    <a href="#contact" class="pill contact-link">联系我 <svg><use href="#external"/></svg></a>
+    <button class="menu-toggle" aria-label="展开导航" aria-expanded="false" aria-controls="primary"><i></i><i></i></button>
+  </header>
+
+  <main>
+    <section id="home" aria-label="首页">
+      <div class="cover">
+        <div class="orbit" role="group" aria-label="封面环，拖动旋转，点击阅读"></div>
+        <div class="hello">
+          <h1>Hi, I’m <em>Luyue<svg class="ink" aria-hidden="true"><use href="#ink"/></svg></em><span class="full-stop">.</span></h1>
+          <p>朱鲁悦 <span></span> AI Agent Developer</p>
+          <a href="#about" class="discover">
+            <span>SCROLL TO EXPLORE</span>
+            <svg><use href="#arrow"/></svg>
+          </a>
+        </div>
+        <span class="orbit-caption" aria-hidden="true"></span>
+        <div class="cover-tools">
+          <button class="audio" aria-pressed="false" aria-label="开关环境音乐">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sound-label">Sound off</span>
+          </button>
+          <div class="layouts" role="group" aria-label="封面布局">
+            <button aria-label="环形" aria-pressed="true" title="环形"><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" stroke-width="2.9" stroke-dasharray="0.01 5.017"/></svg></button>
+            <button aria-label="网格" aria-pressed="false" title="网格"><svg viewBox="0 0 22 22" fill="currentColor" stroke="none"><path d="M3 3h4v4H3zM9 3h4v4H9zM15 3h4v4h-4zM3 9h4v4H3zM9 9h4v4H9zM15 9h4v4h-4zM3 15h4v4H3zM9 15h4v4H9zM15 15h4v4h-4z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="shell chapter">
+      <div class="eyebrow reveal">01 / ABOUT ME</div>
+      <div class="intro reveal">
+        <h2>你好，我是朱鲁悦<span class="dot">。</span><br>我做智能体开发与评测<span class="dot">。</span></h2>
+        <div>
+          <p>电子科技大学电子信息硕士，2028 届。目前在百度做风控策略智能体。我关心的是，模型做了一连串决定之后，人能否看懂它凭什么这么做，错了又能从哪一步接手。</p>
+          <p>我喜欢从自己反复遇到的问题出发。写代码时想接着昨天的进度，做了 Bunny Byte。收藏太多学不完，又做了 Scroll2Learn。</p>
+          <div class="intro-links"><button class="text-button" data-panel="resume">查看简历 <svg><use href="#doc"/></svg></button>
+          <button class="text-button" data-panel="talk">和我聊聊 <svg><use href="#external"/></svg></button></div>
+        </div>
+      </div>
+      <div class="directory">
+        <button class="entry reveal" data-panel="study">
+          <span class="entry-top">01 / Education <svg><use href="#external"/></svg></span>
+          <strong>教育背景</strong><span>电子科技大学<br>电子信息 · 硕士在读</span>
+          <span class="print"><img loading="lazy" src="assets/covers/study.jpg" alt=""></span>
+        </button>
+        <a class="entry reveal" href="#internship">
+          <span class="entry-top">02 / Experience <svg><use href="#arrow"/></svg></span>
+          <strong>实习经历</strong><span>百度 · 智能体开发<br>Harness · 评测 · RSI</span>
+          <span class="print"><img loading="lazy" src="assets/figures/harness-design.svg" alt=""></span>
+        </a>
+        <a class="entry reveal" href="#work">
+          <span class="entry-top">03 / Projects <svg><use href="#arrow"/></svg></span>
+          <strong>个人作品</strong><span>Bunny Byte · 编程助手<br>Scroll2Learn · 碎片成课</span>
+          <span class="print"><img loading="lazy" src="assets/covers/bunny.svg" alt=""></span>
+        </a>
+        <a class="entry reveal" href="#notes">
+          <span class="entry-top">04 / Notebook <svg><use href="#arrow"/></svg></span>
+          <strong>碎碎念</strong><span>论文与技术报告<br>15 篇技术深读</span>
+          <span class="print"><img loading="lazy" src="assets/figures/agentmemory-4.webp" alt=""></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="internship" class="shell chapter">
+      <div class="eyebrow reveal">02 / INTERNSHIP</div>
+      <div class="job-heading reveal">
+        <h2>在百度做风控策略智能体<span class="dot">。</span></h2>
+        <p>反作弊团队 · Agent 开发实习生<span>2026.06 — 至今</span></p>
+      </div>
+      <p class="mission reveal">值班同学拿到一条流量报警，得找出异常集中在哪里、拦截条件怎么写、会不会影响正常用户。我负责策略 Agent 的执行框架、上下文和恢复机制，也参与核查评测为什么会出错。系统涉及 3 条产线、260 多个特征。</p>
+      <div class="experience-list">
+        <article class="case-spread reveal" id="generation">
+          <div class="case-text">
+            <p class="folio">01 <span></span> 风控策略生成 Agent</p>
+            <h3>怎样让策略助手少走重复的弯路？</h3>
+            <dl>
+              <dt>起因</dt><dd>在一段运行记录里，模型连试了 14 个阈值，想排掉最后一条误伤。若下一轮只记得上次改了什么，就可能又走回同一条路。</dd>
+              <dt>设计</dt><dd>我把试算放在内层，验收放在外层。Harness 每轮从记录里提取改动、指标变化和误伤理由，保留明细供回查，避免上一轮的猜测变成下一轮的事实。</dd>
+              <dt>验证</dt><dd>模型可以直接比较目标组和正常组的命中数，避免因工具只返回文件名而重复搜索。一次覆盖提议、提交提醒、人工决定和中断恢复的定向回归中，<strong>118 项已有单元测试全部通过</strong>。</dd>
+            </dl>
+            <div class="case-links"><button class="pill" data-panel="harness">读项目复盘 <svg><use href="#external"/></svg></button><button data-panel="recovery">凌晨停机后怎么接手 <svg><use href="#arrow"/></svg></button></div>
+          </div>
+          <div class="case-study" id="generation-study"></div>
+        </article>
+        <article class="case-spread reveal" id="assessment">
+          <div class="case-text">
+            <p class="folio">02 <span></span> 策略 Agent 评测与自改进</p>
+            <h3>哪些错误值得交给 Agent 自己改？</h3>
+            <dl>
+              <dt>起因</dt><dd>有次查询显示成功，请求了 100 条明细却只回了 32 行。拿这份结果继续评测，下一轮可能就照着一条错误的建议去改策略。</dd>
+              <dt>排查</dt><dd>我沿候选版本回查抽样、请求和返回。确认编号没有漏发后，加上行数检查。缺行会在打分前被拦下，取数失败也有了单独的记录。</dd>
+              <dt>设计</dt><dd>307 条重评记录里有 4 条翻转，但稳定的判断也可能一直错。我据此设计了人工校准和 RSI 流程，只把核验过的失败交给复盘助手，修改后另留一批任务验收。</dd>
+            </dl>
+            <div class="case-links"><button class="pill" data-panel="evaluation">读项目复盘 <svg><use href="#external"/></svg></button><button data-panel="sample">抽到 99% 够不够 <svg><use href="#arrow"/></svg></button></div>
+          </div>
+          <div class="case-study" id="evaluation-study"></div>
+        </article>
+        <article id="rsi" class="rsi-feature">
+          <div class="rsi-lead reveal">
+            <p class="folio">项目二专题 <span></span> RSI 方案设计</p>
+            <h3>让复盘助手改进<br>自己的查错方法</h3>
+            <p>园区培训时，很多员工共用同一个网络出口。总请求量很高，每个人却只登录了一两次。只给这个园区加个例外，下一次遇到共用设备，还会犯同样的错。</p>
+            <p>我设计的改进流程允许复盘助手修改自己的检查步骤。通过独立测试后，<strong>新版助手接手下一轮复盘</strong>，再拿遇到的新问题检验、修订这套方法。</p>
+            <div class="case-links"><button class="pill" data-panel="rsi">读完整设计 <svg><use href="#external"/></svg></button><button class="expand-loop">放大流程图 <svg><use href="#external"/></svg></button></div>
+          </div>
+          <figure class="loop-figure reveal">
+            <button class="diagram-link expand-loop" aria-label="放大查看 RSI 循环"><img class="wide-loop" src="assets/figures/rsi-process.svg" alt="从误判到复盘、独立验证与更新，再由新版助手复盘下一次误判。"><img class="phone-loop" src="assets/figures/rsi-stacked.svg" alt="策略评测中的三轮改进"></button>
+            <figcaption>三轮案例推演。橙色箭头表示，经过验证的复盘方法重新参与下一轮查错。</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="shell chapter">
+      <div class="eyebrow reveal">03 / SELECTED WORK</div>
+      <div class="chapter-title reveal">
+        <h2>我做的开源工具<span class="dot">。</span></h2>
+        <a class="profile-link" href="https://github.com/LISAooo1234" target="_blank" rel="noopener noreferrer">GitHub / LISAooo1234 <svg><use href="#external"/></svg></a>
+      </div>
+      <div class="projects">
+        <button data-panel="bunny" class="project reveal">
+          <span class="poster bunny-cover" aria-hidden="true">
+            <span class="poster-id">01 / CODING AGENT</span>
+            <span class="terminal-preview">
+              <span class="bb"><i></i><i></i><i></i><span>bunny — terminal</span></span>
+              <span class="pixel-bunny">
+                <svg viewBox="0 0 30 21" fill="none" shape-rendering="crispEdges">
+                  <path fill="#92bcf7" d="M4 0h6v2h2v2h2v3h2V4h2V2h2V0h6v2h2v5h-2v3h2v3h2v4h-3v2h-5v2H8v-2H3v-2H0v-4h2v-3h2V7H2V2h2z"/>
+                  <path fill="#eff7ff" d="M5 1h4v2h2v2h2v3h4V5h2V3h2V1h4v2h1v3h-2v4h2v3h2v3h-3v2h-4v1H9v-1H5v-2H2v-3h2v-3h2V6H4V3h1z"/>
+                  <path fill="#aecffb" d="M6 3h2v2h2v3H7V6H6zm18 0h-2v2h-2v3h3V6h1zM5 13h4v2H5zm16 0h4v2h-4z"/>
+                  <path fill="#1d293a" d="M10 11h2v3h-2zm8 0h2v3h-2zm-4 4h2v1h-2z"/>
+                </svg>
+                <b>Bunny Byte</b>
+              </span>
+              <span class="tty-entry"><i>›</i> /resume latest<span class="cursor"></span></span>
+            </span>
+            <span class="poster-action">看项目 <svg><use href="#external"/></svg></span>
+          </span>
+          <span class="project-title"><strong>Bunny Byte <span>/</span> 编程助手</strong><svg><use href="#external"/></svg></span>
+          <span class="description">独立开发的终端智能体。每一步读写都有记录，关掉终端也能接着做。</span>
+        </button>
+        <button data-panel="scroll" class="project reveal">
+          <span class="poster lesson-cover" aria-hidden="true">
+            <span class="poster-id">02 / AGENT SKILL</span>
+            <span class="paper-pile">
+              <span class="paper green-leaf"></span>
+              <span class="paper blue-leaf"></span>
+              <span class="paper page-one">
+                <span class="paper-top">SCROLL2LEARN</span>
+                <strong>把收藏夹<br>变成一堂课<span>。</span></strong>
+                <span class="paper-bottom">原文　→　图解　→　自测</span>
+              </span>
+              <svg class="clip" viewBox="0 0 30 72"><path d="M6 26v30a9 9 0 0 0 18 0V13a7 7 0 0 0-14 0v35a4 4 0 0 0 8 0V23"/></svg>
+            </span>
+            <span class="poster-action">看学习样例 <svg><use href="#external"/></svg></span>
+          </span>
+          <span class="project-title"><strong>Scroll2Learn <span>/</span> 碎片成课</strong><svg><use href="#external"/></svg></span>
+          <span class="description">把收藏的抖音知识视频、小红书笔记，整理成有图解和自测的离线学习页。</span>
+        </button>
+      </div>
+      <div class="lab-title reveal"><h3>交互实验</h3><span>点开就能试</span></div>
+      <div class="projects lab">
+        <button data-panel="trace" class="project reveal">
+          <span class="poster trace">
+            <span class="poster-id">03 / AI DEVELOPMENT</span>
+            <span class="console">
+              <span class="console-head"><i></i><i></i><i></i>Trace</span>
+              <span class="console-line"><b>›</b> 给收藏按钮加上心跳动效</span>
+              <span class="console-line">✓ &nbsp; read &nbsp;·&nbsp; HeartButton.css</span>
+              <span class="console-line">✓ &nbsp; edit &nbsp;·&nbsp; 4 lines</span>
+              <span class="console-line orange">⏵ &nbsp; waiting for review<span class="cursor"></span></span>
+            </span>
+            <span class="poster-action">运行 Demo <svg><use href="#external"/></svg></span>
+          </span>
+          <span class="project-title"><strong>Trace <span>/</span> 代码智能体</strong><svg><use href="#external"/></svg></span>
+          <span class="description">跟着一次动效迭代，看智能体读文件、改代码、验证结果。</span>
+        </button>
+        <button data-panel="field" class="project reveal">
+          <span class="poster field">
+            <canvas aria-hidden="true"></canvas>
+            <span class="poster-id">04 / CREATIVE CODING</span>
+            <span class="poster-action">运行 Demo <svg><use href="#external"/></svg></span>
+          </span>
+          <span class="project-title"><strong>Field <span>/</span> 风场</strong><svg><use href="#external"/></svg></span>
+          <span class="description">移动指尖，改变一片风的方向。把喜欢的瞬间存下来。</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="notes" class="shell chapter">
+      <div class="eyebrow reveal">04 / NOTEBOOK</div>
+      <div class="chapter-title reveal">
+        <div><h2>碎碎念<span class="dot">。</span></h2>
+          <p>关于智能体如何执行、记忆和改进的 15 篇读书笔记。</p>
+        </div>
+        <div class="filters" role="group" aria-label="按主题筛选文章"></div>
+      </div>
+      <div class="library" aria-live="polite"></div>
+    </section>
+    <footer id="contact" class="shell chapter">
+      <div class="eyebrow reveal">05 / CONTACT</div>
+      <div class="signoff reveal">
+        <h2>Let’s <em>talk.<svg class="ink" aria-hidden="true"><use href="#ink"/></svg></em></h2>
+        <div class="email-row"><a class="email" href="mailto:zlyue@std.uestc.edu.cn">zlyue@std.uestc.edu.cn</a><button class="circle" aria-label="复制邮箱" title="复制邮箱" data-copy><svg><use href="#copy"/></svg></button></div>
+      </div>
+      <div class="endline"><span>© 2026 Luyue Zhu　<button data-panel="credits">图片来源</button></span><span>Chengdu, CN &nbsp; <time></time></span><a href="#home">回到顶部 <svg><use href="#arrow"/></svg></a></div>
+    </footer>
+  </main>
+  <dialog id="detail" aria-labelledby="panel-title">
+    <div class="panel-bar"><span></span><button type="button" class="back-page" aria-label="返回之前的页面">‹ 返回</button><button class="toc-toggle" aria-expanded="false" aria-controls="article-sections">目录</button><div class="meter"></div><a class="pdf-download pill" href="assets/documents/resume.pdf" download="电子科技大学-朱鲁悦-6个月及以上.pdf">下载 PDF <svg><use href="#arrow"/></svg></a><button class="circle close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <div class="panel-body"></div>
+  </dialog>
+  <dialog id="zoom" aria-label="查看原图">
+    <div class="zoom-tools"><span></span><button class="zoom-toggle" aria-pressed="false">放大</button><button class="circle" aria-label="关闭原图"><svg><use href="#cross"/></svg></button></div>
+    <div class="zoom-area"><img alt=""></div>
+  </dialog>
+  <div role="status" class="toast"></div>
+</body>
+</html>

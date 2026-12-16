@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340">
+  <defs>
+    <pattern id="b-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M1 1h2v2H1zM5 5h1v1H5z" fill="#75aefa"/>
+    </pattern>
+  </defs>
+  <path fill="#101f46" d="M0 0h480v340H0z"/>
+  <path fill="#203d85" d="M0 307v-49h38v-12h41v-13h26v-9h35v-15h65v49h-48v14H97v12H58v23z"/>
+  <path fill="url(#b-dots)" opacity=".45" d="M0 202h38v-13h59v-13h120v47h-88v20H66v16H0zM360 340v-14h43v-16h77v30z"/>
+  <path fill="#3557ca" d="M0 206h34v-12h45v-14h53v-10h33v39h-51v7H95v7H56v6H0zM12 287h61v-10h62v-12h95v10h-78v13H87v7H12z"/>
+  <path fill="none" stroke="#4b7ce0" stroke-width="1.6" d="M-36 349Q34 221 268 107T518 9M-44 342Q36 211 267 99T516 2"/>
+  <path fill="#6da8f9" d="M16 112h18v7H16zM46 112h42v7H46zM66 173h93v7H66zM2 248h57v6H2zM383 292h15v15h-15zM422 272h6v6h-6zM430 118h22v9h-22zM441 55h8v8h-8zM65 45h7v7h-7z"/>
+  <path fill="#ffe0aa" d="M27 171h11v10H27zM410 65h13v13h-13zM431 253h7v7h-7zM80 280h8v8h-8z"/>
+  <path fill="#fa7137" d="M68 73h17v17H68zM398 256h17v17h-17zM451 34h10v10h-10zM0 144h52v6H0z"/>
+  <g transform="translate(257 169) rotate(-10) scale(10.75) translate(-15 -10.5)">
+    <path fill="#244fc0" transform="translate(-1 1.1)" d="M4 0h6v2h2v2h2v3h2V4h2V2h2V0h6v2h2v5h-2v3h2v3h2v4h-3v2h-5v2H8v-2H3v-2H0v-4h2v-3h2V7H2V2h2z"/>
+    <path fill="#8abeff" d="M4 0h6v2h2v2h2v3h2V4h2V2h2V0h6v2h2v5h-2v3h2v3h2v4h-3v2h-5v2H8v-2H3v-2H0v-4h2v-3h2V7H2V2h2z"/>
+    <path fill="#d4ebff" d="M5 1h4v2h2v2h2v3h4V5h2V3h2V1h4v2h1v3h-2v4h2v3h2v3h-3v2h-4v1H9v-1H5v-2H2v-3h2v-3h2V6H4V3h1z"/>
+    <path fill="#f7fbf7" d="M4 0h5v1H5v2H4v3H3V2h1zM20 0h5v1h-4v2h-2v2h-1V2h2zM11 8h11v1H12v1H8v3H5v2H2v-2h2v-3h2V9h5z"/>
+    <path fill="#97c3ff" d="M6 3h2v2h2v3H7V6H6zm18 0h-2v2h-2v3h3V6h1zM3 14h2v2H3zm22 0h2v2h-2z"/>
+    <path fill="#fa8558" d="M7 14h2.7v1.5H7zM20.3 14H23v1.5h-2.7z"/>
+    <path fill="#182441" d="M10 11h2v3h-2zm8 0h2v3h-2zm-4 4h2v1h-2z"/>
+  </g>
+  <path fill="#96d3fa" d="M43 325h42v-9h32v-6h16v8h-25v6H85v6H43zM322 36h17v5h-17zM310 36h7v5h-7zM423 184h25v6h-25z"/>
+</svg>

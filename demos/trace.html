@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace · 代码智能体</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --accent: #ff542b;
+    --muted: #a09f9e;
+    --edge: #ffffff16;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: max(100dvh, 370px);
+    display: grid;
+    grid-template-rows: 52px 1fr 62px;
+    background: #161616;
+    color: #f6f5f4;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; border: 0; padding: 0; color: inherit; background: none; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible { outline: 2px solid #ff8769; outline-offset: -2px; }
+  button { transition: background .2s, color .2s, transform .2s; }
+  button:active { transform: scale(.97); }
+  svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  header, footer, .brand, .mode, .next, .file, .player, .tip, .nav-title, .path, .sample, .comparison { display: flex; align-items: center; }
+  header, footer { padding: 0 20px; gap: 16px; background: linear-gradient(120deg, #232323, #1e1e1e); }
+  header { border-bottom: 1px solid var(--edge); }
+  .brand { gap: 7px; font: 650 18px/1 Arial, sans-serif; letter-spacing: -.8px; }
+  .brand svg { width: 23px; height: 23px; stroke: var(--accent); stroke-width: 2.7; }
+  .task { padding-left: 16px; border-left: 1px solid #ffffff26; color: #e4e4e4; }
+  .mode { gap: 7px; font-size: 11px; color: #c6c5c3; margin-left: auto; }
+  .mode::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #ff542b17; }
+  main { min-width: 0; display: grid; grid-template-columns: clamp(183px,27%,250px) minmax(0,1fr); }
+  nav { display: flex; flex-direction: column; background: #1b1b1b; padding: 0 11px 10px; border-right: 1px solid var(--edge); }
+  .nav-title { height: 44px; margin: 0 10px; justify-content: space-between; color: var(--muted); font-size: 12px; }
+  .index { font: 11px var(--mono); }
+  .steps { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 4px; }
+  .step { display: flex; align-items: center; position: relative; gap: 12px; padding: 0 11px; text-align: left; border-radius: 8px; color: #bdbdbd; }
+  .step:hover { background: #ffffff07; color: white; }
+  .step[aria-current] { color: white; background: #2b2a2a; box-shadow: inset 0 0 0 1px #ffffff0a; }
+  .step:not(:last-child)::after { content: ""; position: absolute; width: 1px; left: 22px; top: calc(50% + 16px); height: calc(100% - 28px); background: #444; }
+  .step.done::after { background: #ff542b88; }
+  .number {
+    width: 23px; height: 23px; border: 1px solid #525252; border-radius: 50%; display: grid; place-items: center;
+    font: 11px/1 var(--mono);
+  }
+  .done .number { color: #ff8262; border-color: #ff542b80; }
+  .number svg { width: 13px; height: 13px; stroke-width: 2.5; }
+  [aria-current] .number { background: var(--accent); border-color: var(--accent); color: white; }
+  .step code { display: block; color: var(--muted); font: 11px var(--mono); margin-top: 3px; }
+  [aria-current] code { color: #ff8a70; }
+  .workspace { min-width: 0; display: grid; grid-template-rows: 40px 1fr min(26vh, 115px); }
+  .file { justify-content: space-between; border-bottom: 1px solid var(--edge); padding: 0 20px; color: var(--muted); font: 12px var(--mono); }
+  .path { gap: 9px; color: #d3d2d2; }
+  .path svg { color: #b2afac; width: 16px; }
+  .meta { font-size: 11px; }
+  .meta.changed { color: #9fcfad; }
+  .editor { display: grid; align-items: center; overflow: hidden; }
+  .sheet, .output { font: 13px/1.58 var(--mono); color: #e4dfda; }
+  .entered { animation: enter .28s ease both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(5px); } }
+  .line { display: flex; white-space: pre; padding: 0 9px; }
+  .line .source { white-space: pre; }
+  .line::before { content: attr(data-no); color: #858585; width: 28px; margin-right: 20px; text-align: right; flex: none; }
+  .line.add { background: #456f4e33; }
+  .line.add::before { color: #9fcfad; }
+  .selector { color: #ecad89; }
+  .prop { color: #a8bbdf; }
+  .value { color: #c3d79e; }
+  .output { padding: 0 22px; line-height: 1.8; }
+  .output div { color: #d6d6d6; font-size: 12px; }
+  .output div::before { content: "✓"; margin-right: 12px; color: #95cc98; }
+  .output strong { color: #95cc98; font-weight: 500; }
+  .comparison { justify-content: center; gap: min(9vw, 74px); width: 100%; height: 100%; background-image: radial-gradient(#ffffff0e 1px, transparent 1px); background-size: 13px 13px; }
+  .sample { flex-direction: column; gap: 14px; color: #aaa; font-size: 12px; }
+  .comparison .heart { width: 37px; height: 37px; }
+  .replay { border-radius: 50%; padding: 9px; border: 1px solid #ffffff28; color: #ddd; }
+  .replay:hover, .reset:hover, .favorite:hover { background-color: #ffffff0e; }
+  .preview { padding: 0 20px 15px; display: flex; align-items: center; }
+  .player { width: 100%; background: linear-gradient(115deg, #302c29, #242424 45%); border: 1px solid var(--edge); padding: 13px; border-radius: 11px; gap: 13px; }
+  .art { width: clamp(38px,11vh,60px); height: auto; border-radius: 5px; stroke: none; }
+  .track { letter-spacing: -.3px; font: 600 15px/1.4 Arial, sans-serif; }
+  .artist { display: block; margin-top: 2px; color: #b5b3b3; font: 12px/1.4 Arial, sans-serif; }
+  .tip { color: #b4b3b1; margin-left: auto; gap: 7px; font-size: 11px; }
+  .tip svg { width: 15px; }
+  .favorite { position: relative; margin-left: auto; padding: 11px; border-radius: 50%; }
+  .tip + .favorite { margin-left: 0; }
+  .heart { width: 24px; height: 24px; color: #c4c4c4; fill: transparent; transition: color .12s, fill .12s; }
+  .liked { color: var(--accent); fill: currentColor; }
+  .pulse { animation: pulse .4s; }
+  @keyframes pulse { 50% { scale: 1.4; } }
+  footer { border-top: 1px solid var(--edge); gap: 12px; }
+  .reset { flex: none; width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; border: 1px solid #ffffff20; color: #d8d8d8; }
+  .reset svg { width: 16px; height: 16px; }
+  .status { font-size: 12px; color: #c1c0bf; }
+  .next { justify-content: center; gap: 12px; flex: none; padding: 0 17px; height: 36px; margin-left: auto; color: white; border-radius: 8px; background: #f24b23; font-weight: 550; box-shadow: inset 0 1px 0 #ffffff28; }
+  .next:hover { background: #ff603a; }
+  .next svg { width: 16px; stroke-width: 2; }
+  @media (max-width: 605px) {
+    body { grid-template-rows: 42px 1fr 54px; min-height: max(100dvh, 385px); }
+    header, footer { padding: 0 12px; gap: 10px; }
+    .brand { font-size: 16px; }
+    .brand svg { width: 20px; height: 20px; }
+    .task { font-size: 12px; padding-left: 10px; }
+    .mode { font-size: 10px; }
+    main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 57px 1fr; }
+    nav { padding: 0; border-right: none; border-bottom: 1px solid var(--edge); }
+    .nav-title, .step code, .tip { display: none; }
+    .steps { grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .step { flex-direction: column; justify-content: center; gap: 4px; padding: 0; font-size: 11px; border-radius: 0; }
+    .number { width: 19px; height: 19px; font-size: 10px; }
+    .step:not(:last-child)::after { top: calc(50% - 10px); left: calc(50% + 15px); height: 1px; width: calc(100% - 30px); }
+    .workspace { grid-template-rows: 33px 1fr min(20vh, 82px); }
+    .file { padding: 0 13px; font-size: 11px; }
+    .line { padding: 0 4px; }
+    .line::before { width: 21px; margin-right: 10px; }
+    .sheet, .output { font-size: 12px; }
+    .output { padding: 0 15px; }
+    .preview { padding: 0 11px 10px; }
+    .player { padding: 8px; gap: 9px; }
+    .art { width: 42px; }
+    .track { font-size: 14px; }
+    .artist { font-size: 11px; }
+    .tip + .favorite { margin-left: auto; }
+    .next { padding: 0 13px; gap: 8px; font-size: 12px; }
+    .status { font-size: 11px; }
+  }
+  @media (max-width: 365px) {
+    .mode { font-size: 0; gap: 0; padding-right: 4px; }
+    .status { font-size: 10.5px; }
+    .meta { font-size: 10px; }
+    .sheet { font-size: 11.5px; }
+    .next { padding: 0 10px; gap: 6px; }
+    footer { gap: 7px; }
+  }
+  @media (max-height: 400px) {
+    .sheet { line-height: 1.38; }
+    .output { line-height: 1.55; }
+    .player { padding: 7px; }
+    .art { width: 38px; }
+    .preview { padding-bottom: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+    <defs>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 21C10 19 2 14 2 8.4 2 2 9 1 12 6 15 1 22 2 22 8.4 22 14 14 19 12 21Z"/>
+      </symbol>
+      <symbol id="again" viewBox="0 0 24 24">
+        <path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.2 7"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <span class="brand"><svg viewBox="0 0 24 24"><path d="M2 16 9 4m-4 16L15 4m-4 16L21 4m-4 16 5-8"/></svg>Trace</span>
+    <span class="task">给收藏按钮加上心跳动效</span>
+    <span class="mode">模拟运行</span>
+  </header>
+  <main>
+    <nav aria-label="执行轨迹">
+      <div class="nav-title">执行轨迹<span class="index"></span></div>
+      <div class="steps">
+        <button class="step"><span class="number"></span><span>读取样式<code>read_file</code></span></button>
+        <button class="step"><span class="number"></span><span>写入动效<code>apply_patch</code></span></button>
+        <button class="step"><span class="number"></span><span>对比预览<code>preview</code></span></button>
+        <button class="step"><span class="number"></span><span>运行测试<code>run_tests</code></span></button>
+      </div>
+    </nav>
+    <section class="workspace" aria-label="工具输出与效果预览">
+      <div class="file">
+        <span class="path"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg><span id="path"></span></span>
+        <span class="meta"></span>
+      </div>
+      <div class="editor">
+        <div class="sheet"></div>
+        <div class="comparison" hidden>
+          <div class="sample"><svg class="heart"><use href="#heart"/></svg>修改前</div>
+          <button class="replay" aria-label="重播收藏动效" title="重播收藏动效"><svg><use href="#again"/></svg></button>
+          <div class="sample"><svg class="heart"><use href="#heart"/></svg>修改后</div>
+        </div>
+        <div class="output" hidden>
+          <span class="selector">$</span> test HeartButton<br>
+          <div>首次点击点亮红心</div>
+          <div>心跳结束后恢复原尺寸</div>
+          <div>再次点击取消收藏</div>
+          <strong>3 passed</strong> · 0 failed
+        </div>
+      </div>
+      <div class="preview">
+        <div class="player">
+          <svg class="art" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#e74823"/><stop offset=".62" stop-color="#ffb25f"/><stop offset="1" stop-color="#ffdb85"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#sky)" d="M0 0h64v64H0z"/>
+            <circle fill="#ffefb1" cx="38" cy="28" r="14"/>
+            <path fill="#bd482a" d="M0 31 8 32 12 29 19 31 24 34 28 36 32 34 38 36 44 30 48 32 56 29 64 30V64H0Z"/>
+            <path fill="#79261e" d="M0 32 10 33 25 40 33 39 43 43 57 38 64 36V64H0Z"/>
+            <path fill="#401c1e" d="M0 47 12 45 20 48 31 47 42 44 54 40 64 41V64H0Z"/>
+            <path fill="#211719" d="M0 43 10 46 19 51 33 55 52 52 64 46V64H0Z"/>
+          </svg>
+          <div class="track">Slow Motion<span class="artist">The Daylight</span></div>
+          <span class="tip">点一下试试<svg><use href="#arrow"/></svg></span>
+          <button class="favorite" aria-label="收藏歌曲" aria-pressed="false">
+            <svg class="heart"><use href="#heart"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <button class="reset" title="从头开始" aria-label="从头开始"><svg><use href="#again"/></svg></button>
+    <span class="status" role="status"></span>
+    <button class="next"><span>下一步</span><svg><use href="#arrow"/></svg></button>
+  </footer>
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const buttons = [...document.querySelectorAll('.step')];
+    const track = [
+      ['src/HeartButton.css', 'CSS', '目前只有颜色变化'],
+      ['src/HeartButton.css', '+ 4', '已添加 400ms 心跳动画'],
+      ['HeartButton', 'PREVIEW', '点红心体验新动效'],
+      ['HeartButton.test', 'TEST', '全部测试通过']
+    ];
+    const code = [
+      ['.heart {', '  color: #c4c4c4;', '}', '.liked {', '  color: #ff542b;', '}'],
+      ['.liked {', '  color: #ff542b;', '+  animation: pulse .4s;', '}', '+@keyframes pulse {', '+  50% { scale: 1.4; }', '+}']
+    ];
+    let step = 0;
+    let compareTimer;
+    const favorite = $('.favorite');
+    const hearts = document.querySelectorAll('.sample .heart');
+    function setFavorite(liked) {
+      favorite.setAttribute('aria-pressed', String(liked));
+      const icon = $('.favorite .heart');
+      icon.classList.toggle('liked', liked);
+      icon.classList.toggle('pulse', liked && step > 0);
+    }
+    function compare() {
+      clearTimeout(compareTimer);
+      hearts.forEach(heart => heart.classList.remove('liked', 'pulse'));
+      compareTimer = setTimeout(() => {
+        hearts.forEach(heart => heart.classList.add('liked'));
+        hearts[1].classList.add('pulse');
+      }, 320);
+    }
+    function renderCode(index) {
+      $('.sheet').replaceChildren(...code[index].map((source, i) => {
+        const line = document.createElement('div');
+        const added = source.startsWith('+');
+        line.className = added ? 'line add' : 'line';
+        line.dataset.no = added ? '+' : String(i + (index === 0 ? 12 : 15));
+        const content = document.createElement('span');
+        content.className = 'source';
+        line.append(content);
+        source.slice(added ? 1 : 0).split(/([.@][a-z]+|[a-z]+(?=:)|#[\da-f]+|[\d.]+[s%]?)/g).forEach((token, j) => {
+          if (!(j % 2)) return content.append(token);
+          const part = document.createElement('span');
+          part.className = /^[.@][a-z]/.test(token) ? 'selector' : /^[a-z]/.test(token) ? 'prop' : 'value';
+          part.textContent = token;
+          content.append(part);
+        });
+        return line;
+      }));
+    }
+    function show(index) {
+      step = index;
+      clearTimeout(compareTimer);
+      setFavorite(false);
+      $('.index').textContent = '0' + (index + 1) + ' / 04';
+      buttons.forEach((button, i) => {
+        button.classList.toggle('done', i < index);
+        if (i === index) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+        button.querySelector('.number').innerHTML = i < index
+          ? '<svg><use href="#check"/></svg>' : String(i + 1);
+      });
+      const [path, meta, status] = track[index];
+      $('#path').textContent = path;
+      $('.meta').textContent = meta;
+      $('.meta').classList.toggle('changed', index === 1);
+      $('.status').textContent = status;
+      $('.next span').textContent = index === 3 ? '重播' : '下一步';
+      $('.next use').setAttribute('href', index === 3 ? '#again' : '#arrow');
+      const panel = index < 2 ? $('.sheet') : index === 2 ? $('.comparison') : $('.output');
+      for (const section of $('.editor').children) {
+        section.style.display = section === panel ? '' : 'none';
+        section.hidden = false;
+        section.classList.remove('entered');
+      }
+      if (index < 2) renderCode(index);
+      if (index === 2) compare();
+      void panel.offsetWidth;
+      panel.classList.add('entered');
+    }
+    buttons.forEach((button, i) => button.onclick = () => show(i));
+    $('.next').onclick = () => show((step + 1) % 4);
+    $('.reset').onclick = () => show(0);
+    $('.replay').onclick = compare;
+    favorite.onclick = () => setFavorite(favorite.getAttribute('aria-pressed') !== 'true');
+    show(0);
+  </script>
+</body>
+</html>
