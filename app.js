@@ -110,13 +110,16 @@ function openPanel(id,restoring=false){
   $('.panel-bar>span').textContent=p.section;
   body.innerHTML='<h2 id="panel-title">'+p.title+'</h2><p>'+p.lead+'</p>';
   if(id==='resume'){
-    body.innerHTML='<h2 class="sr-only" id="panel-title">'+p.title+'</h2><div class="resume-sheet"><button class="enlarge" aria-label="放大简历" aria-pressed="false"><img decoding="async" src="'+assetPath(innerWidth<=700?'assets/previews/resume.webp':'assets/documents/resume.webp')+'" alt="朱鲁悦，电子科技大学电子信息硕士在读，百度 Agent 研发实习生，个人项目 Bunny Byte。"></button></div>';
+    const version=$('.pdf-download',detail).search;
+    const preview=assetPath('assets/previews/resume.webp')+version;
+    const full=assetPath('assets/documents/resume.webp')+version;
+    body.innerHTML='<h2 class="sr-only" id="panel-title">'+p.title+'</h2><div class="resume-sheet"><button class="enlarge" aria-label="放大简历" aria-pressed="false"><img decoding="async" src="'+(innerWidth<=700?preview:full)+'" alt="朱鲁悦，电子科技大学电子信息硕士在读，百度 Agent 研发实习生，个人项目 Bunny Byte。"></button></div>';
     const btn=$('.enlarge',body);
     btn.onclick=()=>{
       const expanded=btn.getAttribute('aria-pressed')!=='true';
       btn.setAttribute('aria-pressed',expanded);
       btn.setAttribute('aria-label',expanded?'缩小简历':'放大简历');
-      if(expanded) $('img',btn).src=assetPath('assets/documents/resume.webp');
+      if(expanded) $('img',btn).src=full;
       else $('.resume-sheet').scrollLeft=0;
     };
   }
