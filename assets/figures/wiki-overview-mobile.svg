@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 601" width="880" height="1202" role="img" aria-labelledby="title desc">
+<title id="title">Lost in the Middle 的位置对照</title><desc id="desc">让同一份含答案的材料依次出现在二十份资料中的第 1、5、10、15、20 位，比较 GPT-3.5-Turbo 的问答准确率。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="601" rx="0" fill="#f5f5f7"/>
+<rect x="14" y="14" width="412" height="84" rx="14" fill="#172435"/>
+<g transform="translate(29 30) scale(0.8333333333333334)" fill="none" stroke="#bddbff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6m-15-12h2l1-3 2 7 1-4h2"/></g>
+<text x="59" y="47" fill="#fff" font-size="20" font-weight="590" text-anchor="start">只移动含答案的那份资料</text>
+<text x="30" y="79" fill="#e3ebfa" font-size="16" font-weight="420" text-anchor="start">1 份证据和 19 份干扰材料，题目不变</text>
+<rect x="14" y="125" width="412" height="315" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="28" y="159" fill="#525761" font-size="16" font-weight="500" text-anchor="start">资料位置</text>
+<text x="407" y="159" fill="#525761" font-size="16" font-weight="500" text-anchor="end">答对率</text>
+<text x="28" y="204" fill="#1d1d1f" font-size="16" font-weight="540" text-anchor="start">第 1 位</text>
+<rect x="97" y="186" width="9" height="25" rx="2" fill="#06c"/>
+<rect x="108.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="120" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="131.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="143" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="154.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="166" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="177.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="189" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="200.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="212" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="223.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="235" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="246.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="258" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="269.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="281" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="292.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="304" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="315.5" y="186" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<text x="408" y="205" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="end">75.8%</text>
+<text x="28" y="253" fill="#1d1d1f" font-size="16" font-weight="540" text-anchor="start">第 5 位</text>
+<rect x="97" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="108.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="120" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="131.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="143" y="235" width="9" height="25" rx="2" fill="#06c"/>
+<rect x="154.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="166" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="177.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="189" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="200.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="212" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="223.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="235" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="246.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="258" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="269.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="281" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="292.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="304" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="315.5" y="235" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<text x="408" y="254" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="end">57.2%</text>
+<rect x="21" y="274" width="398" height="47" rx="8" fill="#edf5ff"/>
+<text x="28" y="302" fill="#1d1d1f" font-size="16" font-weight="540" text-anchor="start">第 10 位</text>
+<rect x="97" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="108.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="120" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="131.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="143" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="154.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="166" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="177.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="189" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="200.5" y="284" width="9" height="25" rx="2" fill="#06c"/>
+<rect x="212" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="223.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="235" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="246.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="258" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="269.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="281" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="292.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="304" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="315.5" y="284" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<text x="408" y="303" fill="#06c" font-size="18" font-weight="600" text-anchor="end">53.8%</text>
+<text x="28" y="351" fill="#1d1d1f" font-size="16" font-weight="540" text-anchor="start">第 15 位</text>
+<rect x="97" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="108.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="120" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="131.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="143" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="154.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="166" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="177.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="189" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="200.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="212" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="223.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="235" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="246.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="258" y="333" width="9" height="25" rx="2" fill="#06c"/>
+<rect x="269.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="281" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="292.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="304" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="315.5" y="333" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<text x="408" y="352" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="end">55.4%</text>
+<text x="28" y="400" fill="#1d1d1f" font-size="16" font-weight="540" text-anchor="start">第 20 位</text>
+<rect x="97" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="108.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="120" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="131.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="143" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="154.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="166" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="177.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="189" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="200.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="212" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="223.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="235" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="246.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="258" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="269.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="281" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="292.5" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="304" y="382" width="9" height="25" rx="2" fill="#dbe1e9"/>
+<rect x="315.5" y="382" width="9" height="25" rx="2" fill="#06c"/>
+<text x="408" y="401" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="end">63.2%</text>
+<text x="220" y="469" fill="#525761" font-size="16" font-weight="500" text-anchor="middle">GPT-3.5-Turbo  ·  多文档问答</text>
+<rect x="14" y="495" width="200.5" height="88" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="114.25" y="536" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="middle">闭卷回答</text>
+<text x="114.25" y="561" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">56.1%</text>
+<rect x="225.5" y="495" width="200.5" height="88" rx="12" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="325.75" y="536" fill="#087056" font-size="19" font-weight="620" text-anchor="middle">只给证据</text>
+<text x="325.75" y="561" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">88.3%</text>
+</svg>

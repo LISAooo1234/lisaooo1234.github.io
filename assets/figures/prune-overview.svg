@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 676" width="1000" height="676" role="img" aria-labelledby="title desc">
+<title id="title">长任务生成与验收的两种编排</title><desc id="desc">规划者制定规格后，4.5 版实验每阶段协商条件、实现和评审，再决定返修或进入下一阶段。4.6 版实验先整体构建，再独立验收，未通过仍会返修。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="676" rx="0" fill="#f5f5f7"/>
+<rect x="25" y="25" width="950" height="101" rx="18" fill="#172435"/>
+<g transform="translate(50 44) scale(1.0833333333333333)" fill="none" stroke="#bddbff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="15" y="15" width="7" height="7" rx="2"/><path d="M5.5 9v6a3.5 3.5 0 0 0 3.5 3.5h6M18.5 15V9A3.5 3.5 0 0 0 15 5.5H9"/></g>
+<text x="90" y="66" fill="#fff" font-size="27" font-weight="590" text-anchor="start">规划者把需求写成产品规格</text>
+<text x="51" y="101" fill="#e3ebfa" font-size="22" font-weight="420" text-anchor="start">这两套流程都保留了独立评审，差别是评审第一次在什么时候介入。</text>
+<rect x="25" y="151" width="950" height="192" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="49" y="192" fill="#1d1d1f" font-size="24" font-weight="620" text-anchor="start">Opus 4.5</text>
+<text x="204" y="192" fill="#525761" font-size="21" font-weight="400" text-anchor="start">游戏编辑器</text>
+<text x="943" y="192" fill="#087056" font-size="20" font-weight="550" text-anchor="end">通过后进入下一阶段</text>
+<rect x="67" y="220" width="228.66666666666666" height="60" rx="10" fill="#f5f5f7" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="181.33333333333331" y="258" fill="#1d1d1f" font-size="22" font-weight="540" text-anchor="middle">协商阶段条件</text>
+<path d="M296.66666666666663 250h85" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="384.66666666666663" y="220" width="228.66666666666666" height="60" rx="10" fill="#f5f5f7" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="498.99999999999994" y="258" fill="#1d1d1f" font-size="22" font-weight="540" text-anchor="middle">实现与自测</text>
+<path d="M614.3333333333333 250h85" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="702.3333333333333" y="220" width="228.66666666666666" height="60" rx="10" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="816.6666666666666" y="258" fill="#06c" font-size="22" font-weight="540" text-anchor="middle">独立试玩</text>
+<path d="M816.6666666666666 281v24q0 9-9 9H508q-9 0-9-9V283" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="628.8333333333333" y="301" width="58" height="26" rx="2" fill="#fff"/>
+<text x="657.8333333333333" y="321" fill="#06c" font-size="20" font-weight="530" text-anchor="middle">返修</text>
+<rect x="25" y="360" width="950" height="192" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="49" y="401" fill="#1d1d1f" font-size="24" font-weight="620" text-anchor="start">Opus 4.6</text>
+<text x="204" y="401" fill="#525761" font-size="21" font-weight="400" text-anchor="start">音乐工作站</text>
+<text x="943" y="401" fill="#087056" font-size="20" font-weight="550" text-anchor="end">通过后结束本次构建</text>
+<rect x="67" y="429" width="387.5" height="60" rx="10" fill="#f5f5f7" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="260.75" y="467" fill="#1d1d1f" font-size="22" font-weight="540" text-anchor="middle">完整构建</text>
+<path d="M455.5 459h85" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="543.5" y="429" width="387.5" height="60" rx="10" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="737.25" y="467" fill="#06c" font-size="22" font-weight="540" text-anchor="middle">整体验收</text>
+<path d="M737.25 490v24q0 9-9 9H269.75q-9 0-9-9V492" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="470" y="510" width="58" height="26" rx="2" fill="#fff"/>
+<text x="499" y="530" fill="#06c" font-size="20" font-weight="530" text-anchor="middle">返修</text>
+<rect x="25" y="576" width="950" height="75" rx="14" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="51" y="621.5" fill="#06c" font-size="22" font-weight="590" text-anchor="start">整版验收</text>
+<text x="231" y="621.5" fill="#525761" font-size="21" font-weight="460" text-anchor="start">把检查推迟到整版完成，仍然可能需要多次返修和复验。</text>
+</svg>

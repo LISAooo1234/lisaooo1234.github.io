@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 670" width="880" height="1340" role="img" aria-labelledby="title desc">
+<title id="title">LongMemEval 如何把搜索和阅读拆开</title><desc id="desc">原始对话存为待阅读的内容。用户原话与提炼出的事实用于检索。问题按需加时间限定后查找，读回命中的原话，再摘录、推理和回答。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="670" rx="0" fill="#f5f5f7"/>
+<rect x="14" y="14" width="412" height="84" rx="14" fill="#172435"/>
+<g transform="translate(29 30) scale(0.8333333333333334)" fill="none" stroke="#bddbff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></g>
+<text x="59" y="47" fill="#fff" font-size="20" font-weight="590" text-anchor="start">同一轮对话，保存两种内容</text>
+<text x="30" y="79" fill="#e3ebfa" font-size="16" font-weight="420" text-anchor="start">以「我在考虑把鼓卖掉」为例</text>
+<path d="M220 98V110q0 9 -9 9H123.25q-9 0 -9 9V136" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M220 98V110q0 9 9 9H316.75q9 0 9 9V136" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="14" y="139" width="200.5" height="146" rx="15" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="114.25" y="172" fill="#06c" font-size="18" font-weight="590" text-anchor="middle">Key  检索入口</text>
+<text x="114.25" y="219" fill="#525761" font-size="16" font-weight="460" text-anchor="middle">用户原话与提炼事实</text>
+<text x="114.25" y="247" fill="#525761" font-size="16" font-weight="460" text-anchor="middle">多一种匹配线索</text>
+<rect x="225.5" y="139" width="200.5" height="146" rx="15" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="325.75" y="172" fill="#1d1d1f" font-size="18" font-weight="590" text-anchor="middle">Value  阅读内容</text>
+<text x="325.75" y="219" fill="#525761" font-size="16" font-weight="460" text-anchor="middle">带日期的原始问答</text>
+<text x="325.75" y="247" fill="#525761" font-size="16" font-weight="460" text-anchor="middle">保留「考虑」</text>
+<path d="M114.25 336V288" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="14" y="338" width="200.5" height="85" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="114.25" y="377.5" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="middle">提出问题</text>
+<text x="114.25" y="402.5" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">可加时间范围</text>
+<path d="M325.75 286V335" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="225.5" y="338" width="200.5" height="85" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="325.75" y="377.5" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="middle">读回证据</text>
+<text x="325.75" y="402.5" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">按日期整理原话</text>
+<circle cx="114.25" cy="311" r="3" fill="#06c"/>
+<path d="M114.25 311H323.75" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="181" y="302" width="78" height="21" rx="2" fill="#f5f5f7"/>
+<text x="220" y="317" fill="#06c" font-size="15" font-weight="530" text-anchor="middle">取回原文</text>
+<path d="M321 424V453" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="14" y="457" width="412" height="81" rx="12" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="220" y="494.5" fill="#087056" font-size="19" font-weight="620" text-anchor="middle">逐条摘录后作答</text>
+<text x="220" y="519.5" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">只凭这句话，不能断定鼓已卖掉</text>
+<rect x="14" y="566" width="412" height="90" rx="14" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="30" y="595" fill="#06c" font-size="18" font-weight="580" text-anchor="start">两处分别评分</text>
+<text x="30" y="622" fill="#525761" font-size="16" font-weight="430" text-anchor="start">是否找齐证据，以及读完后能否答对。</text>
+</svg>

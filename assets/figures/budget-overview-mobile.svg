@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 631" width="880" height="1262" role="img" aria-labelledby="title desc">
+<title id="title">Terminal-Bench 资源余量实验</title><desc id="desc">保持模型、运行框架和题目不变，分六档设置资源上限。对照环境故障率与任务成功率，区分排除中断和解出新题。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="631" rx="0" fill="#f5f5f7"/>
+<rect x="14" y="14" width="412" height="84" rx="14" fill="#172435"/>
+<g transform="translate(29 30) scale(0.8333333333333334)" fill="none" stroke="#bddbff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="6" r="3"/><circle cx="14" cy="17" r="3"/></g>
+<text x="59" y="47" fill="#fff" font-size="20" font-weight="590" text-anchor="start">Terminal-Bench 2.0</text>
+<text x="30" y="79" fill="#e3ebfa" font-size="16" font-weight="420" text-anchor="start">固定模型、执行框架和题目，只改资源上限</text>
+<text x="20" y="138" fill="#1d1d1f" font-size="18" font-weight="590" text-anchor="start">资源上限相对预留量</text>
+<path d="M42 171H386" stroke="#d9dce1" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="42" cy="171" r="7" fill="#06c"/>
+<text x="42" y="204" fill="#06c" font-size="15" font-weight="570" text-anchor="middle">1 倍</text>
+<circle cx="109" cy="171" r="5" fill="#aab2be"/>
+<text x="109" y="204" fill="#525761" font-size="15" font-weight="440" text-anchor="middle">1.5 倍</text>
+<circle cx="173" cy="171" r="5" fill="#aab2be"/>
+<text x="173" y="204" fill="#525761" font-size="15" font-weight="440" text-anchor="middle">2 倍</text>
+<circle cx="235" cy="171" r="7" fill="#06c"/>
+<text x="235" y="204" fill="#06c" font-size="15" font-weight="570" text-anchor="middle">3 倍</text>
+<circle cx="298" cy="171" r="5" fill="#aab2be"/>
+<text x="298" y="204" fill="#525761" font-size="15" font-weight="440" text-anchor="middle">4 倍</text>
+<circle cx="386" cy="171" r="7" fill="#06c"/>
+<text x="386" y="204" fill="#06c" font-size="15" font-weight="570" text-anchor="middle">无硬上限</text>
+<rect x="14" y="230" width="412" height="170" rx="15" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="28" y="262" fill="#1d1d1f" font-size="18" font-weight="610" text-anchor="start">环境故障率</text>
+<text x="411" y="262" fill="#525761" font-size="14" font-weight="400" text-anchor="end">正文给出的三个观测点</text>
+<text x="28" y="298" fill="#525761" font-size="16" font-weight="460" text-anchor="start">1 倍</text>
+<rect x="114" y="285" width="220" height="13" rx="4" fill="#ebeff4"/>
+<rect x="114" y="285" width="212.66666666666666" height="13" rx="4" fill="#bc6749"/>
+<text x="412" y="298" fill="#1d1d1f" font-size="17" font-weight="590" text-anchor="end">5.8%</text>
+<text x="28" y="336" fill="#525761" font-size="16" font-weight="460" text-anchor="start">3 倍</text>
+<rect x="114" y="323" width="220" height="13" rx="4" fill="#ebeff4"/>
+<rect x="114" y="323" width="77" height="13" rx="4" fill="#70879f"/>
+<text x="412" y="336" fill="#1d1d1f" font-size="17" font-weight="590" text-anchor="end">2.1%</text>
+<text x="28" y="374" fill="#525761" font-size="16" font-weight="460" text-anchor="start">无硬上限</text>
+<rect x="114" y="361" width="220" height="13" rx="4" fill="#ebeff4"/>
+<rect x="114" y="361" width="18.333333333333332" height="13" rx="4" fill="#087056"/>
+<text x="412" y="374" fill="#1d1d1f" font-size="17" font-weight="590" text-anchor="end">0.5%</text>
+<rect x="14" y="419" width="200.5" height="116" rx="14" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="114.25" y="451" fill="#1d1d1f" font-size="17" font-weight="580" text-anchor="middle">1 倍到 3 倍</text>
+<text x="114.25" y="484" fill="#525761" font-size="16" font-weight="520" text-anchor="middle">故障减少</text>
+<text x="114.25" y="508" fill="#525761" font-size="16" font-weight="520" text-anchor="middle">得分变化不显著</text>
+<rect x="225.5" y="419" width="200.5" height="116" rx="14" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="325.75" y="451" fill="#1d1d1f" font-size="17" font-weight="580" text-anchor="middle">3 倍到无硬上限</text>
+<text x="325.75" y="484" fill="#06c" font-size="16" font-weight="520" text-anchor="middle">成功率再升</text>
+<text x="325.75" y="508" fill="#06c" font-size="16" font-weight="520" text-anchor="middle">近 4 个百分点</text>
+<text x="220" y="581" fill="#1d1d1f" font-size="17" font-weight="550" text-anchor="middle">首尾两档任务成功率相差约 6 个百分点</text>
+</svg>

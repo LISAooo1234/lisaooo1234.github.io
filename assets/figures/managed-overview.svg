@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" role="img" aria-labelledby="title desc">
+<title id="title">Claude Managed Agents 的三个独立组件</title><desc id="desc">编排器凭会话 ID 唤醒控制程序。控制程序通过会话服务追加和读取事件，调用沙箱或外部服务并接收结果。控制程序和执行环境都可以替换，历史事件独立保留。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="680" rx="0" fill="#f5f5f7"/>
+<rect x="278" y="22" width="444" height="87" rx="16" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="500" y="61.5" fill="#fff" font-size="26" font-weight="620" text-anchor="middle">编排器</text>
+<text x="500" y="94.5" fill="#d5e4f8" font-size="21" font-weight="430" text-anchor="middle">用会话 ID 唤醒控制程序</text>
+<path d="M500 110V172" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="25" y="182" width="241" height="265" rx="18" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<g transform="translate(50 206) scale(1.125)" fill="none" stroke="#06c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></g>
+<text x="50" y="274" fill="#1d1d1f" font-size="27" font-weight="620" text-anchor="start">Session</text>
+<text x="50" y="315" fill="#1d1d1f" font-size="24" font-weight="580" text-anchor="start">会话服务</text>
+<text x="50" y="367" fill="#525761" font-size="21" font-weight="440" text-anchor="start">只追加事件</text>
+<text x="50" y="398.5" fill="#525761" font-size="21" font-weight="440" text-anchor="start">保留完整历史</text>
+<rect x="379" y="175" width="240" height="277" rx="18" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<g transform="translate(403 205) scale(1.2083333333333333)" fill="none" stroke="#06c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="15" y="15" width="7" height="7" rx="2"/><path d="M5.5 9v6a3.5 3.5 0 0 0 3.5 3.5h6M18.5 15V9A3.5 3.5 0 0 0 15 5.5H9"/></g>
+<text x="403" y="274" fill="#06c" font-size="27" font-weight="610" text-anchor="start">Harness</text>
+<text x="403" y="315" fill="#1d1d1f" font-size="24" font-weight="580" text-anchor="start">控制程序</text>
+<text x="403" y="361" fill="#525761" font-size="21" font-weight="440" text-anchor="start">按需组装上下文</text>
+<text x="403" y="392.5" fill="#525761" font-size="21" font-weight="440" text-anchor="start">调用模型与工具</text>
+<rect x="738" y="168" width="239" height="127" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="857.5" y="227.5" fill="#1d1d1f" font-size="26" font-weight="620" text-anchor="middle">Sandbox</text>
+<text x="857.5" y="260.5" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">按需运行代码</text>
+<rect x="738" y="329" width="239" height="127" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="857.5" y="388.5" fill="#1d1d1f" font-size="26" font-weight="620" text-anchor="middle">外部工具</text>
+<text x="857.5" y="421.5" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">连接独立服务</text>
+<path d="M378 268H269" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="322" y="249" fill="#525761" font-size="18" font-weight="500" text-anchor="middle">写事件</text>
+<path d="M267 370H376" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="322" y="353" fill="#06c" font-size="18" font-weight="520" text-anchor="middle">读历史</text>
+<path d="M620 217H735" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="678" y="203" fill="#525761" font-size="18" font-weight="400" text-anchor="middle">调用</text>
+<path d="M737 257H622" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="678" y="284" fill="#06c" font-size="18" font-weight="400" text-anchor="middle">返回</text>
+<path d="M620 378H735" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="678" y="364" fill="#525761" font-size="18" font-weight="400" text-anchor="middle">调用</text>
+<path d="M737 418H622" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="678" y="445" fill="#06c" font-size="18" font-weight="400" text-anchor="middle">返回</text>
+<rect x="25" y="497" width="950" height="145" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<path d="M499 517V622" stroke="#d9dce1" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="49" y="543" fill="#1d1d1f" font-size="23" font-weight="610" text-anchor="start">控制程序中断</text>
+<text x="49" y="590" fill="#525761" font-size="21" font-weight="400" text-anchor="start">新进程读回会话，重建本轮输入。</text>
+<text x="523" y="543" fill="#1d1d1f" font-size="23" font-weight="610" text-anchor="start">执行环境中断</text>
+<text x="523" y="590" fill="#525761" font-size="21" font-weight="400" text-anchor="start">故障作为结果返回，临时文件未必保留。</text>
+</svg>

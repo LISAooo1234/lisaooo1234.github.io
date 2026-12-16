@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 632" width="880" height="1264" role="img" aria-labelledby="title desc">
+<title id="title">MemoryOS 的写入、更新和检索</title><desc id="desc">短期队列满时，最早的对话页进入中期话题段。高热话题用于更新长期画像和事实。回答时并行读取近期对话、相关话题页及长期信息。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="632" rx="0" fill="#f5f5f7"/>
+<rect x="14" y="14" width="412" height="76" rx="12" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="220" y="49" fill="#fff" font-size="19" font-weight="620" text-anchor="middle">新对话写入一页</text>
+<text x="220" y="74" fill="#d5e4f8" font-size="16" font-weight="430" text-anchor="middle">保留问答和时间</text>
+<path d="M109 90v29" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="14" y="122" width="356" height="83" rx="13" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="30" y="153" fill="#1d1d1f" font-size="18" font-weight="610" text-anchor="start">短期记忆  STM</text>
+<text x="30" y="185" fill="#525761" font-size="16" font-weight="400" text-anchor="start">最近的 7 页</text>
+<text x="352" y="185" fill="#06c" font-size="16" font-weight="530" text-anchor="end">全部读取</text>
+<path d="M109 206v36" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="127" y="232" fill="#06c" font-size="16" font-weight="500" text-anchor="start">最早的页移出</text>
+<path d="M371 164H406" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="406" cy="164" r="3.3" fill="#777e89"/>
+<rect x="14" y="246" width="356" height="83" rx="13" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="30" y="277" fill="#1d1d1f" font-size="18" font-weight="610" text-anchor="start">中期记忆  MTM</text>
+<text x="30" y="309" fill="#525761" font-size="16" font-weight="400" text-anchor="start">按话题组织成段</text>
+<text x="352" y="309" fill="#06c" font-size="16" font-weight="530" text-anchor="end">先选段，再取页</text>
+<path d="M109 330v36" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="127" y="356" fill="#06c" font-size="16" font-weight="500" text-anchor="start">高热话题更新长期记忆</text>
+<path d="M371 288H406" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="406" cy="288" r="3.3" fill="#777e89"/>
+<rect x="14" y="370" width="356" height="83" rx="13" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="30" y="401" fill="#1d1d1f" font-size="18" font-weight="610" text-anchor="start">长期记忆  LPM</text>
+<text x="30" y="433" fill="#525761" font-size="16" font-weight="400" text-anchor="start">画像与长期事实</text>
+<text x="352" y="433" fill="#06c" font-size="16" font-weight="530" text-anchor="end">画像和相关事实</text>
+<path d="M371 412H406" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="406" cy="412" r="3.3" fill="#777e89"/>
+<path d="M406 164V468q0 14-14 14H228q-10 0-10 11v8" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="124" y="487" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">按问题读取三层记忆</text>
+<path d="M406 314H373" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="14" y="505" width="412" height="78" rx="12" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="220" y="541" fill="#087056" font-size="19" font-weight="620" text-anchor="middle">组装证据，生成回答</text>
+<text x="220" y="566" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">命中记录也会影响话题热度</text>
+<text x="220" y="612" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">LoCoMo 设置下，先选 5 段，再合计取 10 页。</text>
+</svg>

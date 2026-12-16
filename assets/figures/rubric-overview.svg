@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 753" width="1000" height="753" role="img" aria-labelledby="title desc">
+<title id="title">大淘宝营销策略的 Auto Rubrics</title><desc id="desc">同条件下已有业务结果的方案对用于提炼规则，经双侧筛选，留下的规则可用于新方案初筛。多次验证一致的高置信方案对可进入训练集。新方案的线上反馈进入下一次迭代。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="753" rx="0" fill="#f5f5f7"/>
+<rect x="52" y="31" width="790" height="98" rx="16" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="447" y="76" fill="#fff" font-size="26" font-weight="620" text-anchor="middle">历史方案对</text>
+<text x="447" y="109" fill="#d5e4f8" font-size="21" font-weight="430" text-anchor="middle">在同一输入下，用线上实验结果标出方案优劣</text>
+<rect x="22" y="207" width="295" height="166" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="169" y="251" fill="#1d1d1f" font-size="24" font-weight="580" text-anchor="middle">规则供给</text>
+<text x="169" y="300" fill="#525761" font-size="20" font-weight="440" text-anchor="middle">比较优劣方案和参数分布</text>
+<text x="169" y="332" fill="#525761" font-size="20" font-weight="440" text-anchor="middle">生成候选判据，合并重复项</text>
+<path d="M318 287h31" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="352" y="207" width="295" height="166" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="499" y="251" fill="#1d1d1f" font-size="24" font-weight="580" text-anchor="middle">双侧筛选</text>
+<text x="499" y="300" fill="#525761" font-size="20" font-weight="440" text-anchor="middle">既查坏方案，也查好方案</text>
+<text x="499" y="332" fill="#525761" font-size="20" font-weight="440" text-anchor="middle">换序、重采样和交叉验证</text>
+<path d="M648 287h31" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="682" y="207" width="295" height="166" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="829" y="251" fill="#1d1d1f" font-size="24" font-weight="580" text-anchor="middle">偏好对验证</text>
+<text x="829" y="300" fill="#525761" font-size="20" font-weight="440" text-anchor="middle">同一对方案独立判断三次</text>
+<text x="829" y="332" fill="#525761" font-size="20" font-weight="440" text-anchor="middle">检查与线上偏好是否一致</text>
+<path d="M172 130V204" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M744 130V204" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="196" y="175" fill="#525761" font-size="20" font-weight="400" text-anchor="start">从差异中找规律</text>
+<text x="599" y="175" fill="#525761" font-size="20" font-weight="400" text-anchor="start">核对原标注</text>
+<path d="M497 375v24q0 16-16 16H227q-16 0-16 16v20" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<path d="M831 375V451" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="24" y="455" width="452" height="103" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="250" y="502.5" fill="#06c" font-size="26" font-weight="620" text-anchor="middle">留下可复用的判据</text>
+<text x="250" y="535.5" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">供模型评委比较新方案</text>
+<rect x="513" y="455" width="460" height="103" rx="16" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="743" y="502.5" fill="#087056" font-size="26" font-weight="620" text-anchor="middle">留下高置信偏好对</text>
+<text x="743" y="535.5" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">三次同向且符合线上标注，纳入训练</text>
+<path d="M233 560V610" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="24" y="615" width="818" height="110" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="433" y="666" fill="#1d1d1f" font-size="26" font-weight="620" text-anchor="middle">新方案通过约束检查后，再做线上对照</text>
+<text x="433" y="699" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">离线评分安排试验顺序，经营效果仍要回到真实流量检验</text>
+<path d="M844 671H958Q982 671 982 647V102Q982 79 959 79H845" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="961" y="633" fill="#06c" font-size="18" font-weight="530" text-anchor="end">新结果回流</text>
+</svg>

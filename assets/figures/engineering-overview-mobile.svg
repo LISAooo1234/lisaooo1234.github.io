@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 664" width="880" height="1328" role="img" aria-labelledby="title desc">
+<title id="title">OpenAI 两类工程任务的验收边界</title><desc id="desc">仓库改动在结构、浏览器和审查都通过后可以合并。性能告警修复需要工程师部署，再看用户请求中的实际表现。完全恢复才结案，否则回查或拆出剩余问题。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="664" rx="0" fill="#f5f5f7"/>
+<text x="18" y="38" fill="#1d1d1f" font-size="21" font-weight="610" text-anchor="start">两份报告，两种结束条件</text>
+<rect x="14" y="58" width="412" height="266" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="31" y="93" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="start">仓库内验收</text>
+<text x="406" y="92" fill="#525761" font-size="15" font-weight="480" text-anchor="end">Harness Engineering</text>
+<circle cx="39" cy="131" r="4" fill="#06c"/>
+<text x="55" y="136" fill="#525761" font-size="16" font-weight="400" text-anchor="start">人定标准，Codex 在独立工作区改代码</text>
+<path d="M39 140v28" stroke="#bad7f5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="39" cy="178" r="4" fill="#06c"/>
+<text x="55" y="183" fill="#525761" font-size="16" font-weight="400" text-anchor="start">检查依赖与浏览器行为，智能体互审</text>
+<path d="M39 187v28" stroke="#bad7f5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="39" cy="225" r="4" fill="#06c"/>
+<text x="55" y="230" fill="#525761" font-size="16" font-weight="400" text-anchor="start">发现问题就退回修改，再跑检查</text>
+<rect x="29" y="255" width="381" height="50" rx="9" fill="#e9f6f0"/>
+<text x="219" y="287" fill="#087056" font-size="17" font-weight="560" text-anchor="middle">条件满足，可以合并</text>
+<rect x="14" y="344" width="412" height="266" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="31" y="379" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="start">线上验收</text>
+<text x="406" y="378" fill="#525761" font-size="15" font-weight="480" text-anchor="end">Performance Factory</text>
+<circle cx="39" cy="417" r="4" fill="#06c"/>
+<text x="55" y="422" fill="#525761" font-size="16" font-weight="400" text-anchor="start">告警建任务，调度器派助手调查</text>
+<path d="M39 426v28" stroke="#bad7f5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="39" cy="464" r="4" fill="#06c"/>
+<text x="55" y="469" fill="#525761" font-size="16" font-weight="400" text-anchor="start">独立复核后，由工程师决定是否部署</text>
+<path d="M39 473v28" stroke="#bad7f5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="39" cy="511" r="4" fill="#06c"/>
+<text x="55" y="516" fill="#525761" font-size="16" font-weight="400" text-anchor="start">订阅唤醒助手，核对线上实际表现</text>
+<rect x="29" y="541" width="381" height="50" rx="9" fill="#e9f6f0"/>
+<text x="219" y="573" fill="#087056" font-size="17" font-weight="560" text-anchor="middle">恢复才结案，部分恢复另开任务</text>
+<text x="220" y="641" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">两套工作流并列比较，不代表先后顺序。</text>
+</svg>

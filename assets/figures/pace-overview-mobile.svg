@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 634" width="880" height="1268" role="img" aria-labelledby="title desc">
+<title id="title">AI 研发的三种不同度量</title><desc id="desc">固定目标的代码提速、弱监督实验追回的性能差距、下一步建议的偏好判断，是三个独立实验。三个结果不能合成完整研发周期的提速倍数。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="634" rx="0" fill="#f5f5f7"/>
+<rect x="14" y="14" width="412" height="84" rx="14" fill="#172435"/>
+<g transform="translate(29 30) scale(0.8333333333333334)" fill="none" stroke="#bddbff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8A9 9 0 0 0 5 6L3 9M3 4v5h5M4 16a9 9 0 0 0 15 2l2-3m0 5v-5h-5"/></g>
+<text x="59" y="47" fill="#fff" font-size="20" font-weight="590" text-anchor="start">AI 参与研究的三个位置</text>
+<text x="30" y="79" fill="#e3ebfa" font-size="16" font-weight="420" text-anchor="start">三组独立实验，测量的是不同的能力</text>
+<rect x="14" y="116" width="412" height="120" rx="15" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="28" y="148" fill="#06c" font-size="16" font-weight="560" text-anchor="start">01</text>
+<text x="60" y="149" fill="#1d1d1f" font-size="20" font-weight="600" text-anchor="start">执行实验</text>
+<text x="408" y="152" fill="#06c" font-size="24" font-weight="600" text-anchor="end">约 52 倍</text>
+<text x="28" y="188" fill="#525761" font-size="16" font-weight="400" text-anchor="start">同一段训练代码，正确性检查固定</text>
+<text x="28" y="217" fill="#06c" font-size="16" font-weight="530" text-anchor="start">相对起始代码的提速倍数</text>
+<rect x="14" y="247" width="412" height="120" rx="15" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="28" y="279" fill="#06c" font-size="16" font-weight="560" text-anchor="start">02</text>
+<text x="60" y="280" fill="#1d1d1f" font-size="20" font-weight="600" text-anchor="start">设计实验</text>
+<text x="408" y="283" fill="#06c" font-size="24" font-weight="600" text-anchor="end">97%</text>
+<text x="28" y="319" fill="#525761" font-size="16" font-weight="400" text-anchor="start">人给目标和评分办法，智能体试方法</text>
+<text x="28" y="348" fill="#06c" font-size="16" font-weight="530" text-anchor="start">追回的性能差距占比</text>
+<rect x="14" y="378" width="412" height="120" rx="15" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="28" y="410" fill="#06c" font-size="16" font-weight="560" text-anchor="start">03</text>
+<text x="60" y="411" fill="#1d1d1f" font-size="20" font-weight="600" text-anchor="start">决定下一步</text>
+<text x="408" y="414" fill="#06c" font-size="24" font-weight="600" text-anchor="end">64%</text>
+<text x="28" y="450" fill="#525761" font-size="16" font-weight="400" text-anchor="start">只给此前的记录，另一个模型评判</text>
+<text x="28" y="479" fill="#06c" font-size="16" font-weight="530" text-anchor="start">129 次困难选择中建议胜出占比</text>
+<rect x="14" y="545" width="412" height="75" rx="14" fill="#fff4eb" stroke="#ead2c0" stroke-width="1.4"/>
+<text x="30" y="574" fill="#a74321" font-size="18" font-weight="580" text-anchor="start">比较边界</text>
+<text x="30" y="601" fill="#525761" font-size="16" font-weight="430" text-anchor="start">三项结果都不能直接代表整轮研发的速度。</text>
+</svg>

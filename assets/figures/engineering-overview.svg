@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 716" width="1000" height="716" role="img" aria-labelledby="title desc">
+<title id="title">OpenAI 两类工程任务的验收边界</title><desc id="desc">仓库改动在结构、浏览器和审查都通过后可以合并。性能告警修复需要工程师部署，再看用户请求中的实际表现。完全恢复才结案，否则回查或拆出剩余问题。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="716" rx="0" fill="#f5f5f7"/>
+<text x="32" y="56" fill="#1d1d1f" font-size="30" font-weight="620" text-anchor="start">同样是 Codex，两种结束条件</text>
+<text x="964" y="54" fill="#525761" font-size="21" font-weight="400" text-anchor="end">两份工程报告对读</text>
+<rect x="24" y="88" width="465" height="540" rx="18" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="48" y="132" fill="#1d1d1f" font-size="25" font-weight="610" text-anchor="start">仓库内的代码改动</text>
+<text x="48" y="165" fill="#525761" font-size="19" font-weight="400" text-anchor="start">Harness Engineering</text>
+<rect x="47" y="189" width="361" height="90" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="227.5" y="230" fill="#1d1d1f" font-size="26" font-weight="620" text-anchor="middle">人给出验收条件</text>
+<text x="227.5" y="263" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">独立工作区中改代码</text>
+<path d="M229 281v20" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="47" y="305" width="361" height="90" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="227.5" y="346" fill="#1d1d1f" font-size="26" font-weight="620" text-anchor="middle">结构检查与浏览器验证</text>
+<text x="227.5" y="379" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">验证页面变化和依赖边界</text>
+<path d="M229 397v20" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="47" y="421" width="361" height="90" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="227.5" y="462" fill="#06c" font-size="26" font-weight="620" text-anchor="middle">智能体互审</text>
+<text x="227.5" y="495" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">问题退回修正，重新跑检查</text>
+<path d="M409 466h28q19 0 19-19V244q0-17-18-17h-26" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="431" y="357" fill="#06c" font-size="18" font-weight="560" text-anchor="middle">返修</text>
+<path d="M228 512v30" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="47" y="545" width="419" height="61" rx="12" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="256" y="584" fill="#087056" font-size="21" font-weight="560" text-anchor="middle">满足仓库条件，可以合并</text>
+<rect x="510" y="88" width="465" height="540" rx="18" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="534" y="132" fill="#1d1d1f" font-size="25" font-weight="610" text-anchor="start">线上的性能告警</text>
+<text x="534" y="165" fill="#525761" font-size="19" font-weight="400" text-anchor="start">Performance Factory</text>
+<rect x="533" y="189" width="361" height="90" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="713.5" y="230" fill="#1d1d1f" font-size="26" font-weight="620" text-anchor="middle">报警创建任务</text>
+<text x="713.5" y="263" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">调度器派发调查，服务保留状态</text>
+<path d="M715 281v20" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="533" y="305" width="361" height="90" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="713.5" y="346" fill="#1d1d1f" font-size="26" font-weight="620" text-anchor="middle">独立复核与修复</text>
+<text x="713.5" y="379" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">工程师决定是否部署</text>
+<path d="M715 397v20" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="533" y="421" width="361" height="90" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="713.5" y="462" fill="#06c" font-size="26" font-weight="620" text-anchor="middle">订阅唤醒验证</text>
+<text x="713.5" y="495" fill="#525761" font-size="21" font-weight="430" text-anchor="middle">检查受影响的线上请求</text>
+<path d="M895 466h28q19 0 19-19V244q0-17-18-17h-26" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="917" y="357" fill="#06c" font-size="18" font-weight="560" text-anchor="middle">回查</text>
+<path d="M714 512v30" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="533" y="545" width="419" height="61" rx="12" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="742" y="584" fill="#087056" font-size="21" font-weight="560" text-anchor="middle">指标恢复，结束调查</text>
+<text x="500" y="677" fill="#525761" font-size="22" font-weight="400" text-anchor="middle">如果线上只恢复了一部分，未解决的症状另开任务跟进。</text>
+</svg>

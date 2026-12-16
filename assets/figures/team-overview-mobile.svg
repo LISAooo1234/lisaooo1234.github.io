@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 695" width="880" height="1390" role="img" aria-labelledby="title desc">
+<title id="title">多智能体研究的分工、汇总与补查</title><desc id="desc">主助手把研究计划存到外部记忆，每批子助手持有自己的上下文并调用检索工具。主助手汇总后决定继续调查还是生成报告，引用助手定位原始证据。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="695" rx="0" fill="#f5f5f7"/>
+<rect x="14" y="15" width="236" height="83" rx="12" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="132" y="53.5" fill="#fff" font-size="19" font-weight="620" text-anchor="middle">主研究助手</text>
+<text x="132" y="78.5" fill="#d5e4f8" font-size="16" font-weight="430" text-anchor="middle">拆问题，定分工</text>
+<rect x="301" y="15" width="125" height="83" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="363.5" y="53.5" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="middle">外部记忆</text>
+<text x="363.5" y="78.5" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">研究计划</text>
+<path d="M251 45H298" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M300 72H253" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<path d="M136 99V126q0 9 -9 9H106q-9 0 -9 9V168" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M136 99V126q0 9 9 9H265q9 0 9 9V168" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="14" y="171" width="167" height="136" rx="14" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="97" y="208" fill="#1d1d1f" font-size="18" font-weight="630" text-anchor="middle">子助手 A</text>
+<text x="97" y="242" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">独立上下文</text>
+<text x="97" y="276" fill="#06c" font-size="16" font-weight="540" text-anchor="middle">反复检索核对</text>
+<rect x="194" y="171" width="167" height="136" rx="14" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="277" y="208" fill="#1d1d1f" font-size="18" font-weight="630" text-anchor="middle">子助手 B</text>
+<text x="277" y="242" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">独立上下文</text>
+<text x="277" y="276" fill="#06c" font-size="16" font-weight="540" text-anchor="middle">反复检索核对</text>
+<path d="M97 308V332q0 9 9 9H167q9 0 9 9V370" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M274 308V332q0 9 -9 9H185q-9 0 -9 9V370" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="14" y="373" width="347" height="91" rx="12" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="187.5" y="415.5" fill="#06c" font-size="19" font-weight="620" text-anchor="middle">主助手汇总证据</text>
+<text x="187.5" y="440.5" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">等同批子助手完成，再决定下一步</text>
+<path d="M363 414H402Q421 414 421 395V143Q421 120 399 120H205Q190 120 190 104V100" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="390" y="238" fill="#06c" font-size="16" font-weight="560" text-anchor="middle">缺口</text>
+<text x="390" y="266" fill="#06c" font-size="16" font-weight="560" text-anchor="middle">触发</text>
+<text x="390" y="294" fill="#06c" font-size="16" font-weight="560" text-anchor="middle">补查</text>
+<path d="M176 465V519" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="197" y="497" fill="#087056" font-size="16" font-weight="530" text-anchor="start">证据充分</text>
+<rect x="14" y="522" width="412" height="89" rx="12" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="220" y="563.5" fill="#087056" font-size="19" font-weight="620" text-anchor="middle">引用助手</text>
+<text x="220" y="588.5" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">把每条结论连回原始资料</text>
+<text x="220" y="660" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">图中画出两条支线，实际数量取决于任务。</text>
+</svg>

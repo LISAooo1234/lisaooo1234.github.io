@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 654" width="880" height="1308" role="img" aria-labelledby="title desc">
+<title id="title">AlphaEvolve 的程序搜索架构</title><desc id="desc">工程师锁定可修改范围与评估方式。程序库采样父程序和参考方案，模型提出差异，控制器应用修改，评估器执行候选并将成绩写回。独立测试后再决定部署。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="654" rx="0" fill="#f5f5f7"/>
+<rect x="14" y="14" width="412" height="84" rx="14" fill="#172435"/>
+<g transform="translate(29 30) scale(0.8333333333333334)" fill="none" stroke="#bddbff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="6" r="3"/><circle cx="14" cy="17" r="3"/></g>
+<text x="59" y="47" fill="#fff" font-size="20" font-weight="590" text-anchor="start">工程师划定搜索范围</text>
+<text x="30" y="79" fill="#e3ebfa" font-size="16" font-weight="420" text-anchor="start">起始程序、允许改的片段、自动评估器</text>
+<rect x="22" y="135" width="329" height="80" rx="12" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="186.5" y="172" fill="#06c" font-size="19" font-weight="620" text-anchor="middle">程序库采样</text>
+<text x="186.5" y="197" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">父程序、参考解与表现记录</text>
+<path d="M186 99V132" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="22" y="239" width="329" height="80" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="186.5" y="276" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="middle">组装提示词</text>
+<text x="186.5" y="301" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">提供代码和评估反馈</text>
+<path d="M186 215V236" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="22" y="343" width="329" height="80" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="186.5" y="380" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="middle">模型提出补丁</text>
+<text x="186.5" y="405" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">控制器把修改应用到父程序</text>
+<path d="M186 319V340" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="22" y="447" width="329" height="80" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="186.5" y="484" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="middle">评估器执行</text>
+<text x="186.5" y="509" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">从低成本检查到负载模拟</text>
+<path d="M186 423V444" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M353 486H391Q411 486 411 466V195Q411 175 390 175H354" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="380" y="291" fill="#06c" font-size="16" font-weight="570" text-anchor="middle">方案</text>
+<text x="380" y="323" fill="#06c" font-size="16" font-weight="570" text-anchor="middle">成绩</text>
+<text x="380" y="355" fill="#06c" font-size="16" font-weight="570" text-anchor="middle">入库</text>
+<rect x="14" y="564" width="412" height="76" rx="14" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="30" y="593" fill="#087056" font-size="18" font-weight="580" text-anchor="start">部署前再检验</text>
+<text x="30" y="620" fill="#525761" font-size="16" font-weight="430" text-anchor="start">用未参与搜索的近期负载检验，再看全机群实测。</text>
+</svg>

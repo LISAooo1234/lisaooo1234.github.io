@@ -1271,3 +1271,60 @@ dialog::backdrop{backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filt
  .reading.with-concept .opening{margin:9px 0 14px;line-height:1.72}
  .concept-map{max-width:clamp(560px,calc(100svh - 238px),100%);margin-inline:auto}
 }
+
+/* Give evidence maps and reading exercises their own layout in the notebook. */
+.concept-title span{min-width:0}
+.reading .concept-map figcaption div{align-items:baseline;gap:5px 16px}
+.reading .concept-map figcaption a{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+.concept-enlarge{flex:none;margin-left:auto}
+.reading.with-concept .reader-meta a{min-height:28px}
+.reading.with-concept section p{overflow-wrap:anywhere}
+.reading .note-exercise{font:400 15px/1.72 DM,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:24px 26px;margin:25px 0 29px;letter-spacing:0;background:var(--surface);border-radius:18px}
+.note-exercise figcaption{font-size:18px;line-height:1.5;font-weight:590;text-wrap:pretty}
+.exercise-options{display:flex;align-items:center;flex-wrap:wrap;gap:3px;background:#e7e7eb;width:fit-content;max-width:100%;padding:3px;border-radius:20px;margin:17px 0 20px}
+.exercise-options button{padding:7px 16px;font-size:14px;line-height:1.6;border-radius:20px;white-space:nowrap}
+.exercise-options button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 5px #11182215;font-weight:510}
+.reading section .exercise-results p{font-size:15px;line-height:1.8;color:var(--secondary);margin:14px 0 0}
+.exercise-results b,.exercise-results strong{font-weight:580}
+.day-track,.grade-row>div{height:13px;border-radius:8px;display:flex;overflow:hidden;background:#e0e3e8}
+.day-track i:first-child,.grade-row i{display:block;background:var(--action);height:100%;transition:width .28s var(--ease)}
+.day-track i+i{width:60%;background:#8b99ab}
+.time-key{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:14px;margin:10px 0;color:var(--secondary)}
+.time-key span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--action);margin-right:7px;border-radius:50%}
+.time-key span+span:before{background:#8b99ab}
+.place-row,.grade-row{display:grid;align-items:center;grid-template-columns:70px 1fr 95px;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.place-row span{color:var(--secondary)}
+.place-row strong,.grade-row b{text-align:right}
+.place-row .yes{color:#087056}
+.place-row .no{color:#a74321}
+.grade-row{grid-template-columns:54px 1fr 67px 40px}
+.grade-row i{border-radius:7px}
+.grade-row:nth-child(2) i{background:#30846e}
+.timer-ruler{margin:23px 7px 35px;display:flex;justify-content:space-between;height:18px;position:relative;border-bottom:2px solid #c3c9d3}
+.timer-ruler span{font-size:12px;color:var(--muted);transform:translateY(22px)}
+.timer-ruler i,.timer-ruler b{position:absolute;bottom:-6px;width:3px;height:24px;background:#7e8898}
+.timer-ruler b{background:var(--action);width:12px;height:12px;border-radius:50%;transform:translateX(-50%)}
+.exercise-results details{margin-top:16px}
+.exercise-results summary{font-weight:500;color:var(--accent);cursor:pointer}
+@media(max-width:620px){
+ .reading .note-exercise{padding:18px 15px}
+ .note-exercise figcaption{font-size:16px}
+ .exercise-options button{padding:8px 11px;font-size:13px}
+ .exercise-options{gap:1px;margin:14px 0}
+ .place-row{grid-template-columns:45px 1fr 57px;gap:6px;font-size:13px}
+ .grade-row{grid-template-columns:46px 1fr 57px 36px;gap:7px;font-size:12px}
+ .time-key{font-size:12px;gap:6px 12px}
+ .reading section .exercise-results p{font-size:14px}
+}
+@media(max-width:360px){
+ .exercise-options button{font-size:12px;padding:7px 8px}
+ .place-row{font-size:12px}
+ .reading .concept-map figcaption a{font-size:12px}
+}
+.title-phrase{display:inline-block;max-width:100%;white-space:pre-wrap;vertical-align:top;text-wrap:balance}
+.entry-note strong:has(.title-phrase),.reader-head h2:has(.title-phrase){text-wrap:wrap}
+@media(max-width:380px){
+ .reading.with-concept .reader-meta{gap:4px}
+ .reading.with-concept .reader-meta a{flex:none;font-size:11px;gap:3px}
+ .reading.with-concept .note-meta{letter-spacing:0;font-size:12px}
+}

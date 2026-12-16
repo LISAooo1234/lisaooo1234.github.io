@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 653" width="880" height="1306" role="img" aria-labelledby="title desc">
+<title id="title">MT-Bench 的两种一致率</title><desc id="desc">首轮同一对回答分别由 GPT-4 和人类判断。保留平局时比较 1343 票，排除平局时比较 859 票。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="653" rx="0" fill="#f5f5f7"/>
+<rect x="14" y="14" width="412" height="84" rx="14" fill="#172435"/>
+<g transform="translate(29 30) scale(0.8333333333333334)" fill="none" stroke="#bddbff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="7" r="4"/><path d="M2 21a8 8 0 0 1 12-6m0 3 3 3 5-7"/></g>
+<text x="59" y="47" fill="#fff" font-size="20" font-weight="590" text-anchor="start">MT-Bench  /  首轮回答</text>
+<text x="30" y="79" fill="#e3ebfa" font-size="16" font-weight="420" text-anchor="start">同一对候选答案，两类评委分别比较</text>
+<path d="M220 98V109q0 9 -9 9H123.25q-9 0 -9 9V134" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M220 98V109q0 9 9 9H316.75q9 0 9 9V134" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="14" y="137" width="200.5" height="120" rx="15" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="114.25" y="170" fill="#1d1d1f" font-size="19" font-weight="600" text-anchor="middle">GPT-4</text>
+<text x="114.25" y="205" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">换序再判一次</text>
+<text x="114.25" y="230" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">前后矛盾则记平局</text>
+<rect x="225.5" y="137" width="200.5" height="120" rx="15" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="325.75" y="170" fill="#1d1d1f" font-size="19" font-weight="600" text-anchor="middle">人类评委</text>
+<text x="325.75" y="205" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">58 位标注者</text>
+<text x="325.75" y="230" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">各自按抽到的题投票</text>
+<path d="M114.25 259V274q0 9 9 9H211q9 0 9 9V303" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M325.75 259V274q0 9 -9 9H229q-9 0 -9 9V303" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="14" y="310" width="412" height="45" rx="12" fill="#172435"/>
+<text x="220" y="339" fill="#fff" font-size="17" font-weight="530" text-anchor="middle">按回答身份对齐，比较双方判断</text>
+<path d="M114.25 356V387" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="14" y="390" width="200.5" height="166" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="114.25" y="422" fill="#1d1d1f" font-size="18" font-weight="560" text-anchor="middle">S1  保留平局</text>
+<text x="114.25" y="453" fill="#525761" font-size="17" font-weight="400" text-anchor="middle">1,343 票</text>
+<text x="114.25" y="501" fill="#1d1d1f" font-size="36" font-weight="620" text-anchor="middle">66%</text>
+<text x="114.25" y="533" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">随机基准 33%</text>
+<path d="M325.75 356V387" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="225.5" y="390" width="200.5" height="166" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="325.75" y="422" fill="#1d1d1f" font-size="18" font-weight="560" text-anchor="middle">S2  只留胜负</text>
+<text x="325.75" y="453" fill="#525761" font-size="17" font-weight="400" text-anchor="middle">859 票</text>
+<text x="325.75" y="501" fill="#06c" font-size="36" font-weight="620" text-anchor="middle">85%</text>
+<text x="325.75" y="533" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">随机基准 50%</text>
+<text x="220" y="600" fill="#525761" font-size="17" font-weight="520" text-anchor="middle">换到第二种口径，少了 484 票。</text>
+</svg>

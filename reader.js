@@ -113,6 +113,9 @@ function watchThumbnails(){
 detail.addEventListener('close',watchThumbnails);
 const filters=$('.filters'),library=$('.library');
 let activeTopic='全部';
+function noteTitle(item){
+  return item.titleParts?item.titleParts.map(part=>'<span class="title-phrase">'+part+'</span>').join(''):item.title;
+}
 function noteButton(entry){
   const button=document.createElement('button');
   button.className='entry-note '+entry.id;
@@ -122,7 +125,7 @@ function noteButton(entry){
   const preview=figure?.frames?'assets/figures/'+figure.file:'assets/previews/'+entry.id+'.webp';
   button.innerHTML='<span class="print-plate '+(fill?'bleed':'')+'"><img decoding="async" alt="" data-src="'+preview+'"></span>'+
     '<span class="print-meta"><span>'+entry.author+'<i></i>'+entry.year+'</span>'+wordCount(entry)+'</span>'+
-    '<strong>'+entry.title+'</strong><span class="standfirst">'+entry.deck+'</span>';
+    '<strong>'+noteTitle(entry)+'</strong><span class="standfirst">'+entry.deck+'</span>';
   if(figure) $('.print-plate',button).setAttribute('title',entry.work+' · '+figure.label);
   button.onclick=()=>openPanel(entry.id);
   return button;
@@ -433,7 +436,7 @@ function renderCredits(){
   detail.dataset.page='credits';
   $('.panel-bar>span',detail).textContent='CREDITS';
   const body=$('.panel-body',detail);
-  body.innerHTML='<h2 id="panel-title">图与出处</h2><p>首页转盘取自项目界面、实习项目图、论文和报告原图的局部。完整图与读图说明在相应正文中。三篇带分步图解的笔记按文末资料重新绘制，选题参考的视频也列在各篇末尾。Bunny Byte 保留原有像素封面。教育背景使用电子科技大学的校园照片。</p>';
+  body.innerHTML='<h2 id="panel-title">图与出处</h2><p>首页转盘取自项目界面、实习项目图、论文和报告原图的局部。完整图与读图说明在相应正文中。每篇笔记的总览图根据标注的资料重新绘制。局部实验与个人推演在正文中单独说明。Bunny Byte 保留原有像素封面。教育背景使用电子科技大学的校园照片。</p>';
   renderSources(body,[['电子科技大学成电新闻网 · 逆光摄影《又到一年考试季》','https://news.uestc.edu.cn/info/1013/9477.htm']], '校园');
   renderSources(body, notes.map(n=>n.refs[0]),'文章与图表');
   revealPage();
@@ -615,12 +618,84 @@ function resetCaseNavigation(){
 }
 detail.addEventListener('close',resetCaseNavigation);
 // The overview is complete as a still image. It precedes the specific experiments and examples.
+// Small worked examples. All input values are stated in their articles.
+function noteExercise(title,choices,render,initial=0){
+  const fig=document.createElement('figure');
+  fig.className='note-exercise';
+  const cap=document.createElement('figcaption');cap.textContent=title;
+  const controls=document.createElement('div');controls.className='exercise-options';
+  controls.setAttribute('role','group');controls.setAttribute('aria-label',title);
+  const results=document.createElement('div');results.className='exercise-results';
+  results.setAttribute('aria-live','polite');
+  function display(i){
+    [...controls.children].forEach((button,k)=>button.setAttribute('aria-pressed',k===i));
+    results.innerHTML=render(i);
+    if(!motion.matches)results.animate([{opacity:.35},{opacity:1}],{duration:220});
+    if(fig.isConnected)refreshProgress();
+  }
+  choices.forEach((name,i)=>{
+    const button=document.createElement('button');
+    button.type='button';button.textContent=name;
+    button.onclick=()=>display(i);controls.append(button);
+  });
+  fig.append(cap,controls,results);display(initial);
+  return fig;
+}
+function researchTime(){
+  return noteExercise('十天里，有四天在跑这段代码',['原速度','快 3 倍','快 52 倍'],i=>{
+    const rate=[1,3,52][i],days=4/rate;
+    return '<div class="day-track"><i style="width:'+days*10+'%"></i><i></i></div>'+
+      '<div class="time-key"><span>运行 '+Number(days.toFixed(2))+' 天</span><span>其他工作 6 天</span></div>'+
+      '<p>串行总耗时 <b>'+Number((days+6).toFixed(2))+' 天</b>。'+
+      ['把这十天按原来的工期铺开，浅灰色部分不随代码提速。','只要其他工作用时不变，整轮研究就不可能同时快 3 倍。','即使这段代码完全不花时间，整轮研究仍需要 6 天。'][i]+'</p>';
+  });
+}
+function taskPlacement(){
+  const machines=[[8,16],[20,10]],first=[4,8],next=[[8,16],[20,10]];
+  const fits=(need,free)=>need.every((v,k)=>v<=free[k]);
+  const size=arr=>arr[0]+' 核 · '+arr[1]+' GB';
+  return noteExercise('第一单占 4 核、8 GB，下一单需要多少？',next.map(size),i=>{
+    const runs=machines.map((_,placed)=>{
+      const free=machines.map((avail,j)=>avail.map((v,k)=>v-(placed===j?first[k]:0)));
+      const fit=free.findIndex(left=>fits(next[i],left));
+      return '<div class="place-row"><b>先放'+(placed?'乙':'甲')+'</b><span>甲剩 '+size(free[0])+'<br>乙剩 '+size(free[1])+'</span>'+
+        '<strong class="'+(fit<0?'no':'yes')+'">'+(fit<0?'排不下':'排到'+(fit?'乙':'甲'))+'</strong></div>';
+    });
+    return runs.join('')+'<p>只比较第二单能否立刻运行。'+(i?'保住乙的 20 个空闲核心更有用，第一单放甲正好。':'只有甲能单独提供足够的内存。这一次，第一单放乙能让两单都排进去。')+'</p>';
+  });
+}
+function resourceScore(){
+  return noteExercise('同一批模拟成绩，换一个分母',['只看跑完的任务','计算全部任务'],i=>{
+    const outcome=[[72,80],[85,100]].map(([success,finished],j)=>{
+      const total=i?100:finished,ratio=success/total*100;
+      return '<div class="grade-row"><span>助手'+(j?'乙':'甲')+'</span><div><i style="width:'+ratio+'%"></i></div><span>'+success+' / '+total+'</span><b>'+ratio+'%</b></div>';
+    });
+    return outcome.join('')+'<p>'+(i?'把中途退出也计入委托，乙多完成了 13 道题。':'剔除中断的任务以后，甲领先 5 个百分点，但它少交了 20 份结果。')+'</p>';
+  });
+}
+function timerExample(){
+  const fig=noteExercise('先预测，再展开运行结果',['等待 2.1 秒','等待 2.8 秒'],i=>
+    '<div class="timer-ruler" aria-hidden="true"><span>0</span><span>1 秒</span><span>2 秒</span><span>3 秒</span>'+
+    '<i style="left:83.333%"></i><b style="left:'+(i?'93.333%':'70%')+'"></b></div>'+
+    '<div class="time-key"><span>问候在 '+(i?'2.8':'2.1')+' 秒</span><span>超时在 2.5 秒</span></div>'+
+    '<details><summary>查看推演</summary><p>1 秒、2 秒分别报时。'+(i?'超时先到，问候还在等，两个任务都被取消。':'问候先打印。超时时，计时器仍在等待下一秒，被取消。')+'离开超时范围后，完成提示照常打印。</p></details>');
+  fig.addEventListener('toggle',refreshProgress,true);
+  return fig;
+}
+const noteExercises={
+  pace:[4,1,researchTime],
+  search:[2,2,taskPlacement],
+  budget:[3,1,resourceScore],
+  learn:[4,2,timerExample]
+};
+
 function conceptFigure(data){
-  const desktop=data.name+'-architecture.svg',phone=data.name+'-architecture-mobile.svg';
+  const stem=data.name+'-'+(data.suffix||'architecture');
+  const desktop=stem+'.svg',phone=stem+'-mobile.svg';
   const [width,height,smallHeight]=data.size;
   const figure=document.createElement('figure');
   figure.className='concept-map';
-  figure.innerHTML='<div class="concept-title"><strong>总体架构</strong><span>'+data.title+'</span></div>'+
+  figure.innerHTML='<div class="concept-title"><strong>'+(data.kind||'总体架构')+'</strong><span>'+data.title+'</span></div>'+
     '<button type="button" class="concept-open" aria-label="放大查看'+data.title+'">'+
     '<picture><source media="(max-width: 600px)" width="880" height="'+smallHeight+'" srcset="'+figureURL(phone)+'">'+
     '<img width="'+width+'" height="'+height+'" src="'+figureURL(desktop)+'" alt="'+data.alt+'" decoding="async" fetchpriority="high"></picture></button>'+
@@ -649,7 +724,7 @@ function renderArticle(item){
   }
   const reference=isCase?'':'<a target="_blank" rel="noopener noreferrer" href="'+item.refs[0][1]+'" title="'+item.work+'">'+(item.concept?'查看原文':item.work)+external+'</a>';
   article.innerHTML='<div class="reader-layout"><aside class="toc" aria-label="本篇目录" id="article-sections"><small>本篇目录</small></aside><article class="reading"><header class="reader-head"><div class="reader-meta"><span class="note-meta">'+
-    source+'<i></i>'+wordCount(item)+'</span>'+(item.concept?reference:'')+'</div><h2 id="panel-title">'+item.title+'</h2>'+
+    source+'<i></i>'+wordCount(item)+'</span>'+(item.concept?reference:'')+'</div><h2 id="panel-title">'+noteTitle(item)+'</h2>'+
     (item.concept?'':reference)+'</header><p class="opening">'+item.lead+'</p></article></div>';
   const body=$('.reading',article),toc=$('.toc',article);
   if(group)caseNavigation(item,group,$('.reader-layout',article));
@@ -659,7 +734,7 @@ function renderArticle(item){
     body.append(overview);
     const jump=document.createElement('button');
     jump.className='concept-jump';
-    jump.innerHTML='<svg aria-hidden="true"><use href="#arrow"/></svg>总体架构';
+    jump.innerHTML='<svg aria-hidden="true"><use href="#arrow"/></svg>'+(item.concept?.kind||'总体架构');
     jump.onclick=()=>{contentsVisible(false);detail.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})};
     toc.append(jump);
   }
@@ -672,6 +747,8 @@ function renderArticle(item){
     const h=document.createElement('h3');h.textContent=title;section.append(h);
     for(const para of paras){const p=document.createElement('p');p.textContent=para;section.append(p)}
     body.append(section);
+    const exercise=noteExercises[item.id];
+    if(exercise&&idx===exercise[0])section.insertBefore(exercise[2](),section.querySelectorAll('p')[exercise[1]]||null);
     if(item.id==='dreaming'&&idx===5)section.insertBefore(scheduleExample(),section.querySelectorAll('p')[2]);
     if(item.id==='improver'){
       if(idx===0)section.insertBefore(rsiBallot(),section.querySelectorAll('p')[1]);

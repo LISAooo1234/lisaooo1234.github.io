@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 650" width="880" height="1300" role="img" aria-labelledby="title desc">
+<title id="title">Claude Managed Agents 的三个独立组件</title><desc id="desc">编排器凭会话 ID 唤醒控制程序。控制程序通过会话服务追加和读取事件，调用沙箱或外部服务并接收结果。控制程序和执行环境都可以替换，历史事件独立保留。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="650" rx="0" fill="#f5f5f7"/>
+<rect x="64" y="15" width="312" height="73" rx="12" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="220" y="48.5" fill="#fff" font-size="19" font-weight="620" text-anchor="middle">编排器</text>
+<text x="220" y="73.5" fill="#d5e4f8" font-size="16" font-weight="430" text-anchor="middle">凭会话 ID 唤醒控制程序</text>
+<path d="M220 89V121" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="34" y="124" width="372" height="92" rx="12" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="220" y="167" fill="#06c" font-size="19" font-weight="620" text-anchor="middle">Harness  控制程序</text>
+<text x="220" y="192" fill="#525761" font-size="16" font-weight="430" text-anchor="middle">组装上下文、调用模型和工具</text>
+<path d="M81 217V294" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M138 296V220" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="27" y="257" fill="#525761" font-size="16" font-weight="400" text-anchor="start">写入</text>
+<text x="149" y="257" fill="#06c" font-size="16" font-weight="530" text-anchor="start">回读</text>
+<path d="M274 217V294" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M370 296V220" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="321" y="249" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">调用</text>
+<text x="321" y="275" fill="#06c" font-size="16" font-weight="520" text-anchor="middle">返回</text>
+<rect x="14" y="297" width="191" height="157" rx="13" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<rect x="221" y="297" width="205" height="157" rx="13" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="110" y="334" fill="#1d1d1f" font-size="20" font-weight="620" text-anchor="middle">Session</text>
+<text x="110" y="372" fill="#1d1d1f" font-size="18" font-weight="570" text-anchor="middle">持久会话</text>
+<text x="110" y="406" fill="#525761" font-size="16" font-weight="460" text-anchor="middle">按顺序追加事件</text>
+<text x="110" y="430" fill="#525761" font-size="16" font-weight="460" text-anchor="middle">可按位置读回</text>
+<text x="324" y="334" fill="#1d1d1f" font-size="20" font-weight="620" text-anchor="middle">执行环境</text>
+<text x="324" y="372" fill="#1d1d1f" font-size="18" font-weight="570" text-anchor="middle">按需沙箱</text>
+<text x="324" y="404" fill="#525761" font-size="17" font-weight="400" text-anchor="middle">或外部工具</text>
+<text x="324" y="431" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">失败也返回结果</text>
+<rect x="14" y="477" width="412" height="156" rx="14" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="31" y="508" fill="#06c" font-size="18" font-weight="570" text-anchor="start">控制程序中断</text>
+<text x="31" y="537" fill="#525761" font-size="16" font-weight="400" text-anchor="start">按会话历史重建输入，接着处理任务。</text>
+<text x="31" y="580" fill="#06c" font-size="18" font-weight="570" text-anchor="start">沙箱中断</text>
+<text x="31" y="609" fill="#525761" font-size="16" font-weight="400" text-anchor="start">替换环境后，临时文件不一定还在。</text>
+</svg>
