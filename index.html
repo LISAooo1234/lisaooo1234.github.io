@@ -21,13 +21,13 @@
       document.head.append(preview);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="writing.js?v=2" defer></script>
   <script src="orbit.js?v=2" defer></script>
-  <script src="cases.js?v=4" fetchpriority="low" defer></script>
+  <script src="cases.js?v=5" fetchpriority="low" defer></script>
   <script src="essays.js" fetchpriority="low" defer></script>
   <script src="app.js?v=3" defer></script>
-  <script src="reader.js?v=4" defer></script>
+  <script src="reader.js?v=5" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -105,7 +105,7 @@
         </button>
         <a class="entry reveal" href="#internship">
           <span class="entry-top">02 / Experience <svg><use href="#arrow"/></svg></span>
-          <strong>实习经历</strong><span>策略生成与评测<br>2 个项目 · 8 篇复盘与专题</span>
+          <strong>实习经历</strong><span>策略生成与评测<br>2 个项目 · 8 篇技术专题</span>
           <span class="print"><img decoding="async" data-src="assets/figures/harness-design.svg" alt=""></span>
         </a>
         <a class="entry reveal" href="#work">
@@ -127,28 +127,30 @@
         <h2>百度<span class="divider"> / </span>反作弊团队</h2>
         <p>AI Agent 研发实习生<span>2026.06 — 至今</span></p>
       </div>
-      <p class="mission reveal">我们研发的反作弊助手从异常流量中提炼拦截规则，再用样本排查误伤。系统覆盖 3 条业务线，涉及 260 多个特征。我负责智能体的执行框架、上下文管理和中断恢复，也参与了策略评测。</p>
-      <div class="case-jumps reveal" role="navigation" aria-label="直接阅读项目复盘">
+      <p class="mission reveal">在百度，我参与了昆仑反作弊系统的两个项目。一个帮助值班人员从异常流量中找出拦截规则，另一个负责评估规则的效果，定位误判的原因。</p>
+      <div class="case-jumps reveal" role="navigation" aria-label="直接查看项目">
         <a href="#internship/harness"><small>01</small> 策略生成 <svg><use href="#external"/></svg></a>
         <a href="#internship/evaluation"><small>02</small> 策略评测 <svg><use href="#external"/></svg></a>
       </div>
       <div class="experience-list">
         <div class="case-shelf reveal" aria-label="两个实习项目" role="group">
           <article class="case-volume" id="generation">
-            <header>
-              <h3><span>01</span><a href="#internship/harness">风控策略生成 Agent</a></h3>
-              <button class="case-map" data-diagram="harness">架构图 <svg><use href="#external"/></svg></button>
-            </header>
-            <p>为了排除一条误伤，模型连续试了 <strong>14 个阈值</strong>。我给每轮探索设了上限，把试算和正式验收分开。覆盖提交提醒、人工决策和中断恢复等环节的 118 项单元测试全部通过。</p>
-            <div class="case-list" role="navigation" aria-label="策略生成复盘与专题"></div>
+            <h3><span>01</span><a href="#internship/harness">风控策略生成 Agent</a></h3>
+            <p>帮助值班人员查找异常请求的共性，生成带有命中数据和误伤说明的规则草稿。</p>
+            <dl>
+              <dt>我的职责</dt><dd>策略迭代、工具与上下文设计、诊断续跑</dd>
+              <dt>项目成果</dt><dd>覆盖 3 条产线、260 多个特征，人工确认后能从最近完成的轮次继续。</dd>
+            </dl>
+            <div class="case-list" role="navigation" aria-label="策略生成项目与专题"></div>
           </article>
           <article class="case-volume" id="assessment">
-            <header>
-              <h3><span>02</span><a href="#internship/evaluation">策略 Agent 评测体系</a></h3>
-              <button class="case-map" data-diagram="evaluation">评测图 <svg><use href="#external"/></svg></button>
-            </header>
-            <p>抽了 100 条样本，接口显示成功，却只返回 <strong>32 条明细</strong>。我在评分前加了完整性检查，又对照 307 条重评记录，分析评测模型在哪些样本上改变了判断。</p>
-            <div class="case-list" role="navigation" aria-label="策略评测复盘与专题"></div>
+            <h3><span>02</span><a href="#internship/evaluation">策略 Agent 评测体系</a></h3>
+            <p>把策略效果、样本质量和评测模型的判断分开检查，让每一次评分都能追溯到原始记录。</p>
+            <dl>
+              <dt>我的职责</dt><dd>故障归因、评估器分析与回归方案设计</dd>
+              <dt>项目成果</dt><dd>定位样本截断，在评分前拦下缺行数据。从 307 条重评记录中找出 4 条改判。</dd>
+            </dl>
+            <div class="case-list" role="navigation" aria-label="策略评测项目与专题"></div>
           </article>
         </div>
         <article id="rsi" class="rsi-feature">
@@ -263,7 +265,7 @@
     </footer>
   </main>
   <dialog id="detail" aria-labelledby="panel-title">
-    <div class="panel-bar"><span></span><button type="button" class="back-page" aria-label="返回上一篇"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回</span></button><button class="toc-toggle" aria-expanded="false" aria-controls="article-sections">目录</button><div class="meter"></div><a class="pdf-download pill" href="assets/documents/resume.pdf?v=ae2a343d" download="电子科技大学-朱鲁悦-6个月及以上.pdf">下载 PDF <svg><use href="#arrow"/></svg></a><button class="circle close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <div class="panel-bar"><span></span><button type="button" class="back-page" aria-label="返回上一篇"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回</span></button><button class="toc-toggle" aria-expanded="false" aria-controls="article-sections">目录</button><div class="meter"></div><a class="pdf-download pill" href="assets/documents/resume.pdf?v=02ad9213" download="电子科技大学-朱鲁悦-6个月及以上.pdf">下载 PDF <svg><use href="#arrow"/></svg></a><button class="circle close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
     <div class="panel-body"></div>
   </dialog>
   <dialog id="zoom" aria-label="查看原图">

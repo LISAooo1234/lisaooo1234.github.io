@@ -221,7 +221,7 @@ function renderCredits(){
   detail.dataset.page='credits';
   $('.panel-bar>span',detail).textContent='CREDITS';
   const body=$('.panel-body',detail);
-  body.innerHTML='<h2 id="panel-title">图与出处</h2><p>首页转盘取自项目界面、实习复盘图、论文和报告原图的局部。完整图与读图说明在相应正文中。Bunny Byte 保留原有像素封面。教育背景使用电子科技大学的校园照片。</p>';
+  body.innerHTML='<h2 id="panel-title">图与出处</h2><p>首页转盘取自项目界面、实习项目图、论文和报告原图的局部。完整图与读图说明在相应正文中。Bunny Byte 保留原有像素封面。教育背景使用电子科技大学的校园照片。</p>';
   renderSources(body,[['电子科技大学成电新闻网 · 逆光摄影《又到一年考试季》','https://news.uestc.edu.cn/info/1013/9477.htm']], '校园');
   renderSources(body, notes.map(n=>n.refs[0]),'文章与图表');
   revealPage();
@@ -252,22 +252,81 @@ function buildCaseDirectory(){
   for(const link of $$('.case-jumps a,.case-volume h3 a'))link.onclick=openCaseLink;
   for(const group of caseGroups){
     const list=$('#'+group.id+' .case-list');
-    for(const id of group.entries){
-      const item=byId(id);
-      const link=caseAnchor(id,'<small>'+item.label+'</small><span>'+item.teaser+'</span>'+arrow);
+    const [overview,...topics]=group.entries;
+    const visit=caseAnchor(overview,'查看项目总览'+external);
+    visit.className='pill';
+    visit.dataset.panel=overview;
+    list.append(visit);
+    const links=document.createElement('div');
+    links.className='quick-topics';
+    for(const id of topics){
+      const link=caseAnchor(id,byId(id).label);
       link.dataset.panel=id;
-      list.append(link);
+      links.append(link);
     }
-  }
-  for(const b of $$('.case-map')){
-    const [file,title]=caseDiagrams[b.dataset.diagram];
-    b.onclick=()=>openFigure(file,title);
+    list.append(links);
   }
   $('[data-design="rsi"]').onclick=()=>openPanel('rsi');
 }
+
+// The short project view and the long technical notes share the same navigation and Back behavior.
+const stepDrawings={
+  signal:'<path d="M2 13h5l3-9 4 16 3-10 2 3h3"/>',
+  sliders:'<path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+  check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',
+  person:'<circle cx="10" cy="7" r="3.5"/><path d="M3 20a7 7 0 0 1 11-6m0 3 2.5 2.5 5-6"/>',
+  layers:'<path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
+  scale:'<path d="M12 3v18M4 6h16M8 21h8M5 6l-3 9q3 3 6 0zm14 0-3 9q3 3 6 0zM2 15h6m8 0h6"/>',
+  trace:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 11h2l1-3 2 5 1-2h1"/>'
+};
+function systemFlow(data){
+  const fig=document.createElement('figure');
+  fig.className='system-flow';
+  const loop=data.diagram==='harness';
+  const mark=loop?'<path d="M8 4 3 9l5 5M4 9h11a5 5 0 0 1 0 10H9"/>':'<path d="M12 3 2 20h20zM12 10v4m0 3v.1"/>';
+  fig.innerHTML='<figcaption><strong>系统架构<small>'+data.pattern+'</small></strong><button class="case-map">'+data.detail+external+'</button></figcaption>'+
+    '<ol>'+data.steps.map(([icon,title,desc])=>
+      '<li><svg viewBox="0 0 24 24" aria-hidden="true">'+stepDrawings[icon]+'</svg><b>'+title+'</b><span>'+desc+'</span></li>'
+    ).join('')+'</ol><div class="flow-branch"><svg viewBox="0 0 24 24" aria-hidden="true">'+mark+'</svg>'+data.branch+'</div>';
+  const [file,title]=caseDiagrams[data.diagram];
+  $('button',fig).onclick=()=>openFigure(file,title);
+  return fig;
+}
+function renderBrief(item,group,article){
+  const data=item.brief;
+  detail.dataset.overview='true';
+  const other=caseGroups.find(g=>g!==group);
+  const keys=['遇到的问题','我的处理','结果与验证'];
+  article.innerHTML='<div class="reader-layout"><article class="project-brief">'+
+    '<header><div class="brief-label">百度反作弊团队<i></i>昆仑项目 '+num(caseGroups.indexOf(group)+1)+'</div>'+
+    '<h2 id="panel-title">'+item.title+'</h2></header>'+
+    '<dl class="project-facts">'+[['项目背景',data.background],['我的职责',data.ownership],['项目成果',data.outcome]].map(([key,text])=>
+      '<dt>'+key+'</dt><dd>'+text+'</dd>').join('')+'</dl>'+
+    '<section class="problem-list"><h3>关键问题与验证</h3>'+
+    '<table><thead><tr>'+keys.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+
+    data.problems.map(([title,problem,action,result])=>'<tr><th scope="row"><b>'+title+'</b>'+problem+'</th>'+
+      '<td data-label="我的处理">'+action+'</td><td data-label="结果与验证">'+result+'</td></tr>').join('')+
+    '</tbody></table></section>'+
+    '<section class="project-design"><h3>'+data.design[0]+'<small>方案设计</small></h3><p>'+data.design[1]+'</p></section>'+
+    '<section class="topic-directory" aria-label="技术专题"><h3>技术专题</h3><div></div></section></article></div>';
+  caseNavigation(item,group,$('.reader-layout',article));
+  const body=$('.project-brief',article),directory=$('.topic-directory>div',body);
+  $('.project-facts',body).after(systemFlow(data));
+  for(const id of group.entries.slice(1)){
+    const entry=byId(id);
+    const link=caseAnchor(id,'<small>'+entry.label+'</small><span>'+entry.teaser+'</span>'+arrow);
+    link.className='read-more';
+    directory.append(link);
+  }
+  const first=other.entries[0];
+  const next=caseAnchor(first,'<span>另一个项目</span><strong>'+byId(first).title+'</strong>'+arrow);
+  next.className='other-project';
+  body.append(next);
+  revealPage();
+}
 function caseNavigation(item,group,layout){
   const rail=document.createElement('aside');
-  rail.setAttribute('aria-label','全部实习复盘与专题');
+  rail.setAttribute('aria-label','实习项目与技术专题');
   rail.className='case-rail';
   const bar=$('.panel-bar',detail);
   const heading=$('span',bar);
@@ -291,7 +350,7 @@ function caseNavigation(item,group,layout){
   const strip=document.createElement('div');
   strip.className='topic-strip';
   strip.setAttribute('role','navigation');
-  strip.setAttribute('aria-label',group.name+'的复盘与专题');
+  strip.setAttribute('aria-label',group.name+'的项目总览与专题');
   for(const [i,project] of caseGroups.entries()){
     const name='<small>'+num(i+1)+'</small>'+project.name;
     const section=document.createElement('div');
@@ -345,6 +404,7 @@ function exampleTable(id){
 }
 function resetCaseNavigation(){
   delete detail.dataset.case;
+  delete detail.dataset.overview;
   $$('.panel-bar .project-tabs,.panel-bar .topic-strip',detail).forEach(el=>el.remove());
 }
 detail.addEventListener('close',resetCaseNavigation);
@@ -355,6 +415,7 @@ function renderArticle(item){
   let source;
   if(group){
     detail.dataset.case=item.id;
+    if(item.brief)return renderBrief(item,group,article);
     const type=['rsi','sample'].includes(item.id)?'方案推演':item.label;
     source='百度实习　/　'+type;
   }else{
@@ -377,9 +438,9 @@ function renderArticle(item){
     for(const para of paras){const p=document.createElement('p');p.textContent=para;section.append(p)}
     body.append(section);
     if(caseExamples[item.id]&&idx===0)body.append(exampleTable(item.id));
-    if(isCase&&item.figureAfter===idx)body.append(studyGraphic(item.id));
-    if(item.id==='harness' && idx===2)body.append(harnessGraphic());
-    if(item.id==='evaluation' && idx===4)body.append(studyGraphic('knowledge'));
+    if(isCase&&item.figureAfter===idx)body.append(studyGraphic(item.diagram||item.id));
+    if(item.id==='runtime' && idx===2)body.append(harnessGraphic());
+    if(item.id==='diagnosis' && idx===4)body.append(studyGraphic('knowledge'));
     if(!isCase) for(const fig of item.figures.filter(f=>f.after===idx))body.append(figureElement(item,fig));
   }
   if(item.refs?.length)renderSources(body,item.refs,isCase?'方法参考':'原文与资料');

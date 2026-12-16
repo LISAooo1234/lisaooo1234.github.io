@@ -793,44 +793,38 @@ body:has(dialog[open]) .orbit-caption{display:none}
  .rsi-lead h3{font-size:24px}
 }
 
-/* Project index. The two reports and their notes share a baseline across columns. */
+/* Projects stay readable at a glance. The technical notes are secondary links. */
 .case-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;margin-bottom:clamp(44px,5vw,72px)}
 .case-volume{display:flex;flex-direction:column;border-top:1px solid #484943;padding-top:23px}
-.case-volume header,.case-volume h3,.case-map,.case-list a,.case-index,.case-rail a,.project-tabs a{display:flex;align-items:center}
-.case-volume header{justify-content:space-between;gap:12px}
-.case-volume h3{font-size:clamp(19px,1.85vw,28px);font-weight:560;letter-spacing:-.04em;gap:12px;line-height:1.35}
+.case-volume h3,.case-map,.case-index,.case-rail a,.project-tabs a{display:flex;align-items:center}
+.case-volume h3{font-size:clamp(21px,1.88vw,28px);font-weight:560;letter-spacing:-.04em;gap:12px;line-height:1.35}
 .case-volume h3 span{font:italic 1.21em/1 Instrument,Georgia,serif;color:#d64218;letter-spacing:-.02em}
-.case-map{font-size:13px;white-space:nowrap;color:var(--muted);gap:4px;min-height:38px}
-.case-map svg,.case-list svg{width:16px;height:16px;transition:transform .25s}
-.case-volume>p{font-size:15px;color:#595a55;line-height:1.85;margin:14px 0 23px;text-wrap:pretty}
-.case-volume>p strong{color:var(--ink);font-weight:570}
-.case-list{margin-top:auto;border-bottom:1px solid var(--line)}
-.case-list a{border-top:1px solid var(--line);gap:16px;min-height:53px;padding-block:12px;font-size:15px;line-height:1.5;font-weight:500}
-.case-list small{flex:0 0 57px;font-size:13px;color:var(--muted);font-weight:430}
-.case-list a:first-child small{color:#b23b16;font-weight:550}
-.case-list svg{margin-left:auto;flex:none;margin-right:5px}
-.case-list a:hover,.case-map:hover,.case-list a:hover small,.case-index:hover{color:#bd401c}
-.case-list a:hover svg{transform:translateX(4px)}
-.case-map:hover svg{transform:translateY(-2px)}
-@media(max-width:1040px){
- .case-shelf{gap:4%}
- .case-volume>p{font-size:14px}
- .case-list a{font-size:14px;gap:8px}
- .case-list small{font-size:12px;flex-basis:51px}
- .case-volume h3{gap:7px}
+.case-volume>p{font-size:16px;line-height:1.8;margin:14px 0 18px;text-wrap:pretty}
+.case-volume dl,.project-facts{display:grid;grid-template-columns:max-content 1fr;align-items:baseline;margin:0;gap:10px 19px;line-height:1.76}
+.case-volume dl{font-size:14px;color:#51534f;margin-bottom:25px}
+.case-volume dt,.project-facts dt{font-weight:550;color:#232320}
+.case-volume dd,.project-facts dd{margin:0;text-wrap:pretty}
+.case-list,.quick-topics{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.case-list{margin-top:auto}
+.case-list a.pill{font-size:14px;padding:10px 18px}
+.quick-topics{gap:15px}
+.quick-topics a{font-size:13px;line-height:32px;color:#60615d;transition:color .2s}
+.quick-topics a:hover,.case-index:hover{color:#b64121}
+@media(max-width:1110px){
+ .case-volume>p{font-size:15px}
+ .case-list{gap:12px}
+ .quick-topics{gap:10px}
+ .quick-topics a{font-size:12px}
+ .case-list a.pill{padding:10px 14px;font-size:13px}
 }
 @media(max-width:840px){
  .case-shelf{grid-template-columns:1fr;gap:36px}
- .case-volume{padding-top:14px}
- .case-volume h3{font-size:clamp(18px,4.85vw,24px)}
- .case-volume>p{margin:8px 0 14px}
- .case-list a{min-height:47px;padding:11px 0}
- .case-volume header{gap:4px}
-}
-@media(max-width:420px){
- .case-list a{font-size:13px}
- .case-map{font-size:12px}
- .case-list small{font-size:11.5px;flex-basis:48px}
+ .case-volume{padding-top:18px}
+ .case-volume h3{font-size:clamp(20px,5.4vw,25px)}
+ .case-volume>p{margin:11px 0 14px}
+ .case-volume dl{margin-bottom:20px;gap:7px 14px}
+ .quick-topics{gap:17px}
+ .quick-topics a{font-size:13px;line-height:36px}
 }
 
 /* Case reader. Switch reports from the left, follow the current article on the right. */
@@ -846,12 +840,12 @@ body:has(dialog[open]) .orbit-caption{display:none}
 #detail[data-case] .reader-head h2{font-size:clamp(28px,2.45vw,36px);line-height:1.36}
 #detail[data-case] .note-meta{color:#9b401f;font-size:13px;letter-spacing:.02em}
 #detail[data-case] .toc{grid-column:3;grid-row:1}
-.case-rail{position:sticky;top:96px;max-height:calc(94svh - 122px);overflow-y:auto;scrollbar-width:thin;display:grid;gap:26px;grid-column:1;grid-row:1}
+.case-rail{position:sticky;top:96px;max-height:calc(94svh - 122px);overflow-y:auto;scrollbar-width:thin;display:grid;gap:21px;grid-column:1;grid-row:1}
 .case-rail a{border-radius:7px;gap:12px;letter-spacing:-.01em;transition:color .16s,background .16s}
 .case-rail a:focus-visible{outline-offset:-2px}
 .rail-heading{padding:6px 10px 10px;font-size:16px;font-weight:600}
 .rail-heading small,.project-tabs small{color:#c3431b;letter-spacing:.03em;font-size:12px;font-weight:500}
-.rail-item{padding:9px 13px 9px 37px;position:relative;color:#666862;font-size:14px;line-height:1.5}
+.rail-item{padding:7px 10px 7px 37px;position:relative;color:#666862;font-size:14px;line-height:1.5}
 .rail-item:hover{color:var(--ink);background:#f6f5f1}
 .rail-heading:hover{color:#b23b16}
 .rail-item[aria-current]{background:#fcf0e9;color:#b23b16;font-weight:560}
@@ -928,4 +922,108 @@ body:has(dialog[open]) .orbit-caption{display:none}
  .case-jumps a{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:550;padding-block:9px}
  .case-jumps small{color:#bc421c;font-size:12px}
  .case-jumps svg{width:15px;height:15px}
+}
+
+/* Project overviews use the available space for the architecture and evidence. */
+#detail[data-overview] .reader-layout{grid-template-columns:180px minmax(0,1fr);gap:clamp(30px,4vw,64px)}
+#detail[data-overview] .toc-toggle{display:none}
+.project-brief{min-width:0;line-height:1.75;padding:3px 0 8px}
+.brief-label{display:flex;gap:11px;align-items:center;color:#a4401d;font-weight:500;font-size:13px}
+.brief-label i{width:23px;height:1px;background:currentColor}
+.project-brief h2{font-size:clamp(30px,2.7vw,40px);font-weight:600;letter-spacing:-.04em;margin:9px 0 21px}
+.project-facts{max-width:900px;font-size:15px;color:#474844;gap:11px 26px}
+.project-facts dt{font-size:14px;color:#252520}
+.project-brief h3{font-size:21px;font-weight:570;letter-spacing:-.035em;margin-bottom:15px}
+.project-brief section{margin-top:36px}
+.system-flow{
+  background:#232522;color:#fffdf8;--copper:#ff946c;
+  border-radius:14px;margin:28px 0 0;padding:20px clamp(18px,2vw,32px) 19px
+}
+.system-flow figcaption,.case-map,.system-flow li,.flow-branch,.project-design h3,.topic-directory .read-more,.other-project{display:flex;align-items:center}
+.system-flow figcaption{justify-content:space-between;gap:10px}
+.system-flow strong{font-weight:540;font-size:17px}
+.system-flow strong small{font-size:12px;color:#c1c4bc;margin-left:12px;font-weight:430;letter-spacing:.015em}
+.case-map{min-height:34px;color:#e6e7e1;font-size:13px;gap:5px}
+.case-map svg{width:16px;height:16px}
+.case-map:hover{color:var(--copper)}
+.system-flow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:21px 0 19px;padding:0;gap:4%}
+.system-flow li{list-style:none;position:relative;flex-direction:column;align-items:flex-start}
+.system-flow li svg,.flow-branch svg{height:25px;width:25px;color:var(--copper);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.system-flow li:not(:last-child):before,.system-flow li:not(:last-child):after{position:absolute;content:"";height:1px;top:12px;color:#898d83}
+.system-flow li:not(:last-child):before{left:42px;right:0;background:currentColor}
+.system-flow li:not(:last-child):after{right:1px;top:9px;transform:rotate(45deg);height:6px;width:6px;border-top:1px solid;border-right:1px solid}
+.system-flow b{font-weight:550;font-size:16px;margin:10px 0 4px}
+.system-flow li span{font-size:14px;color:#cdcec8;line-height:1.65;text-wrap:pretty}
+.flow-branch{border-top:1px solid #ffffff26;color:#ffc3a7;padding-top:14px;font-size:13px;gap:10px}
+.flow-branch svg{width:18px;height:18px}
+.problem-list table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.8;text-align:left;table-layout:fixed}
+.problem-list th,.problem-list td{vertical-align:top;color:#50514c;font-weight:400;border-bottom:1px solid var(--line);padding:16px 22px 16px 0;text-wrap:pretty}
+.problem-list tr>:last-child{padding-right:0}
+.problem-list tr>:first-child{width:31%}
+.problem-list thead th{border-top:1px solid #686963;padding-block:10px;font-size:13px;color:#5d605b;font-weight:520}
+.problem-list tbody b{display:block;color:var(--ink);font-size:15px;font-weight:570;margin-bottom:3px}
+.project-design{padding:0 0 0 20px;border-left:2px solid var(--orange)}
+.project-design h3{gap:14px;font-size:18px;margin-bottom:6px}
+.project-design small{color:#aa421e;letter-spacing:0;font-size:12px;white-space:nowrap}
+.project-design p{font-size:15px;color:#4e504a;max-width:810px;text-wrap:pretty}
+.topic-directory>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4%}
+.topic-directory .read-more{margin:0;gap:12px;font-size:14px;padding:16px 0;line-height:1.55;color:var(--ink)}
+.topic-directory .read-more small{min-width:54px;flex:none;font-size:13px}
+.topic-directory .read-more svg,.other-project svg{height:18px;width:18px;margin-left:auto;transition:transform .26s}
+.topic-directory .read-more:hover,.other-project:hover{color:#b4411a}
+.other-project{gap:18px;border-top:1px solid var(--line);margin-top:24px;padding:24px 0 12px}
+.other-project span{font-size:13px;color:var(--muted);white-space:nowrap}
+.other-project strong{font-size:18px;font-weight:560;letter-spacing:-.02em}
+@media(max-width:1199px){
+ #detail[data-overview] .reader-layout{grid-template-columns:154px minmax(0,1fr);gap:3%}
+ .topic-directory>div{grid-template-columns:1fr}
+ .system-flow li span{font-size:13px}
+}
+@media(max-width:915px){
+ #detail[data-overview] .reader-layout{display:block}
+ .project-brief{max-width:760px;margin-inline:auto}
+ .project-facts{font-size:15px;gap:10px 17px}
+ .problem-list th,.problem-list td{padding-right:14px}
+}
+@media(max-width:700px){
+ .brief-label{font-size:12px}
+ .project-brief h2{font-size:clamp(23px,6.6vw,32px);margin-bottom:17px}
+ .project-facts{font-size:14px;line-height:1.8;gap:12px 14px}
+ .project-facts dt{font-size:13px}
+ .system-flow{padding:14px 18px 16px;border-radius:12px;margin-top:21px}
+ .system-flow strong{font-size:16px}
+ .system-flow ol{display:flex;flex-direction:column;gap:17px;margin:15px 0 18px}
+ .system-flow li{padding-left:38px}
+ .system-flow li svg{position:absolute;top:2px;left:0;height:21px;width:21px}
+ .system-flow b{font-size:14px;line-height:1.6;margin:0 0 1px}
+ .system-flow li:not(:last-child):before{left:10px;top:29px;bottom:-10px;width:1px;height:auto;right:auto}
+ .system-flow li:not(:last-child):after{left:7px;top:auto;bottom:-9px;transform:rotate(135deg);right:auto}
+ .system-flow li span{font-size:13px}
+ .flow-branch{font-size:12px;gap:8px;padding-top:11px}
+ .project-brief h3{font-size:19px;margin-bottom:12px}
+ .project-brief section{margin-top:26px}
+ .problem-list table,.problem-list tbody,.problem-list tr,.problem-list tr>:first-child,.problem-list td{display:block;width:100%}
+ .problem-list thead{display:none}
+ .problem-list tr{padding:18px 0;border-top:1px solid var(--line)}
+ .problem-list tr:last-child{padding-bottom:0}
+ .problem-list th,.problem-list td{padding:0;border:none}
+ .problem-list tbody b{font-size:16px;margin-bottom:6px}
+ .problem-list td{margin-top:8px}
+ .problem-list td:before{content:attr(data-label);font-weight:550;color:var(--ink);margin-right:.7em;font-size:13px}
+ .problem-list td:last-child:before{color:#ad4019}
+ .project-design{padding-left:14px}
+ .project-design h3{font-size:16px;gap:12px;margin-bottom:8px}
+ .project-design p{font-size:14px}
+ .topic-directory .read-more{gap:9px;padding:14px 0}
+ .topic-directory .read-more small{font-size:12px;min-width:48px}
+ .other-project{gap:11px;margin-top:14px}
+ .other-project strong{font-size:16px}
+ .other-project span{font-size:12px}
+}
+@media(max-width:380px){
+ .system-flow strong small{display:none}
+ .topic-strip a{font-size:12px}
+ .quick-topics{gap:12px}
+ .project-facts{gap:10px}
+ .project-facts dt{font-size:12px}
 }
