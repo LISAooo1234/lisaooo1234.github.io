@@ -1,136 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="figure-title figure-desc" viewBox="0 0 1040 786" width="1040" height="786">
-<title id="figure-title">把一次误判变成下一轮的检查方法</title><desc id="figure-desc">假设同一出口有一百次登录。可能是一百人各一次，也可能来自同一账号。复盘助手提出检查计数单位的补丁，由独立程序在未见案例上验收。通过后新版接手新任务，否则继续用原版。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 719" width="1040" height="719" role="img" aria-labelledby="title desc">
+<title id="title">RSI · 评测驱动的递归自改进</title><desc id="desc">已核实的失败轨迹交给当前复盘助手，助手提出自己的分析方法补丁。独立评测比较新旧版本，验收成功才更新复盘助手。失败保留原版，使用后退步可以回滚。</desc>
 <defs>
-<filter id="shade" x="-25%" width="150%" y="-40%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#234065" flood-opacity=".085"/></filter>
-<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle fill="#7e94af" fill-opacity=".20" r="1.25" cx="12" cy="12"/></pattern>
-<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#475569"/><stop offset=".72" stop-color="#17202e"/><stop offset="1" stop-color="#283649"/></linearGradient>
-<linearGradient id="metal"><stop stop-color="#b2c1d4"/><stop offset=".47" stop-color="#ebf2ff"/><stop offset="1" stop-color="#a3b3c9"/></linearGradient>
-<linearGradient id="film" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f5fbff"/><stop offset="1" stop-color="#c3defd"/></linearGradient>
-<marker id="blue" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#0564cf" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<marker id="green" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#04785d" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<marker id="slate" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#49566a" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<marker id="ink" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#18202d" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
-<marker id="ruby" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse"><path d="M1 1l9 5-9 5" stroke="#b04d26" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
 </defs>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.01em}
-.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.025em}
-.on,.next-version{opacity:0}
-:is(#s3:target ~ .stage,.stage.focus3) .next-version{opacity:1}
-:is(#s3:target ~ .stage,.stage.focus3) .active-version{opacity:0}
-.stage .phase{transition:opacity .35s}
-:is(#s1:target ~ .stage,.stage.focus1) :is(.p2,.p3),:is(#s2:target ~ .stage,.stage.focus2) .p3{opacity:.23}
-:is(#s1:target ~ .stage,.stage.focus1) .on.s1,:is(#s2:target ~ .stage,.stage.focus2) .on.s2,:is(#s3:target ~ .stage,.stage.focus3) .on.s3{opacity:1}
-@media(prefers-reduced-motion:no-preference){
-  .focus1 .p1 .draw,.focus2 .p2 .draw,.focus3 .p3 .draw{animation:draw .84s .08s ease-in-out both;stroke-dasharray:1}
-  .focus1 .p1 .rise,.focus2 .p2 .rise,.focus3 .p3 .rise{animation:rise .6s .22s cubic-bezier(.22,.76,.26,1) both}
-  .focus1 .p1 .ink,.focus2 .p2 .ink,.focus3 .p3 .ink{animation:ink .7s .08s ease-out both;transform-box:fill-box;transform-origin:left}
-  .focus3 .next-version{animation:appear .4s .95s ease-out both}
-  .focus3 .active-version{animation:disappear .35s .8s ease-out both}
-  @keyframes appear{from{opacity:0}to{opacity:1}}
-  @keyframes disappear{from{opacity:1}to{opacity:0}}
-  .focus3 .p3 .flow{animation:travel 1.5s linear 2}
-  @keyframes travel{to{stroke-dashoffset:-72}}
-  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes ink{from{opacity:.2;transform:scaleX(.08)}to{opacity:1;transform:scaleX(1)}}
-}
-</style>
-<g id="s1"/><g id="s2"/><g id="s3"/>
-<g class="stage">
-<rect x="0" y="0" width="1040" height="786" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
-<text x="42" y="63" font-size="34" fill="#18202d" font-weight="625" text-anchor="start">同一出口，100 次登录</text>
-<text x="996" y="60" font-size="23" fill="#49566a" font-weight="500" text-anchor="end">方案推演</text>
-<rect x="42" y="94" width="467" height="113" rx="16" fill="#f3f6f9" stroke="none" stroke-width="2" />
-<g class="" transform="translate(76 124) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(100 124) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(124 124) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(148 124) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(76 151) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(100 151) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(124 151) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(148 151) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(76 178) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(100 178) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(124 178) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<g class="" transform="translate(148 178) scale(0.79)">
-<circle cx="0" cy="-8" r="6" fill="#0564cf" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#0564cf" stroke-width="1" fill="#0564cf" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<text x="186" y="144" font-size="29" fill="#18202d" font-weight="600" text-anchor="start">100 个账号各一次</text>
-<text x="186" y="181" font-size="23" fill="#49566a" font-weight="500" text-anchor="start">可能是集中培训</text>
-<rect x="531" y="94" width="467" height="113" rx="16" fill="#f3f6f9" stroke="none" stroke-width="2" />
-<g class="" transform="translate(602 150) scale(2.42)">
-<circle cx="0" cy="-8" r="6" fill="#b04d26" stroke="none" stroke-width="1.8"/>
-<path d="M-11 11Q-11 2 0 2Q11 2 11 11Z" stroke="#b04d26" stroke-width="1" fill="#b04d26" stroke-linejoin="round" stroke-linecap="round" />
-</g>
-<path d="M559 126h9m-14 18h13m-7 18h9" stroke="#b04d26" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
-<text x="675" y="144" font-size="29" fill="#18202d" font-weight="600" text-anchor="start">1 个账号共 100 次</text>
-<text x="675" y="181" font-size="23" fill="#49566a" font-weight="500" text-anchor="start">需要单独检查行为</text>
-<text x="42" y="251" font-size="24" fill="#49566a" font-weight="460" text-anchor="start">两种情况总数一样，不能直接据此判断某个账号。</text>
-<rect x="42" y="287" width="803" height="157" rx="18" fill="#1d2737" stroke="none" stroke-width="2" />
-<text x="70" y="329" font-size="28" fill="#ffffff" font-weight="590" text-anchor="start">复盘 Skill</text>
-<text x="815" y="329" font-size="23" fill="#bdd2ef" font-weight="540" text-anchor="end">v1   /   候选修改</text>
-<path d="M71 349H814" stroke="#435069" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
-<text x="71" y="387" font-size="30" fill="#ffb59b" font-weight="650" text-anchor="start">−</text>
-<text x="114" y="387" font-size="25" fill="#ffd4c6" font-weight="500" text-anchor="start">只检查总量是否超过门槛</text>
-<text x="71" y="423" font-size="29" fill="#6bebb3" font-weight="600" text-anchor="start">+</text>
-<text x="114" y="423" font-size="25" fill="#acffda" font-weight="550" text-anchor="start">先核对统计对象与实际被拦对象是否一致</text>
-<path d="M191 445V501" stroke="#49566a" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#slate)"/>
-<text x="214" y="482" font-size="22" fill="#49566a" font-weight="500" text-anchor="start">提交新方法</text>
-<rect x="42" y="505" width="803" height="135" rx="17" fill="#f4f6f8" stroke="#ccd6e2" stroke-width="2" />
-<text x="71" y="548" font-size="28" fill="#18202d" font-weight="610" text-anchor="start">独立验收</text>
-<text x="229" y="548" font-size="23" fill="#49566a" font-weight="500" text-anchor="start">同一组新任务，固定模型和预算</text>
-<circle cx="85" cy="598" r="14" fill="#04785d" stroke="none" stroke-width="1.8"/>
-<path d="M78.14 598l4.760000000000001 4.760000000000001 9.24 -9.799999999999999" stroke="#ffffff" stroke-width="2.3800000000000003" fill="none" stroke-linejoin="round" stroke-linecap="round" />
-<text x="110" y="606" font-size="25" fill="#18202d" font-weight="530" text-anchor="start">少误拦</text>
-<circle cx="286" cy="598" r="14" fill="#04785d" stroke="none" stroke-width="1.8"/>
-<path d="M279.14 598l4.760000000000001 4.760000000000001 9.24 -9.799999999999999" stroke="#ffffff" stroke-width="2.3800000000000003" fill="none" stroke-linejoin="round" stroke-linecap="round" />
-<text x="311" y="606" font-size="25" fill="#18202d" font-weight="530" text-anchor="start">不漏掉已知异常</text>
-<circle cx="588" cy="598" r="14" fill="#04785d" stroke="none" stroke-width="1.8"/>
-<path d="M581.14 598l4.760000000000001 4.760000000000001 9.24 -9.799999999999999" stroke="#ffffff" stroke-width="2.3800000000000003" fill="none" stroke-linejoin="round" stroke-linecap="round" />
-<text x="613" y="606" font-size="25" fill="#18202d" font-weight="530" text-anchor="start">证据不足转人工</text>
-<path d="M845 572H958Q994 572 994 536V364Q994 334 958 334H850" stroke="#0564cf" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" class="draw" pathLength="1" marker-end="url(#blue)"/>
-<text x="920" y="411" font-size="24" fill="#0564cf" font-weight="580" text-anchor="middle">验证通过</text>
-<text x="920" y="453" font-size="27" fill="#0564cf" font-weight="600" text-anchor="middle">v2 接手</text>
-<text x="920" y="493" font-size="24" fill="#0564cf" font-weight="580" text-anchor="middle">下轮复盘</text>
-<path d="M43 676H996" stroke="#ccd6e2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
-<text x="43" y="722" font-size="24" fill="#b04d26" font-weight="600" text-anchor="start">未通过</text>
-<text x="155" y="722" font-size="24" fill="#18202d" font-weight="500" text-anchor="start">保留 v1，记录失败原因。</text>
-<text x="43" y="759" font-size="24" fill="#0564cf" font-weight="600" text-anchor="start">下一轮</text>
-<text x="155" y="759" font-size="24" fill="#18202d" font-weight="500" text-anchor="start">换成共用设备，看助手会不会先核对使用人数。</text>
-</g>
+<rect x="0" y="0" width="1040" height="719" rx="0" fill="#f5f5f7"/>
+<rect x="0" y="0" width="1040" height="719" rx="0" fill="#fff"/>
+<g transform="translate(41 37) scale(1.4583333333333333)" fill="none" stroke="#06c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8A9 9 0 0 0 5 6L3 9M3 4v5h5M4 16a9 9 0 0 0 15 2l2-3m0 5v-5h-5"/></g>
+<text x="92" y="66" fill="#1d1d1f" font-size="34" font-weight="630" text-anchor="start">RSI   递归自改进</text>
+<text x="997" y="64" fill="#525761" font-size="23" font-weight="480" text-anchor="end">策略评测  /  方案设计</text>
+<path d="M40 94H999" stroke="#d9dce1" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="40" y="124" width="742" height="118" rx="19" fill="#172435"/>
+<text x="68" y="170" fill="#fff" font-size="30" font-weight="600" text-anchor="start">当前复盘助手</text>
+<text x="753" y="169" fill="#c7dcff" font-size="23" font-weight="530" text-anchor="end">初始版本   v1</text>
+<text x="68" y="212" fill="#e4edfa" font-size="24" font-weight="400" text-anchor="start">读取已核实的失败轨迹，检查自己的归因方法</text>
+<path d="M410 243V294" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="427" y="279" fill="#525761" font-size="20" font-weight="530" text-anchor="start">提交修改</text>
+<rect x="40" y="298" width="742" height="121" rx="17" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="68" y="345" fill="#06c" font-size="29" font-weight="620" text-anchor="start">候选版本   v2</text>
+<text x="68" y="389" fill="#525761" font-size="24" font-weight="400" text-anchor="start">修改复盘 Skill、提示词或工具说明，保存版本差异</text>
+<path d="M410 421V476" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="427" y="456" fill="#525761" font-size="20" font-weight="520" text-anchor="start">送交独立评测</text>
+<rect x="40" y="480" width="742" height="141" rx="17" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<g transform="translate(66 505) scale(1.1666666666666667)" fill="none" stroke="#087056" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2c3 2 5 3 9 3v5c0 6-3.5 10-9 12-5.5-2-9-6-9-12V5c4 0 6-1 9-3zM8 12l3 3 5-6"/></g>
+<text x="109" y="530" fill="#1d1d1f" font-size="28" font-weight="620" text-anchor="start">版本验收</text>
+<text x="751" y="529" fill="#525761" font-size="22" font-weight="400" text-anchor="end">同一模型  ·  相同预算</text>
+<path d="M68 551H752" stroke="#d9dce1" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68" y="593" fill="#087056" font-size="23" font-weight="570" text-anchor="start">反例回归</text>
+<text x="386" y="593" fill="#087056" font-size="23" font-weight="570" text-anchor="middle">未见任务对照</text>
+<text x="751" y="593" fill="#087056" font-size="23" font-weight="570" text-anchor="end">检查新增误判</text>
+<path d="M784 555H933Q972 555 972 516V224Q972 184 932 184H788" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="878" y="306" fill="#06c" font-size="25" font-weight="610" text-anchor="middle">通过验收</text>
+<text x="878" y="365" fill="#06c" font-size="45" font-weight="630" text-anchor="middle">v2</text>
+<text x="878" y="411" fill="#06c" font-size="25" font-weight="610" text-anchor="middle">接手下轮</text>
+<text x="878" y="445" fill="#06c" font-size="25" font-weight="610" text-anchor="middle">复盘</text>
+<path d="M41 651H999" stroke="#d9dce1" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="694" fill="#a84823" font-size="22" font-weight="610" text-anchor="start">未通过</text>
+<text x="146" y="694" fill="#525761" font-size="22" font-weight="400" text-anchor="start">保留原版</text>
+<text x="996" y="694" fill="#525761" font-size="22" font-weight="400" text-anchor="end">启用后若出现退步，按版本记录回滚</text>
 </svg>

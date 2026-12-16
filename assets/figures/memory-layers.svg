@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="name desc">
-<title id="name">记忆有四种不同的用途</title><desc id="desc">完整记录可以复查，笔记保留判断，主题页串起资料。下一次只加载少量索引。</desc>
+<title id="name">一张退货单在四层中分别留下什么</title><desc id="desc">完整记录可以复查，笔记保留判断，主题页串起资料。下一次只加载少量索引。</desc>
 <defs>
  <marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse"><path d="m1 1 9 5-9 5" fill="none" stroke="#06c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
  <filter id="paper" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#213e63" flood-opacity=".085"/></filter>
@@ -30,8 +30,8 @@
 <rect x="61" y="466" width="174" height="76" rx="12" fill="#658fbe" stroke="#f1f2f5" stroke-width="2" />
 <rect x="52" y="473" width="174" height="76" rx="12" fill="#174585" stroke="#f1f2f5" stroke-width="2" />
 <path d="M72 497h99m-99 14h127m-127 14h72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#e7f2ff" stroke-width="4" />
-<text x="307" y="505" font-weight="610" font-size="37" fill="#1d1d1f" text-anchor="start">原始记录</text>
-<text x="537" y="505" font-weight="450" font-size="33" fill="#525761" text-anchor="start">当时发生了什么</text>
+<text x="307" y="505" font-weight="610" font-size="37" fill="#1d1d1f" text-anchor="start">会话记录</text>
+<text x="537" y="505" font-weight="450" font-size="31" fill="#525761" text-anchor="start">顾客原话与审批记录</text>
 </g>
 <path d="M301 426H891" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#d4d7dc" stroke-width="2" />
 <path d="M280 457v-51" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
@@ -46,7 +46,7 @@
 <rect x="61" y="325" width="174" height="76" rx="12" fill="#286cb9" stroke="#f1f2f5" stroke-width="2" />
 <path d="M81 349h99m-99 14h127m-127 14h72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#e7f2ff" stroke-width="4" />
 <text x="307" y="371" font-weight="610" font-size="37" fill="#1d1d1f" text-anchor="start">记忆笔记</text>
-<text x="537" y="371" font-weight="450" font-size="33" fill="#525761" text-anchor="start">做过哪次判断</text>
+<text x="537" y="371" font-weight="450" font-size="31" fill="#525761" text-anchor="start">本单可延期七天</text>
 </g>
 <path d="M301 292H891" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#d4d7dc" stroke-width="2" />
 <path d="M280 323v-51" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
@@ -59,8 +59,8 @@
 <rect x="70" y="177" width="174" height="76" rx="12" fill="#afc6e2" stroke="#f1f2f5" stroke-width="2" />
 <rect x="61" y="184" width="174" height="76" rx="12" fill="#5798e0" stroke="#f1f2f5" stroke-width="2" />
 <path d="M81 208h99m-99 14h127m-127 14h72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#e7f2ff" stroke-width="4" />
-<text x="307" y="237" font-weight="610" font-size="37" fill="#1d1d1f" text-anchor="start">主题索引</text>
-<text x="537" y="237" font-weight="450" font-size="33" fill="#525761" text-anchor="start">去哪里找证据</text>
+<text x="307" y="237" font-weight="610" font-size="37" fill="#1d1d1f" text-anchor="start">记忆表示</text>
+<text x="537" y="237" font-weight="450" font-size="31" fill="#525761" text-anchor="start">例外审批的查询入口</text>
 </g>
 <path d="M301 158H891" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#d4d7dc" stroke-width="2" />
 <path d="M280 189v-51" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
@@ -73,8 +73,8 @@
 <path d="M83 93H253M168 66V120" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="5" />
 <rect x="74" y="47" width="188" height="92" rx="21" fill="#f9fcff" stroke="#85b7e9" stroke-width="2" />
 <text x="168" y="106" font-weight="580" font-size="33" fill="#06c" text-anchor="middle" class="mono">_index</text>
-<text x="307" y="103" font-weight="610" font-size="37" fill="#1d1d1f" text-anchor="start">开场提示</text>
-<text x="537" y="103" font-weight="450" font-size="33" fill="#525761" text-anchor="start">先读哪一条</text>
+<text x="307" y="103" font-weight="610" font-size="32" fill="#1d1d1f" text-anchor="start">预注入上下文</text>
+<text x="537" y="103" font-weight="450" font-size="31" fill="#525761" text-anchor="start">先核对订单</text>
 </g>
 <g class="signal s3">
 <path d="M915 65v59" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="6" />

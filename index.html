@@ -17,17 +17,17 @@
       preview.rel = 'preload';
       preview.as = 'image';
       preview.fetchPriority = 'high';
-      preview.href = 'assets/previews/orbit.webp?v=7';
+      preview.href = 'assets/previews/orbit.webp?v=8';
       document.head.append(preview);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="writing.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="writing.js?v=8" defer></script>
   <script src="orbit.js?v=2" defer></script>
-  <script src="cases.js?v=7" fetchpriority="low" defer></script>
-  <script src="essays.js?v=7" fetchpriority="low" defer></script>
+  <script src="cases.js?v=8" fetchpriority="low" defer></script>
+  <script src="essays.js?v=8" fetchpriority="low" defer></script>
   <script src="app.js?v=7" defer></script>
-  <script src="reader.js?v=7" defer></script>
+  <script src="reader.js?v=8" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -155,16 +155,16 @@
         </div>
         <article id="rsi" class="rsi-feature">
           <div class="rsi-lead reveal">
-            <p class="folio">项目二专题 <span></span> RSI 方案设计</p>
-            <h3>同样 100 次登录，<br>为什么会误拦？</h3>
-            <p>培训时，100 个员工共用一个网络出口，每人登录一次。另一种情况是同一个账号登录了 100 次。只看出口总量，助手分不清两者。</p>
-            <p>我设计了一套递归自改进（RSI）方案。复盘助手先找出误判的原因，再修改自己的检查清单。<strong>新方法通过独立验收后，由新版助手接手下一次复盘。</strong></p>
-            <div class="case-links"><button class="pill" data-design="rsi">读完整设计 <svg><use href="#external"/></svg></button><button class="expand-loop">放大流程图 <svg><use href="#external"/></svg></button></div>
+            <p class="folio">策略 Agent 评测体系 <span></span> 方案设计</p>
+            <h3>RSI 递归自改进</h3>
+            <p>策略助手负责写规则，复盘助手负责找出规则为什么出错。当复盘方法本身有遗漏时，我让助手也能对自己的检查步骤提出修改。</p>
+            <p>新旧版本在相同预算下接受独立测试。<strong>通过后，新版接手下一轮复盘，继续提出修改。</strong>未通过则保留原版，启用后发现退步可以回滚。</p>
+            <div class="case-links"><button class="pill" data-design="rsi">读完整设计 <svg><use href="#external"/></svg></button><button class="expand-loop">放大架构图 <svg><use href="#external"/></svg></button></div>
             <button class="rsi-deeper" data-panel="improver">延伸阅读<span>模型权重没动，算不算 RSI？</span><svg><use href="#external"/></svg></button>
           </div>
           <figure class="loop-figure reveal">
-            <button class="diagram-link expand-loop" aria-label="放大查看 RSI 循环"><img class="wide-loop" width="1040" height="786" decoding="async" loading="lazy" src="assets/figures/rsi-process.svg?v=7" alt="从误判到复盘、独立验证与更新，再由新版助手复盘下一次误判。"><img class="phone-loop" width="960" height="1628" decoding="async" loading="lazy" src="assets/figures/rsi-stacked.svg?v=7" alt="从共享出口误判，到修改复盘清单、独立验收，再由新版查下一次误判。"></button>
-            <figcaption>案例推演。蓝色箭头指向下一轮的复盘程序。沿箭头回来时，检查清单已经换了版本。</figcaption>
+            <button class="diagram-link expand-loop" aria-label="放大查看 RSI 循环"><img class="wide-loop" width="1040" height="719" decoding="async" loading="lazy" src="assets/figures/rsi-process.svg?v=8" alt="从误判到复盘、独立验证与更新，再由新版助手复盘下一次误判。"><img class="phone-loop" width="440" height="694" decoding="async" loading="lazy" src="assets/figures/rsi-stacked.svg?v=8" alt="复盘助手提议修改自己的方法，独立验收通过后由新版助手接手下一轮。"></button>
+            <figcaption>蓝色回路表示复盘方法的版本交接。评分标准和验收样本始终由独立评测端保管。</figcaption>
           </figure>
         </article>
       </div>

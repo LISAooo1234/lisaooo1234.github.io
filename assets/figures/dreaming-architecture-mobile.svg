@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 686" width="880" height="1372" role="img" aria-labelledby="title desc">
+<title id="title">Claude Dreaming 的多智能体架构</title><desc id="desc">主控从任务单启动动态工作流，分析员并行阅读分配到的会话，局部更新共享记忆库。全部结束后由一个整理员合并、修链接并更新索引。后续工作会话只读挂载。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="686" rx="0" fill="#f5f5f7"/>
+<rect x="12" y="10" width="416" height="72" rx="13" fill="#172435"/>
+<text x="29" y="39" fill="#fff" font-size="19" font-weight="610" text-anchor="start">工作委托</text>
+<text x="410" y="39" fill="#c2daff" font-size="16" font-weight="400" text-anchor="end">work_request.md</text>
+<text x="29" y="66" fill="#e0e9fb" font-size="16" font-weight="400" text-anchor="start">列出文件、角色、记忆目录与分组要求</text>
+<path d="M220 83V105" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="12" y="108" width="416" height="74" rx="13" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="29" y="139" fill="#1d1d1f" font-size="20" font-weight="590" text-anchor="start">主控  Lead</text>
+<text x="409" y="139" fill="#525761" font-size="16" font-weight="400" text-anchor="end">lead_system.md</text>
+<text x="29" y="165" fill="#525761" font-size="16" font-weight="400" text-anchor="start">启动动态工作流，核对任务清单与失败项</text>
+<path d="M217 183V213" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="232" y="204" fill="#06c" font-size="15" font-weight="520" text-anchor="start">分派文件</text>
+<rect x="12" y="216" width="416" height="132" rx="14" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="29" y="246" fill="#06c" font-size="19" font-weight="610" text-anchor="start">并行分析  Analyzer</text>
+<text x="410" y="246" fill="#525761" font-size="15" font-weight="400" text-anchor="end">analyzer_system.md</text>
+<rect x="30" y="262" width="119" height="38" rx="9" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="90" y="288" fill="#1d1d1f" font-size="17" font-weight="560" text-anchor="middle">记录 A</text>
+<rect x="160" y="262" width="119" height="38" rx="9" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="220" y="288" fill="#1d1d1f" font-size="17" font-weight="560" text-anchor="middle">记录 B</text>
+<rect x="290" y="262" width="119" height="38" rx="9" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="350" y="288" fill="#1d1d1f" font-size="17" font-weight="560" text-anchor="middle">记录 C</text>
+<text x="29" y="330" fill="#525761" font-size="17" font-weight="400" text-anchor="start">各读一份原文，局部更新共享笔记</text>
+<path d="M172 349V384" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="190" y="372" fill="#06c" font-size="16" font-weight="520" text-anchor="start">全部完成后</text>
+<rect x="12" y="387" width="360" height="85" rx="14" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="29" y="419" fill="#1d1d1f" font-size="18" font-weight="590" text-anchor="start">整理员  Organizer</text>
+<text x="358" y="419" fill="#525761" font-size="15" font-weight="400" text-anchor="end">organizer_system.md</text>
+<text x="29" y="451" fill="#525761" font-size="16" font-weight="400" text-anchor="start">合并重复页面，修复链接和总索引</text>
+<path d="M172 473V502" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<path d="M402 349V502" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="12" y="505" width="416" height="77" rx="13" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<g transform="translate(29 520) scale(0.8333333333333334)" fill="none" stroke="#06c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></g>
+<text x="61" y="537" fill="#1d1d1f" font-size="20" font-weight="610" text-anchor="start">共享记忆库</text>
+<text x="30" y="565" fill="#525761" font-size="17" font-weight="400" text-anchor="start">主题页、出处与 _index.md</text>
+<path d="M172 583V614" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="190" y="605" fill="#087056" font-size="16" font-weight="550" text-anchor="start">只读挂载</text>
+<rect x="12" y="617" width="416" height="58" rx="13" fill="#e9f6f0" stroke="#addcc9" stroke-width="1.4"/>
+<text x="220" y="653" fill="#087056" font-size="18" font-weight="580" text-anchor="middle">新会话按索引查阅需要的主题页</text>
+</svg>

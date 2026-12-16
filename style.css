@@ -1228,3 +1228,46 @@ dialog::backdrop{backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filt
  .rsi-deeper{gap:5px;font-size:12px}
  .rsi-deeper span{font-size:13px}
 }
+
+/* Put the full model before examples. The contents panel always has a way back to it. */
+.reading.with-concept .opening{font-family:inherit;color:var(--secondary);font-size:17px;line-height:1.85;border:0;margin:20px 0 17px;padding-bottom:0;text-wrap:pretty}
+.reading .concept-map{margin:0 0 38px;scroll-margin-top:20px}
+.concept-title{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:baseline;margin-bottom:11px;font-size:14px;color:var(--muted)}
+.concept-title strong{font-size:18px;font-weight:590;color:var(--ink);letter-spacing:-.02em}
+.concept-open,.concept-open picture,.concept-open img{display:block;width:100%;height:auto}
+.concept-open{border-radius:17px;background:var(--surface);overflow:hidden;cursor:zoom-in}
+.concept-map figcaption{margin-top:12px;line-height:1.72;color:var(--secondary);font-size:14px;text-wrap:pretty}
+.concept-map figcaption div{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:6px}
+.reading .concept-map figcaption a,.concept-enlarge{font-size:13px;color:var(--accent);display:inline-flex;align-items:center;gap:5px;line-height:1.55;min-height:34px;font-weight:480;margin:0}
+.concept-enlarge{white-space:nowrap}
+.concept-enlarge:hover{text-decoration:underline;text-underline-offset:3px}
+.concept-enlarge svg{width:14px;height:14px}
+.toc .concept-jump{font-weight:550}
+.toc .concept-jump svg{width:14px;height:14px;align-self:center}
+.reading .rsi-case-map{margin:0 0 34px}
+.reading .rsi-case-map button{border:1px solid var(--line)}
+#detail[data-case=rsi] .opening{font:inherit;color:var(--secondary);padding-bottom:0;margin-bottom:22px;border:none}
+@media(max-width:620px){
+ .reading.with-concept .opening{font-size:15px;line-height:1.82;margin-block:15px 18px}
+ .concept-title{font-size:12px;gap:4px 10px}
+ .concept-title strong{font-size:16px}
+ .concept-open{border-radius:13px}
+ .concept-map figcaption{font-size:13px}
+ .reading .concept-map figcaption a,.concept-enlarge{font-size:12px;min-height:36px}
+ .reading .concept-map{margin-bottom:26px}
+}
+.with-concept .reader-meta{display:flex;align-items:center;justify-content:space-between;line-height:1.5}
+.with-concept .reader-meta a{font-size:13px}
+.reading.with-concept .reader-head h2{margin:11px 0 0}
+.reading.with-concept .opening{margin-top:12px}
+.reading.with-concept .concept-title{margin-bottom:7px}
+@media(max-width:620px){
+ .reading.with-concept .opening{margin:11px 0 13px}
+ .reading.with-concept .reader-meta a{font-size:12px}
+ .reading.with-concept .reader-head h2{font-size:clamp(22px,6.1vw,29px)}
+}
+@media(min-width:1041px){
+ #detail[data-page=article] .reader-layout:has(.with-concept){padding-top:14px}
+ .reading.with-concept .opening{margin:9px 0 14px;line-height:1.72}
+ .concept-map{max-width:clamp(560px,calc(100svh - 238px),100%);margin-inline:auto}
+}

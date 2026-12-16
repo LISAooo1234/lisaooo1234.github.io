@@ -78,7 +78,7 @@ back.onclick=()=>{
 };
 function refreshProgress(){
   const distance=detail.scrollHeight-detail.clientHeight;
-  const headings=$$('.reading section h3',detail);
+  const headings=$$('.reading .concept-map,.reading .rsi-case-map,.reading section h3',detail);
   const mark=detail.getBoundingClientRect().top+detail.clientHeight*.32;
   const active=distance-detail.scrollTop<5?headings.length-1:Math.max(0,headings.filter(h=>h.getBoundingClientRect().top<mark).length-1);
   $$('.toc button',detail).forEach((el,i)=>el.classList.toggle('here',i===active));
@@ -202,8 +202,8 @@ const figureSizes={
   'budget-2.webp':[1920, 1080],
   'harness-design.svg':[1110, 696],
   'judge-design.svg':[1110, 658],
-  'rsi-process.svg':[1040, 786],
-  'rsi-stacked.svg':[960, 1628]
+  'rsi-process.svg':[1040, 719],
+  'rsi-stacked.svg':[440, 694]
 };
 function figureImage(file,description){
   const [width,height]=figureSizes[file]||[];
@@ -614,6 +614,24 @@ function resetCaseNavigation(){
   $$('.panel-bar .project-tabs,.panel-bar .topic-strip',detail).forEach(el=>el.remove());
 }
 detail.addEventListener('close',resetCaseNavigation);
+// The overview is complete as a still image. It precedes the specific experiments and examples.
+function conceptFigure(data){
+  const desktop=data.name+'-architecture.svg',phone=data.name+'-architecture-mobile.svg';
+  const [width,height,smallHeight]=data.size;
+  const figure=document.createElement('figure');
+  figure.className='concept-map';
+  figure.innerHTML='<div class="concept-title"><strong>总体架构</strong><span>'+data.title+'</span></div>'+
+    '<button type="button" class="concept-open" aria-label="放大查看'+data.title+'">'+
+    '<picture><source media="(max-width: 600px)" width="880" height="'+smallHeight+'" srcset="'+figureURL(phone)+'">'+
+    '<img width="'+width+'" height="'+height+'" src="'+figureURL(desktop)+'" alt="'+data.alt+'" decoding="async" fetchpriority="high"></picture></button>'+
+    '<figcaption><p>'+data.guide+'</p><div><a href="'+data.url+'" rel="noopener noreferrer" target="_blank">'+data.credit+external+'</a>'+
+    '<button type="button" class="concept-enlarge">放大查看 '+external+'</button></div></figcaption>';
+  const expand=()=>openFigure(matchMedia('(max-width: 600px)').matches?phone:desktop,data.title);
+  for(const button of $$('button',figure))button.onclick=expand;
+  $('img',figure).onload=refreshProgress;
+  return figure;
+}
+
 function renderArticle(item){
   stopStories();
   resetCaseNavigation();
@@ -629,13 +647,22 @@ function renderArticle(item){
     $('.panel-bar>span',detail).textContent='碎碎念 / '+item.tag;
     source=item.author+'　/　'+item.year;
   }
-  article.innerHTML='<div class="reader-layout"><aside class="toc" aria-label="本篇目录" id="article-sections"><small>本篇目录</small></aside><article class="reading"><header class="reader-head"><span class="note-meta">'+
-    source+'<i></i>'+wordCount(item)+'</span><h2 id="panel-title">'+item.title+'</h2>'+
-    (isCase?'':'<a target="_blank" rel="noopener noreferrer" href="'+item.refs[0][1]+'">'+item.work+external+'</a>')+
-    '</header><p class="opening">'+item.lead+'</p></article></div>';
+  const reference=isCase?'':'<a target="_blank" rel="noopener noreferrer" href="'+item.refs[0][1]+'" title="'+item.work+'">'+(item.concept?'查看原文':item.work)+external+'</a>';
+  article.innerHTML='<div class="reader-layout"><aside class="toc" aria-label="本篇目录" id="article-sections"><small>本篇目录</small></aside><article class="reading"><header class="reader-head"><div class="reader-meta"><span class="note-meta">'+
+    source+'<i></i>'+wordCount(item)+'</span>'+(item.concept?reference:'')+'</div><h2 id="panel-title">'+item.title+'</h2>'+
+    (item.concept?'':reference)+'</header><p class="opening">'+item.lead+'</p></article></div>';
   const body=$('.reading',article),toc=$('.toc',article);
   if(group)caseNavigation(item,group,$('.reader-layout',article));
-  if(item.id==='improver')body.append(rsiBallot());
+  if(item.concept||item.id==='rsi'){
+    body.classList.add('with-concept');
+    const overview=item.concept?conceptFigure(item.concept):studyGraphic('rsi');
+    body.append(overview);
+    const jump=document.createElement('button');
+    jump.className='concept-jump';
+    jump.innerHTML='<svg aria-hidden="true"><use href="#arrow"/></svg>总体架构';
+    jump.onclick=()=>{contentsVisible(false);detail.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})};
+    toc.append(jump);
+  }
   for(const [idx,[title,...paras]] of item.sections.entries()){
     const section=document.createElement('section');
     const jump=document.createElement('button');
@@ -647,6 +674,7 @@ function renderArticle(item){
     body.append(section);
     if(item.id==='dreaming'&&idx===5)section.insertBefore(scheduleExample(),section.querySelectorAll('p')[2]);
     if(item.id==='improver'){
+      if(idx===0)section.insertBefore(rsiBallot(),section.querySelectorAll('p')[1]);
       if(idx===2)section.insertBefore(reconciliationReplay(),section.querySelectorAll('p')[3]);
       if(idx===5)section.insertBefore(reviewChart(),section.querySelectorAll('p')[2]);
     }
@@ -737,7 +765,7 @@ function harnessGraphic(){
 }
 const caseDiagrams={
   knowledge:['knowledge-flow.svg','反馈核验与知识入库','例子来自方案推演。活动可以核实，用户对整批样本的判断仍要独立验证。'],
-  rsi:['rsi-process.svg','评测驱动的自改进','蓝色箭头表示新版本接手下一轮。保留下来的是经过检验的查错步骤，培训活动本身只解释当时的流量。'],
+  rsi:['rsi-process.svg','RSI 递归自改进 · 方案设计','顺着蓝线回到上方。通过验收的 v2 接替 v1，使用改过的方法分析下一次失败。'],
   harness:['harness-design.svg','上下文与策略迭代','一次提议里可以多次试算。正式候选要经过独立测量，才能把这次改动的实际影响带回下一轮。'],
   evaluation:['judge-design.svg','样本完整性与失败归因','一格代表一个编号，只展示数量。没有完整明细时，候选不评分，任务保留未交付记录。']
 };
@@ -753,9 +781,9 @@ function studyGraphic(id){
       const phone=document.createElement('source');
       phone.media='(max-width: 600px)';
       phone.srcset=figureURL('rsi-stacked.svg');
-      phone.width=960;phone.height=1628;
+      phone.width=440;phone.height=694;
       img.replaceWith(picture);
-      img.src=figureURL(filename);img.width=1040;img.height=786;
+      img.src=figureURL(filename);img.width=1040;img.height=719;
       picture.append(phone,img);
     }
     $('button',figure).onclick=()=>openFigure(id==='rsi' && innerWidth<=600?'rsi-stacked.svg':filename,title);

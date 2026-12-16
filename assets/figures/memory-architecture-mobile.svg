@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 630" width="880" height="1260" role="img" aria-labelledby="title desc">
+<title id="title">Agent Memory 的四层记忆体系</title><desc id="desc">上一场会话留下原始记录，也可直接写笔记。Dreaming 根据原始记录校正上面三层，笔记、记忆表示与预注入上下文相邻层之间能互相更新。新会话自动加载顶部内容，使用时按需检索下面三层。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="630" rx="0" fill="#f5f5f7"/>
+<rect x="12" y="10" width="416" height="59" rx="13" fill="#172435"/>
+<text x="29" y="47" fill="#fff" font-size="20" font-weight="600" text-anchor="start">下一场会话</text>
+<text x="409" y="46" fill="#e5edfe" font-size="15" font-weight="400" text-anchor="end">自动载入第 4 层，其余按需查阅</text>
+<rect x="12" y="106" width="416" height="438" rx="15" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<g transform="translate(26 118) scale(0.75)" fill="none" stroke="#06c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></g>
+<text x="52" y="134" fill="#1d1d1f" font-size="18" font-weight="610" text-anchor="start">四层记忆</text>
+<text x="396" y="134" fill="#06c" font-size="15" font-weight="540" text-anchor="end">Dreaming  ·  会话间整理</text>
+<rect x="52" y="148" width="333" height="80" rx="11" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="65" y="173" fill="#06c" font-size="16" font-weight="570" text-anchor="start">04</text>
+<text x="100" y="173" fill="#1d1d1f" font-size="19" font-weight="600" text-anchor="start">预注入上下文</text>
+<text x="100" y="194" fill="#525761" font-size="15" font-weight="520" text-anchor="start">Injected context</text>
+<text x="100" y="216" fill="#525761" font-size="16" font-weight="400" text-anchor="start">开场规则与索引</text>
+<path d="M195 230v17" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M217 247v-17" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="52" y="249" width="333" height="80" rx="11" fill="#f5f5f7" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="65" y="274" fill="#06c" font-size="16" font-weight="570" text-anchor="start">03</text>
+<text x="100" y="274" fill="#1d1d1f" font-size="19" font-weight="600" text-anchor="start">记忆表示</text>
+<text x="100" y="295" fill="#525761" font-size="15" font-weight="520" text-anchor="start">Memory representations</text>
+<text x="100" y="317" fill="#525761" font-size="16" font-weight="400" text-anchor="start">Wiki、主题页与链接</text>
+<path d="M195 331v17" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M217 348v-17" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="52" y="350" width="333" height="80" rx="11" fill="#f5f5f7" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="65" y="375" fill="#06c" font-size="16" font-weight="570" text-anchor="start">02</text>
+<text x="100" y="375" fill="#1d1d1f" font-size="19" font-weight="600" text-anchor="start">记忆笔记</text>
+<text x="100" y="396" fill="#525761" font-size="15" font-weight="520" text-anchor="start">Memory notes</text>
+<text x="100" y="418" fill="#525761" font-size="16" font-weight="400" text-anchor="start">提炼判断，标明依据</text>
+<rect x="52" y="451" width="333" height="80" rx="11" fill="#f5f5f7" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="65" y="476" fill="#06c" font-size="16" font-weight="570" text-anchor="start">01</text>
+<text x="100" y="476" fill="#1d1d1f" font-size="19" font-weight="600" text-anchor="start">原始会话记录</text>
+<text x="100" y="497" fill="#525761" font-size="15" font-weight="520" text-anchor="start">Transcripts</text>
+<text x="100" y="519" fill="#525761" font-size="16" font-weight="400" text-anchor="start">对话、调用和原始返回</text>
+<path d="M52 491H42Q28 491 28 477V202Q28 188 41 188" stroke="#06c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M39 188H49" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<circle cx="28" cy="289" r="3" fill="#06c"/>
+<path d="M28 289H49" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<circle cx="28" cy="390" r="3" fill="#06c"/>
+<path d="M28 390H49" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<path d="M179 148V72" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="164" y="94" fill="#06c" font-size="15" font-weight="540" text-anchor="end">自动加载</text>
+<path d="M385 491H395Q410 491 410 476V108Q410 89 394 89H346" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M346 89V72" stroke="#777e89" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 6"/>
+<path d="M385 289H410" stroke="#777e89" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="410" cy="289" r="3" fill="#777e89"/>
+<path d="M385 390H410" stroke="#777e89" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="410" cy="390" r="3" fill="#777e89"/>
+<text x="331" y="95" fill="#525761" font-size="15" font-weight="400" text-anchor="end">按需查阅</text>
+<rect x="12" y="574" width="416" height="46" rx="12" fill="#172435"/>
+<text x="220" y="604" fill="#fff" font-size="16" font-weight="550" text-anchor="middle">上一场会话留下日志，也能直接写笔记</text>
+<path d="M207 574V533" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+</svg>
