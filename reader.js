@@ -100,7 +100,8 @@ function wordCount(entry){
 const thumbnails=new IntersectionObserver(entries=>{
   for (const {target,isIntersecting} of entries) {
     if(!isIntersecting || detail.open) continue;
-    target.src=assetPath(target.dataset.src);
+    const narrow=target.dataset.mobile;
+    target.src=assetPath(narrow && matchMedia('(max-width: 600px)').matches?narrow:target.dataset.src);
     target.removeAttribute('data-src');
     thumbnails.unobserve(target);
   }
@@ -117,8 +118,9 @@ function noteButton(entry){
   button.className='entry-note '+entry.id;
   button.dataset.note=entry.id;
   const figure=entry.figures.find(f=>f.file===entry.cover);
-  const fill=['team','prune'].includes(entry.id);
-  button.innerHTML='<span class="print-plate '+(fill?'bleed':'')+'"><img decoding="async" alt="" data-src="assets/previews/'+entry.id+'.webp"></span>'+
+  const fill=['team','prune'].includes(entry.id)||!!figure?.frames;
+  const preview=figure?.frames?'assets/figures/'+figure.file:'assets/previews/'+entry.id+'.webp';
+  button.innerHTML='<span class="print-plate '+(fill?'bleed':'')+'"><img decoding="async" alt="" data-src="'+preview+'"></span>'+
     '<span class="print-meta"><span>'+entry.author+'<i></i>'+entry.year+'</span>'+wordCount(entry)+'</span>'+
     '<strong>'+entry.title+'</strong><span class="standfirst">'+entry.deck+'</span>';
   if(figure) $('.print-plate',button).setAttribute('title',entry.work+' · '+figure.label);
@@ -162,6 +164,9 @@ $('.circle',zoom).onclick=()=>zoom.close();
 zoomArea.onclick=e=>{if(e.target===zoomArea)zoom.close()};
 // Reserve the original aspect ratio before a deferred diagram arrives, including TOC jumps.
 const figureSizes={
+  'memory-layers.svg':[960,600],
+  'dreaming.svg':[960,600],
+  'recursive-loop.svg':[960,600],
   'agentmemory-10.webp':[2560, 1168],
   'agentmemory-4.webp':[2560, 1696],
   'agentmemory-14.webp':[2560, 1214],
@@ -203,13 +208,139 @@ function figureImage(file,description){
   const size=width?' width="'+width+'" height="'+height+'"':'';
   return '<img loading="lazy" decoding="async"'+size+' alt="'+description+'" src="'+figureURL(file)+'">';
 }
+// The full diagram is the static cover. Each fragment highlights one stage in the SVG.
+const storyCleanups=new Set();
+function stopStories(){
+  for(const dispose of storyCleanups)dispose();
+  storyCleanups.clear();
+}
+detail.addEventListener('close',stopStories);
+// Compare the cookbook scheduler with a proposed catch-up step, using the same session.
+function scheduleExample(){
+  const box=document.createElement('figure');
+  box.className='night-example';
+  box.innerHTML='<figcaption><strong>这场会话会被读到吗？</strong><span>定时任务推演</span></figcaption>'+
+    '<div class="night-choice" role="group" aria-label="对比两种定时任务"><button>示例脚本</button><button>增加补查</button></div>'+
+    '<ol><li><time>00:55</time><b>创建会话</b>开始排查测试失败</li>'+
+    '<li><time>01:00</time><b>定时扫描</b><span></span></li>'+
+    '<li><time>01:05</time><b>找到原因</b>会话结束，留下修复记录</li>'+
+    '<li><time>次日 01:00</time><b>再次扫描</b><span></span></li></ol><p aria-live="polite"></p>';
+  const buttons=$$('button',box),rows=$$('li span',box);
+  function set(i){
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+    rows[0].textContent=i?'仍在运行，记下会话编号':'仍在运行，跳过';
+    rows[1].textContent=i?'补查编号，取回完整记录':'创建时间在窗口外，再次跳过';
+    $('p',box).textContent=i?'我的改法是给没结束的会话单独留一张清单。等它结束，再和新会话一起处理。':'假设首晚作业正常完成。第二晚按创建时间筛选，刚好漏掉了这场跨过扫描时刻的会话。';
+    box.classList.toggle('catchup',!!i);
+    if(!motion.matches)rows.forEach((row,k)=>row.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320,delay:k*180,fill:'backwards'}));
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>set(i));
+  set(0);return box;
+}
+function reviewChart(){
+  const chart=document.createElement('figure');
+  chart.className='score-chart';
+  const scores=[[55,25,63],[64,53,61],[66,94,52]];
+  chart.innerHTML='<figcaption><strong>评审变宽松，预测更准了吗？</strong></figcaption>'+
+    '<div class="score-key"><span>预测录用比例</span><span>预测准确率</span></div>'+
+    scores.map(([gen,...pair])=>'<div class="score-group"><b>第 '+gen+' 版</b><div>'+pair.map((score,i)=>
+      '<div class="score-line" aria-label="'+(i?'预测准确率':'预测录用比例')+' '+score+'%"><i style="width:'+score+'%"></i><span>'+score+'%</span></div>').join('')+'</div></div>').join('')+
+    '<a href="https://arxiv.org/pdf/2603.19461v2#page=12" target="_blank" rel="noopener noreferrer">Hyperagents · 第 12 页的自我诊断记录'+external+'</a>';
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return;
+    observer.disconnect();
+    if(!motion.matches)$$('.score-line i',chart).forEach((el,j)=>el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+      {duration:690,delay:100*j,easing:'cubic-bezier(.19,.7,.2,1)',fill:'backwards'}));
+  },{root:detail,threshold:.35});
+  observer.observe(chart);
+  storyCleanups.add(()=>observer.disconnect());
+  return chart;
+}
+function addStory(frame,figure){
+  frame.classList.add('visual-story');
+  const img=$('img',frame),src=figureURL(figure.file),steps=figure.frames;
+  const controls=document.createElement('div');
+  controls.className='story-controls';
+  controls.innerHTML='<div class="story-row"><div class="story-stages" role="group" aria-label="图解步骤"></div>'+
+    '<button class="story-play" type="button">播放</button></div><p aria-live="polite"></p>';
+  const play=$('.story-play',controls),row=$('.story-stages',controls),caption=$('p',controls);
+  let current=-1,timer=0,started=false,stage=null,disposed=false;
+  // Mount our own vector artwork in an isolated tree. This keeps the animation clock in
+  // the page and avoids restarting SVG image animations when a browser repaints an img.
+  async function mountVector(){
+    if(location.protocol==='file:'&&!window.packedFiles)return;
+    const response=await fetch(src);
+    if(!response.ok)return;
+    const doc=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
+    if(disposed||doc.documentElement.localName!=='svg'||!doc.querySelector('.stage'))return;
+    const host=document.createElement('span');
+    host.className='story-vector';
+    host.setAttribute('aria-hidden','true');
+    const svg=document.importNode(doc.documentElement,true);
+    svg.style.cssText='width:100%;height:100%;display:block';
+    stage=svg.querySelector('.stage');
+    if(current>=0)stage.classList.add('focus'+(current+1));
+    host.attachShadow({mode:'open'}).append(svg);
+    img.after(host);
+    img.src=src;
+  }
+  mountVector().catch(()=>{}); // Static SVG fragments remain usable offline.
+
+  function pause(){
+    clearTimeout(timer);timer=0;play.classList.remove('is-playing');
+    play.textContent=current===steps.length-1?'重播':current<0?'播放':'继续';
+  }
+  function select(index){
+    current=index;
+    if(stage)stage.setAttribute('class','stage focus'+(index+1));
+    else img.src=src+'#s'+(index+1);
+    Array.from(row.children).forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+    caption.textContent=steps[index][1];
+    if(!motion.matches)caption.animate([{opacity:0,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:320});
+  }
+  function advance(){
+    started=true;
+    if(!frame.isConnected || document.hidden || zoom.open){pause();return}
+    select((current+1)%steps.length);
+    if(current===steps.length-1){pause();return}
+    play.textContent='暂停';play.classList.add('is-playing');
+    timer=setTimeout(advance,5200);
+  }
+  steps.forEach(([name],i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=name;
+    button.setAttribute('aria-pressed','false');
+    button.onclick=()=>{started=true;select(i);pause()};
+    row.append(button);
+  });
+  play.onclick=()=>timer?pause():advance();
+  caption.textContent=figure.caption;
+  $('figcaption',frame).before(controls);
+  const visibility=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.intersectionRatio<.4){if(timer)pause()}
+      else if(!started&&!motion.matches)advance();
+    }
+  },{root:detail,threshold:[0,.4,.65]});
+  visibility.observe(frame);
+  $('button',frame).addEventListener('click',()=>{if(timer)pause()});
+  document.addEventListener('visibilitychange',pause);
+  motion.addEventListener('change',pause);
+  storyCleanups.add(()=>{
+    disposed=true;clearTimeout(timer);visibility.disconnect();
+    document.removeEventListener('visibilitychange',pause);
+    motion.removeEventListener('change',pause);
+  });
+}
 function figureElement(item,figure){
   const frame=document.createElement('figure');
   frame.className="source-figure";
-  const where=item.author+' · '+figure.label;
-  frame.innerHTML='<button aria-label="放大查看'+where+'">'+figureImage(figure.file,where)+'<span>放大 '+external+'</span></button><figcaption><a href="'+(figure.url||item.refs[0][1])+'" target="_blank" rel="noopener noreferrer">'+where+external+'</a>'+figure.caption+'</figcaption>';
+  const where=(figure.frames?'原创图解':item.author)+' · '+figure.label;
+  frame.innerHTML='<button aria-label="放大查看'+where+'">'+figureImage(figure.file,where)+'<span>放大 '+external+'</span></button><figcaption><a href="'+(figure.url||item.refs[0][1])+'" target="_blank" rel="noopener noreferrer">'+where+external+'</a>'+(figure.frames?'':figure.caption)+'</figcaption>';
   $('button',frame).onclick=()=>openFigure(figure.file,where);
   $('img',frame).onload=refreshProgress;
+  if(figure.frames)addStory(frame,figure);
   return frame;
 }
 function renderSources(body,entries,label){
@@ -221,7 +352,7 @@ function renderCredits(){
   detail.dataset.page='credits';
   $('.panel-bar>span',detail).textContent='CREDITS';
   const body=$('.panel-body',detail);
-  body.innerHTML='<h2 id="panel-title">图与出处</h2><p>首页转盘取自项目界面、实习项目图、论文和报告原图的局部。完整图与读图说明在相应正文中。Bunny Byte 保留原有像素封面。教育背景使用电子科技大学的校园照片。</p>';
+  body.innerHTML='<h2 id="panel-title">图与出处</h2><p>首页转盘取自项目界面、实习项目图、论文和报告原图的局部。完整图与读图说明在相应正文中。三篇带分步图解的笔记按文末资料重新绘制，选题参考的视频也列在各篇末尾。Bunny Byte 保留原有像素封面。教育背景使用电子科技大学的校园照片。</p>';
   renderSources(body,[['电子科技大学成电新闻网 · 逆光摄影《又到一年考试季》','https://news.uestc.edu.cn/info/1013/9477.htm']], '校园');
   renderSources(body, notes.map(n=>n.refs[0]),'文章与图表');
   revealPage();
@@ -270,26 +401,20 @@ function buildCaseDirectory(){
 }
 
 // The short project view and the long technical notes share the same navigation and Back behavior.
-const stepDrawings={
-  signal:'<path d="M2 13h5l3-9 4 16 3-10 2 3h3"/>',
-  sliders:'<path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
-  check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',
-  person:'<circle cx="10" cy="7" r="3.5"/><path d="M3 20a7 7 0 0 1 11-6m0 3 2.5 2.5 5-6"/>',
-  layers:'<path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
-  scale:'<path d="M12 3v18M4 6h16M8 21h8M5 6l-3 9q3 3 6 0zm14 0-3 9q3 3 6 0zM2 15h6m8 0h6"/>',
-  trace:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7 11h2l1-3 2 5 1-2h1"/>'
-};
-function systemFlow(data){
+function architectureFigure(data){
   const fig=document.createElement('figure');
-  fig.className='system-flow';
-  const loop=data.diagram==='harness';
-  const mark=loop?'<path d="M8 4 3 9l5 5M4 9h11a5 5 0 0 1 0 10H9"/>':'<path d="M12 3 2 20h20zM12 10v4m0 3v.1"/>';
-  fig.innerHTML='<figcaption><strong>系统架构<small>'+data.pattern+'</small></strong><button class="case-map">'+data.detail+external+'</button></figcaption>'+
-    '<ol>'+data.steps.map(([icon,title,desc])=>
-      '<li><svg viewBox="0 0 24 24" aria-hidden="true">'+stepDrawings[icon]+'</svg><b>'+title+'</b><span>'+desc+'</span></li>'
-    ).join('')+'</ol><div class="flow-branch"><svg viewBox="0 0 24 24" aria-hidden="true">'+mark+'</svg>'+data.branch+'</div>';
+  fig.className='architecture';
+  const wide=data.map+'.svg',narrow=data.map+'-mobile.svg';
+  const [w,h,smallW,smallH]=data.mapSize;
+  fig.innerHTML='<figcaption><strong>技术架构</strong><button class="arch-expand">放大架构图 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button></figcaption>'+
+    '<button class="arch-preview" aria-label="放大查看'+data.pattern+'架构图"><picture>'+
+    '<source media="(max-width: 600px)" width="'+smallW+'" height="'+smallH+'" srcset="'+figureURL(narrow)+'">'+
+    '<img width="'+w+'" height="'+h+'" alt="'+data.description+'" src="'+figureURL(wide)+'"></picture></button>'+
+    '<div class="arch-note"><p>'+data.point+'</p><button class="case-map">'+data.detail+external+'</button></div>';
+  const expand=()=>openFigure(matchMedia('(max-width: 600px)').matches?narrow:wide,data.pattern+' · '+data.caption);
+  $('.arch-expand',fig).onclick=$('.arch-preview',fig).onclick=expand;
   const [file,title]=caseDiagrams[data.diagram];
-  $('button',fig).onclick=()=>openFigure(file,title);
+  $('.case-map',fig).onclick=()=>openFigure(file,title);
   return fig;
 }
 function renderBrief(item,group,article){
@@ -311,7 +436,7 @@ function renderBrief(item,group,article){
     '<section class="topic-directory" aria-label="技术专题"><h3>技术专题</h3><div></div></section></article></div>';
   caseNavigation(item,group,$('.reader-layout',article));
   const body=$('.project-brief',article),directory=$('.topic-directory>div',body);
-  $('.project-facts',body).after(systemFlow(data));
+  $('.project-facts',body).after(architectureFigure(data));
   for(const id of group.entries.slice(1)){
     const entry=byId(id);
     const link=caseAnchor(id,'<small>'+entry.label+'</small><span>'+entry.teaser+'</span>'+arrow);
@@ -409,6 +534,7 @@ function resetCaseNavigation(){
 }
 detail.addEventListener('close',resetCaseNavigation);
 function renderArticle(item){
+  stopStories();
   resetCaseNavigation();
   const article=$('.panel-body',detail),group=groupFor(item.id),isCase=!!group;
   detail.dataset.page='article';
@@ -437,6 +563,8 @@ function renderArticle(item){
     const h=document.createElement('h3');h.textContent=title;section.append(h);
     for(const para of paras){const p=document.createElement('p');p.textContent=para;section.append(p)}
     body.append(section);
+    if(item.id==='dreaming'&&idx===5)section.insertBefore(scheduleExample(),section.querySelectorAll('p')[2]);
+    if(item.id==='improver'&&idx===2)section.insertBefore(reviewChart(),section.querySelectorAll('p')[3]);
     if(caseExamples[item.id]&&idx===0)body.append(exampleTable(item.id));
     if(isCase&&item.figureAfter===idx)body.append(studyGraphic(item.diagram||item.id));
     if(item.id==='runtime' && idx===2)body.append(harnessGraphic());

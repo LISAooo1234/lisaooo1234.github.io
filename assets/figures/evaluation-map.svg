@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 768" width="1120" height="768" role="img" aria-labelledby="title desc">
+<title id="title">评测证据与自改进的隔离设计</title><desc id="desc">运行、轮次、候选、调用串联执行记录和评分。评测端先校验输入完整性，再用独立判据评分。只有经核实的失败才能用于 RSI 设计中的改进。优化助手提交补丁，独立验收持有标签、阈值和留出集。通过后，新版助手负责下轮复盘。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="768" rx="0" fill="#f5f5f7"/>
+<rect x="24" y="22" width="456" height="372" rx="20" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<rect x="641" y="22" width="455" height="372" rx="20" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<g transform="translate(51 47) scale(1.125)" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></g>
+<text x="93" y="70" fill="#1d1d1f" font-size="26" font-weight="610" text-anchor="start">证据与归因</text>
+<text x="54" y="106" fill="#525761" font-size="19" font-weight="400" text-anchor="start">关联同一次运行、轮次、候选与调用</text>
+<rect x="52" y="131" width="400" height="87" rx="12" fill="#f5f5f7"/>
+<text x="74" y="166" fill="#1d1d1f" font-size="21" font-weight="610" text-anchor="start">Trace   执行记录</text>
+<text x="74" y="197" fill="#525761" font-size="18" font-weight="400" text-anchor="start">输入快照、工具调用、原始返回</text>
+<rect x="52" y="236" width="400" height="87" rx="12" fill="#f5f5f7"/>
+<text x="74" y="270" fill="#1d1d1f" font-size="21" font-weight="610" text-anchor="start">Score   评分记录</text>
+<text x="74" y="301" fill="#525761" font-size="18" font-weight="400" text-anchor="start">判据版本、逐条结论与误伤理由</text>
+<text x="54" y="366" fill="#525761" font-size="19" font-weight="400" text-anchor="start">区分取数异常、判定分歧与策略失误</text>
+<g transform="translate(670 46) scale(1.1666666666666667)" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2c3 2 5 3 9 3v5c0 6-3.5 10-9 12-5.5-2-9-6-9-12V5c4 0 6-1 9-3zM8 12l3 3 5-6"/></g>
+<text x="713" y="70" fill="#1d1d1f" font-size="26" font-weight="610" text-anchor="start">独立评测器</text>
+<text x="671" y="106" fill="#525761" font-size="19" font-weight="400" text-anchor="start">不读策略助手的推理和自评</text>
+<rect x="669" y="131" width="398" height="87" rx="12" fill="#f5f5f7"/>
+<text x="692" y="166" fill="#1d1d1f" font-size="21" font-weight="610" text-anchor="start">样本完整性校验</text>
+<text x="692" y="197" fill="#525761" font-size="18" font-weight="400" text-anchor="start">缺行时停止评分，记录取数故障</text>
+<rect x="669" y="260" width="398" height="87" rx="12" fill="#f5f5f7"/>
+<text x="692" y="294" fill="#1d1d1f" font-size="22" font-weight="610" text-anchor="start">LLM-as-Judge</text>
+<text x="692" y="325" fill="#525761" font-size="18" font-weight="400" text-anchor="start">只根据样本和判据做独立判断</text>
+<path d="M868 218V257" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="886" y="246" fill="#525761" font-size="16" font-weight="400" text-anchor="start">校验通过</text>
+<path d="M480 177H638" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="559" y="161" fill="#1d1d1f" font-size="18" font-weight="520" text-anchor="middle">样本明细</text>
+<path d="M640 288H483" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="561" y="273" fill="#06c" font-size="18" font-weight="520" text-anchor="middle">判定结果</text>
+<path d="M232 395V454" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="254" y="432" fill="#06c" font-size="18" font-weight="530" text-anchor="start">核实为决策失误后，才交给优化助手</text>
+<rect x="24" y="458" width="1072" height="286" rx="20" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4" stroke-dasharray="7 5"/>
+<g transform="translate(51 482) scale(1.125)" fill="none" stroke="#06c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8A9 9 0 0 0 5 6L3 9M3 4v5h5M4 16a9 9 0 0 0 15 2l2-3m0 5v-5h-5"/></g>
+<text x="93" y="504" fill="#06c" font-size="25" font-weight="610" text-anchor="start">RSI   递归自改进</text>
+<rect x="315" y="477" width="104" height="35" rx="17" fill="#fff"/>
+<text x="367" y="501" fill="#06c" font-size="17" font-weight="570" text-anchor="middle">方案设计</text>
+<g transform="translate(631 483) scale(0.875)" fill="none" stroke="#525761" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></g>
+<text x="664" y="501" fill="#525761" font-size="18" font-weight="400" text-anchor="start">标签、阈值和留出集由独立验收端保管</text>
+<rect x="52" y="539" width="275" height="109" rx="12" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="189.5" y="589.5" fill="#1d1d1f" font-size="22" font-weight="600" text-anchor="middle">复盘助手</text>
+<text x="189.5" y="617.5" fill="#525761" font-size="18" font-weight="400" text-anchor="middle">读失败轨迹，定位原因</text>
+<rect x="405" y="539" width="310" height="109" rx="12" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="560" y="589.5" fill="#1d1d1f" font-size="22" font-weight="600" text-anchor="middle">候选补丁</text>
+<text x="560" y="617.5" fill="#525761" font-size="18" font-weight="400" text-anchor="middle">提示词、工具说明、复盘 Skill</text>
+<rect x="793" y="539" width="275" height="109" rx="12" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="930.5" y="589.5" fill="#1d1d1f" font-size="22" font-weight="600" text-anchor="middle">独立验证</text>
+<text x="930.5" y="617.5" fill="#525761" font-size="18" font-weight="400" text-anchor="middle">反例回归与留出测试</text>
+<path d="M328 593H402" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M716 593H790" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M930 649V685Q930 700 915 700H206Q190 700 190 684V651" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="347.5" y="687" width="417" height="25" rx="2" fill="#edf5ff"/>
+<text x="556" y="706" fill="#06c" font-size="19" font-weight="530" text-anchor="middle">通过后由新版助手接手下一轮复盘，退步可回滚</text>
+</svg>

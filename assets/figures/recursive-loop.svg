@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="name desc">
+<title id="name">改进程序的两种去向</title><desc id="desc">对照固定改进程序与让新改进程序接手下轮的两种情形。</desc>
+<defs>
+ <marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse"><path d="m1 1 9 5-9 5" fill="none" stroke="#06c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <filter id="paper" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#213e63" flood-opacity=".085"/></filter>
+</defs>
+<style>
+ text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+ text.mono{font-family:"SFMono-Regular",Consolas,monospace}
+ .signal {opacity:0}
+ :is(#s1:target ~ .stage,.stage.focus1) .p2,:is(#s1:target ~ .stage,.stage.focus1) .p3,:is(#s2:target ~ .stage,.stage.focus2) .p3{opacity:.18}
+ :is(#s1:target ~ .stage,.stage.focus1) .signal.s1,:is(#s2:target ~ .stage,.stage.focus2) .signal.s2,:is(#s3:target ~ .stage,.stage.focus3) .signal.s3{opacity:1}
+ @media(prefers-reduced-motion:no-preference){
+  .stage.focus1 .p1,.stage.focus2 .p2,.stage.focus3 .p3{animation:enter .58s cubic-bezier(.19,.74,.2,1) backwards}
+  .stage.focus1 .p1 .route,.stage.focus2 .p2 .route,.stage.focus3 .p3 .route{stroke-dasharray:1;animation:trace 1.15s ease-in-out both}
+  .stage.focus1 .p1 .pop,.stage.focus2 .p2 .pop,.stage.focus3 .p3 .pop{animation:rise .6s .44s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes enter{from{opacity:.35}to{opacity:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ }
+</style>
+<g id="s1"/><g id="s2"/><g id="s3"/>
+<g class="stage">
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#eef1f6" stroke="none" stroke-width="2" />
+<g class="p1">
+<text x="58" y="75" font-weight="600" font-size="35" fill="#1d1d1f" text-anchor="start">固定改进者</text>
+<text x="895" y="73" font-weight="500" font-size="27" fill="#525761" text-anchor="end">只更新任务程序</text>
+<rect x="56" y="109" width="324" height="110" rx="20" fill="#fff" stroke="#d5dae0" stroke-width="2" filter="url(#paper)"/>
+<text x="218" y="177" font-weight="570" font-size="35" fill="#1d1d1f" text-anchor="middle">原改进程序</text>
+<path d="M385 164H571" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
+<text x="477" y="146" font-weight="500" font-size="26" fill="#06c" text-anchor="middle">改写</text>
+<g class="pop">
+<rect x="580" y="109" width="324" height="110" rx="20" fill="#fff" stroke="#d5dae0" stroke-width="2" />
+<text x="742" y="177" font-weight="570" font-size="35" fill="#1d1d1f" text-anchor="middle">任务程序</text>
+</g>
+<g class="signal s1">
+<rect x="56" y="109" width="324" height="110" rx="20" fill="none" stroke="#06c" stroke-width="2" />
+</g>
+</g>
+<path d="M56 259H904" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#d0d6df" stroke-width="2" />
+<g class="p2">
+<text x="58" y="322" font-weight="600" font-size="35" fill="#1d1d1f" text-anchor="start">改进者也能换代</text>
+<text x="900" y="320" font-weight="500" font-size="27" fill="#525761" text-anchor="end">先验收，再接手</text>
+<rect x="56" y="351" width="324" height="110" rx="20" fill="#fff" stroke="#d5dae0" stroke-width="2" filter="url(#paper)"/>
+<text x="218" y="419" font-weight="570" font-size="35" fill="#1d1d1f" text-anchor="middle">原改进程序</text>
+<path d="M385 406H571" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
+<text x="477" y="388" font-weight="500" font-size="26" fill="#06c" text-anchor="middle">改写</text>
+<g class="pop">
+<rect x="580" y="351" width="324" height="110" rx="20" fill="#1267c2" stroke="none" stroke-width="2" />
+<text x="742" y="419" font-weight="580" font-size="34" fill="#fff" text-anchor="middle">新版改进程序</text>
+</g>
+<g class="signal s2">
+<rect x="56" y="351" width="324" height="110" rx="20" fill="none" stroke="#06c" stroke-width="2" />
+</g>
+</g>
+<g class="p3">
+<path d="M742 465V505Q742 538 709 538H250Q218 538 218 505V466" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
+<g class="pop">
+<rect x="319" y="508" width="322" height="58" rx="0" fill="#eef1f6" stroke="none" stroke-width="2" />
+<text x="480" y="549" font-weight="580" font-size="34" fill="#06c" text-anchor="middle">接手下一轮修改</text>
+</g>
+</g>
+</g>
+</svg>

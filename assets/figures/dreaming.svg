@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="name desc">
+<title id="name">两次测试，同一条记忆</title><desc id="desc">旧版本要指定目录，新版本能自动定位。把两种结果分别关联到对应版本。</desc>
+<defs>
+ <marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" orient="auto" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse"><path d="m1 1 9 5-9 5" fill="none" stroke="#06c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <filter id="paper" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#213e63" flood-opacity=".085"/></filter>
+</defs>
+<style>
+ text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
+ text.mono{font-family:"SFMono-Regular",Consolas,monospace}
+ .signal {opacity:0}
+ :is(#s1:target ~ .stage,.stage.focus1) .p2,:is(#s1:target ~ .stage,.stage.focus1) .p3,:is(#s2:target ~ .stage,.stage.focus2) .p3{opacity:.18}
+ :is(#s1:target ~ .stage,.stage.focus1) .signal.s1,:is(#s2:target ~ .stage,.stage.focus2) .signal.s2,:is(#s3:target ~ .stage,.stage.focus3) .signal.s3{opacity:1}
+ @media(prefers-reduced-motion:no-preference){
+  .stage.focus1 .p1,.stage.focus2 .p2,.stage.focus3 .p3{animation:enter .58s cubic-bezier(.19,.74,.2,1) backwards}
+  .stage.focus1 .p1 .route,.stage.focus2 .p2 .route,.stage.focus3 .p3 .route{stroke-dasharray:1;animation:trace 1.15s ease-in-out both}
+  .stage.focus1 .p1 .pop,.stage.focus2 .p2 .pop,.stage.focus3 .p3 .pop{animation:rise .6s .44s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes enter{from{opacity:.35}to{opacity:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ }
+</style>
+<g id="s1"/><g id="s2"/><g id="s3"/>
+<g class="stage">
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#eef3fa" stroke="none" stroke-width="2" />
+<g class="p1">
+<rect x="53" y="50" width="407" height="201" rx="22" fill="#fff" stroke="#d5dae0" stroke-width="2" filter="url(#paper)"/>
+<g class="signal s1">
+<rect x="53" y="50" width="407" height="201" rx="22" fill="none" stroke="#06c" stroke-width="2" />
+</g>
+<text x="83" y="104" font-weight="500" font-size="32" fill="#525761" text-anchor="start" class="mono">v0.3.1</text>
+<path d="M83 124h347" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#e2e5e9" stroke-width="2" />
+<g class="pop">
+<circle cx="405" cy="89" r="20" fill="#ffede9"/>
+<path d="M398 82l14 14m0-14-14 14" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#b84436" stroke-width="3.7" />
+<text x="83" y="174" font-weight="620" font-size="37" fill="#1d1d1f" text-anchor="start">找不到数据</text>
+<text x="83" y="218" font-weight="450" font-size="28" fill="#525761" text-anchor="start">需手动指定路径</text>
+</g>
+<path d="M256 253v28q0 20 20 20H399q20 0 20 20v25" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
+</g>
+<g class="p2">
+<rect x="500" y="50" width="407" height="201" rx="22" fill="#fff" stroke="#d5dae0" stroke-width="2" filter="url(#paper)"/>
+<g class="signal s2">
+<rect x="500" y="50" width="407" height="201" rx="22" fill="none" stroke="#06c" stroke-width="2" />
+</g>
+<text x="530" y="104" font-weight="500" font-size="32" fill="#525761" text-anchor="start" class="mono">v0.4.0</text>
+<path d="M530 124h347" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#e2e5e9" stroke-width="2" />
+<g class="pop">
+<circle cx="852" cy="89" r="20" fill="#e4f6eb"/>
+<path d="M843 89l7 7 12-14" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#16724b" stroke-width="3.7" />
+<text x="530" y="174" font-weight="620" font-size="37" fill="#1d1d1f" text-anchor="start">直接运行成功</text>
+<text x="530" y="218" font-weight="450" font-size="28" fill="#525761" text-anchor="start">从配置文件定位</text>
+</g>
+<path d="M704 253v28q0 20-20 20H561q-20 0-20 20v25" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="3.7" marker-end="url(#tip)" class="route" pathLength="1"/>
+</g>
+<g class="p3">
+<g class="pop">
+<rect x="120" y="368" width="720" height="190" rx="20" fill="#d8e2ef" stroke="none" stroke-width="2" />
+<rect x="107" y="357" width="746" height="189" rx="20" fill="#fff" stroke="#d5dae0" stroke-width="2" filter="url(#paper)"/>
+<g class="signal s3">
+<rect x="107" y="357" width="746" height="189" rx="20" fill="none" stroke="#06c" stroke-width="2" />
+</g>
+<path d="M147 397h32m-32 10h22m-22 10h28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#06c" stroke-width="4" />
+<text x="201" y="418" font-weight="620" font-size="37" fill="#1d1d1f" text-anchor="start" class="mono">make test</text>
+<text x="811" y="415" font-weight="520" font-size="26" fill="#06c" text-anchor="end">记忆更新</text>
+<path d="M145 445H815" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#dee2e6" stroke-width="2" />
+<text x="480" y="506" font-weight="560" font-size="37" fill="#1d1d1f" text-anchor="middle">先看项目版本，再选择运行方式</text>
+</g>
+</g>
+</g>
+</svg>

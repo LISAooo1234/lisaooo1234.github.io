@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 839" width="420" height="839" role="img" aria-labelledby="title desc">
+<title id="title">策略生成的双层控制架构</title><desc id="desc">外层 Graph 负责轮次、真实测量与验收。Harness 组装四层上下文，控制模型能用的工具和请求次数。Agent 在内层多次试算，提交后由外层独立验证，未达标时反馈误伤证据。完整轮次和人工决定写入持久记录，供诊断恢复。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="420" height="839" rx="0" fill="#f5f5f7"/>
+<rect x="9" y="10" width="402" height="634" rx="17" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<g transform="translate(26 32) scale(0.9166666666666666)" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="15" y="15" width="7" height="7" rx="2"/><path d="M5.5 9v6a3.5 3.5 0 0 0 3.5 3.5h6M18.5 15V9A3.5 3.5 0 0 0 15 5.5H9"/></g>
+<text x="59" y="51" fill="#1d1d1f" font-size="22" font-weight="600" text-anchor="start">Graph   外层状态机</text>
+<text x="27" y="80" fill="#525761" font-size="17" font-weight="400" text-anchor="start">控制轮次、独立测量与停止条件</text>
+<rect x="23" y="101" width="374" height="311" rx="13" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<g transform="translate(39 120) scale(0.9166666666666666)" fill="none" stroke="#06c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="6" r="3"/><circle cx="14" cy="17" r="3"/></g>
+<text x="69" y="138" fill="#06c" font-size="19" font-weight="600" text-anchor="start">Harness   模型执行边界</text>
+<rect x="38" y="156" width="344" height="66" rx="9" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="52" y="181" fill="#1d1d1f" font-size="17" font-weight="570" text-anchor="start">四层上下文</text>
+<text x="52" y="206" fill="#525761" font-size="16" font-weight="400" text-anchor="start">职责、特征、任务历史与评估证据</text>
+<path d="M95 223V250" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="38" y="254" width="117" height="85" rx="12" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="96.5" y="292.5" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="middle">策略 Agent</text>
+<text x="96.5" y="318.5" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">选择条件</text>
+<rect x="265" y="254" width="117" height="85" rx="12" fill="#fff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="323.5" y="292.5" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="middle">试算工具</text>
+<text x="323.5" y="318.5" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">本轮样本</text>
+<text x="210" y="261" fill="#525761" font-size="15" font-weight="400" text-anchor="middle">试算条件</text>
+<path d="M156 272H262" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="210" y="301" fill="#06c" font-size="17" font-weight="610" text-anchor="middle">Loop</text>
+<path d="M264 313H158" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="210" y="335" fill="#06c" font-size="15" font-weight="540" text-anchor="middle">命中统计</text>
+<path d="M40 356H380" stroke="#bad7f5" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="210" y="389" fill="#525761" font-size="16" font-weight="400" text-anchor="middle">预算将尽时只开放提交工具，校验格式</text>
+<path d="M70 413V471" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="84" y="450" fill="#525761" font-size="16" font-weight="400" text-anchor="start">提交候选</text>
+<path d="M350 474V415" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="333" y="450" fill="#06c" font-size="16" font-weight="550" text-anchor="end">未通过且有预算</text>
+<rect x="23" y="475" width="374" height="151" rx="13" fill="#f5f5f7" stroke="#d9dce1" stroke-width="1.4"/>
+<g transform="translate(42 493) scale(0.875)" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2c3 2 5 3 9 3v5c0 6-3.5 10-9 12-5.5-2-9-6-9-12V5c4 0 6-1 9-3zM8 12l3 3 5-6"/></g>
+<text x="72" y="511" fill="#1d1d1f" font-size="19" font-weight="600" text-anchor="start">独立验收</text>
+<text x="41" y="545" fill="#1d1d1f" font-size="16" font-weight="560" text-anchor="start">规则预检</text>
+<text x="129" y="545" fill="#525761" font-size="16" font-weight="400" text-anchor="start">核对字段与条件</text>
+<text x="41" y="576" fill="#1d1d1f" font-size="16" font-weight="560" text-anchor="start">真实测量</text>
+<text x="129" y="576" fill="#525761" font-size="16" font-weight="400" text-anchor="start">返回指标变化和误伤理由</text>
+<text x="41" y="607" fill="#1d1d1f" font-size="16" font-weight="560" text-anchor="start">结果裁定</text>
+<text x="129" y="607" fill="#525761" font-size="16" font-weight="400" text-anchor="start">交付、重试或暂停</text>
+<path d="M56 645V693" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="69" y="675" fill="#525761" font-size="16" font-weight="400" text-anchor="start">保存结果</text>
+<path d="M363 695V647" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="349" y="675" fill="#525761" font-size="16" font-weight="400" text-anchor="end">按完成记录续跑</text>
+<rect x="9" y="697" width="402" height="130" rx="14" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<g transform="translate(26 713) scale(0.7916666666666666)" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></g>
+<text x="56" y="729" fill="#1d1d1f" font-size="16" font-weight="600" text-anchor="start">轮次记录</text>
+<text x="177" y="729" fill="#525761" font-size="16" font-weight="400" text-anchor="start">候选、评估与完成标记</text>
+<g transform="translate(26 752) scale(0.7916666666666666)" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6m-15-12h2l1-3 2 7 1-4h2"/></g>
+<text x="56" y="768" fill="#1d1d1f" font-size="16" font-weight="600" text-anchor="start">诊断 Agent</text>
+<text x="177" y="768" fill="#525761" font-size="16" font-weight="400" text-anchor="start">只读历史，提出建议</text>
+<g transform="translate(26 791) scale(0.7916666666666666)" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="7" r="4"/><path d="M2 21a8 8 0 0 1 12-6m0 3 3 3 5-7"/></g>
+<text x="56" y="807" fill="#1d1d1f" font-size="16" font-weight="600" text-anchor="start">人工接管</text>
+<text x="177" y="807" fill="#525761" font-size="16" font-weight="400" text-anchor="start">先记录决定，再续跑</text>
+</svg>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>朱鲁悦 Luyue Zhu — AI & Creative Coding</title>
   <meta name="description" content="朱鲁悦的个人网站。百度反作弊团队实习记录、开源项目 Bunny Byte 和 Scroll2Learn，以及关于智能体的阅读笔记。">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/mark.svg">
   <script>
     if (location.hash) {
@@ -21,13 +21,13 @@
       document.head.append(preview);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script src="writing.js?v=2" defer></script>
   <script src="orbit.js?v=2" defer></script>
-  <script src="cases.js?v=5" fetchpriority="low" defer></script>
-  <script src="essays.js" fetchpriority="low" defer></script>
+  <script src="cases.js?v=6" fetchpriority="low" defer></script>
+  <script src="essays.js?v=6" fetchpriority="low" defer></script>
   <script src="app.js?v=3" defer></script>
-  <script src="reader.js?v=5" defer></script>
+  <script src="reader.js?v=6" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,7 +40,7 @@
     <symbol id="logo" viewBox="0 0 116 62">
       <path d="M5 29C15 33 35 14 33 6 30-2 18 29 8 43 19 37 30 36 37 40M35 25C22 45 37 37 46 23 35 42 44 42 53 25 46 42 56 39 65 22 59 35 51 61 43 57 37 53 53 41 69 34M74 23C60 45 78 36 85 22 73 44 94 37 100 26 104 18 91 21 89 32 88 40 97 39 107 31" stroke-width="3.1"/>
       <path d="M6 45Q11 39 25 11M57 39 64 24" stroke-width="2.5"/>
-      <circle cx="110" cy="35" r="2.6" fill="var(--orange)" stroke="none"/>
+      <circle cx="110" cy="35" r="2.6" fill="var(--accent)" stroke="none"/>
     </symbol>
   </svg>
   <header class="topbar">
@@ -65,7 +65,7 @@
           <h1>Hi, I’m <em>Luyue<svg class="ink" aria-hidden="true"><use href="#ink"/></svg></em><span class="full-stop">.</span></h1>
           <p>朱鲁悦 <span></span> AI Agent Engineer</p>
           <a href="#about" class="discover">
-            <span>SCROLL TO EXPLORE</span>
+            <span>向下探索</span>
             <svg><use href="#arrow"/></svg>
           </a>
         </div>
@@ -106,7 +106,7 @@
         <a class="entry reveal" href="#internship">
           <span class="entry-top">02 / Experience <svg><use href="#arrow"/></svg></span>
           <strong>实习经历</strong><span>策略生成与评测<br>2 个项目 · 8 篇技术专题</span>
-          <span class="print"><img decoding="async" data-src="assets/figures/harness-design.svg" alt=""></span>
+          <span class="print"><img decoding="async" data-src="assets/figures/generation-map.svg" data-mobile="assets/figures/generation-map-mobile.svg" alt=""></span>
         </a>
         <a class="entry reveal" href="#work">
           <span class="entry-top">03 / Projects <svg><use href="#arrow"/></svg></span>
@@ -115,7 +115,7 @@
         </a>
         <a class="entry reveal" href="#notes">
           <span class="entry-top">04 / Notebook <svg><use href="#arrow"/></svg></span>
-          <strong>碎碎念</strong><span>论文与技术博客<br>15 篇阅读笔记</span>
+          <strong>碎碎念</strong><span>论文与技术博客<br>17 篇阅读笔记</span>
           <span class="print"><img decoding="async" data-src="assets/figures/agentmemory-4.webp" alt=""></span>
         </a>
       </div>
@@ -172,7 +172,7 @@
     <section id="work" class="shell chapter">
       <div class="eyebrow reveal">03 / SELECTED WORK</div>
       <div class="chapter-title reveal">
-        <h2>开源项目<span class="dot">。</span></h2>
+        <h2>开源项目</h2>
         <a class="profile-link" href="https://github.com/LISAooo1234" target="_blank" rel="noopener noreferrer">GitHub / LISAooo1234 <svg><use href="#external"/></svg></a>
       </div>
       <div class="projects">
@@ -226,7 +226,7 @@
               <span class="console-line"><b>›</b> 给收藏按钮加上心跳动效</span>
               <span class="console-line">✓ &nbsp; read &nbsp;·&nbsp; HeartButton.css</span>
               <span class="console-line">✓ &nbsp; edit &nbsp;·&nbsp; 4 lines</span>
-              <span class="console-line orange">⏵ &nbsp; waiting for review<span class="cursor"></span></span>
+              <span class="console-line pending">⏵ &nbsp; waiting for review<span class="cursor"></span></span>
             </span>
             <span class="poster-action">运行 Demo <svg><use href="#external"/></svg></span>
           </span>
@@ -248,8 +248,8 @@
     <section id="notes" class="shell chapter">
       <div class="eyebrow reveal">04 / NOTEBOOK</div>
       <div class="chapter-title reveal">
-        <div><h2>碎碎念<span class="dot">。</span></h2>
-          <p>读论文和技术博客时写下的 15 篇笔记。</p>
+        <div><h2>碎碎念</h2>
+          <p>17 篇阅读笔记，关于智能体的记忆、执行与自我改进。</p>
         </div>
         <div class="filters" role="group" aria-label="按主题筛选文章"></div>
       </div>
