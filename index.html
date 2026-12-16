@@ -4,16 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>朱鲁悦 Luyue Zhu — AI & Creative Coding</title>
-  <meta name="description" content="朱鲁悦的个人作品集。百度策略智能体实习、开源工具，以及我对 Harness、评测和学习的思考。">
+  <meta name="description" content="朱鲁悦的个人网站。百度反作弊团队实习记录、开源项目 Bunny Byte 和 Scroll2Learn，以及关于智能体的阅读笔记。">
   <meta name="theme-color" content="#fafaf8">
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="cases.js" defer></script>
-  <script src="essays.js" defer></script>
-  <script src="writing.js" defer></script>
-  <script src="orbit.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="reader.js" defer></script>
+  <script>
+    if (location.hash) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      addEventListener('load', () => requestAnimationFrame(() => document.documentElement.style.removeProperty('scroll-behavior')), { once: true });
+    }
+    if ((!location.hash || location.hash === '#home') && location.protocol !== 'file:') {
+      const preview = document.createElement('link');
+      preview.rel = 'preload';
+      preview.as = 'image';
+      preview.fetchPriority = 'high';
+      preview.href = 'assets/previews/orbit.webp';
+      document.head.append(preview);
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="writing.js?v=2" defer></script>
+  <script src="orbit.js?v=2" defer></script>
+  <script src="cases.js" fetchpriority="low" defer></script>
+  <script src="essays.js" fetchpriority="low" defer></script>
+  <script src="app.js?v=2" defer></script>
+  <script src="reader.js?v=2" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -49,7 +63,7 @@
         <div class="orbit" role="group" aria-label="封面环，拖动旋转，点击阅读"></div>
         <div class="hello">
           <h1>Hi, I’m <em>Luyue<svg class="ink" aria-hidden="true"><use href="#ink"/></svg></em><span class="full-stop">.</span></h1>
-          <p>朱鲁悦 <span></span> AI Agent Developer</p>
+          <p>朱鲁悦 <span></span> AI Agent Engineer</p>
           <a href="#about" class="discover">
             <span>SCROLL TO EXPLORE</span>
             <svg><use href="#arrow"/></svg>
@@ -71,34 +85,38 @@
     <section id="about" class="shell chapter">
       <div class="eyebrow reveal">01 / ABOUT ME</div>
       <div class="intro reveal">
-        <h2>你好，我是朱鲁悦<span class="dot">。</span><br>我做智能体开发与评测<span class="dot">。</span></h2>
+        <header class="identity">
+          <h2>朱鲁悦 <em lang="en">Luyue Zhu<span class="dot">.</span></em></h2>
+          <p>电子科技大学 · 电子信息硕士在读 · 2028 届</p>
+        </header>
         <div>
-          <p>电子科技大学电子信息硕士，2028 届。目前在百度做风控策略智能体。我关心的是，模型做了一连串决定之后，人能否看懂它凭什么这么做，错了又能从哪一步接手。</p>
-          <p>我喜欢从自己反复遇到的问题出发。写代码时想接着昨天的进度，做了 Bunny Byte。收藏太多学不完，又做了 Scroll2Learn。</p>
+          <p>在<a href="#internship">百度反作弊团队</a>实习，参与智能体研发与评测。</p>
+          <p>我喜欢给自己写工具。<button data-project="bunny">Bunny Byte</button> 是我在终端里用的编程助手，<button data-project="scroll">Scroll2Learn</button> 把我收藏的视频和图文整理成带自测题的小课。</p>
+          <p>最近读的论文大多和智能体记忆、自我改进有关。读书笔记收在<a href="#notes">「碎碎念」</a>里。</p>
           <div class="intro-links"><button class="text-button" data-panel="resume">查看简历 <svg><use href="#doc"/></svg></button>
-          <button class="text-button" data-panel="talk">和我聊聊 <svg><use href="#external"/></svg></button></div>
+          <button class="text-button" data-panel="talk">实习问答 <svg><use href="#external"/></svg></button></div>
         </div>
       </div>
       <div class="directory">
         <button class="entry reveal" data-panel="study">
           <span class="entry-top">01 / Education <svg><use href="#external"/></svg></span>
           <strong>教育背景</strong><span>电子科技大学<br>电子信息 · 硕士在读</span>
-          <span class="print"><img loading="lazy" src="assets/covers/study.jpg" alt=""></span>
+          <span class="print"><img decoding="async" data-src="assets/previews/study.webp" alt=""></span>
         </button>
         <a class="entry reveal" href="#internship">
           <span class="entry-top">02 / Experience <svg><use href="#arrow"/></svg></span>
-          <strong>实习经历</strong><span>百度 · 智能体开发<br>Harness · 评测 · RSI</span>
-          <span class="print"><img loading="lazy" src="assets/figures/harness-design.svg" alt=""></span>
+          <strong>实习经历</strong><span>百度反作弊团队<br>智能体研发与评测</span>
+          <span class="print"><img decoding="async" data-src="assets/figures/harness-design.svg" alt=""></span>
         </a>
         <a class="entry reveal" href="#work">
           <span class="entry-top">03 / Projects <svg><use href="#arrow"/></svg></span>
           <strong>个人作品</strong><span>Bunny Byte · 编程助手<br>Scroll2Learn · 碎片成课</span>
-          <span class="print"><img loading="lazy" src="assets/covers/bunny.svg" alt=""></span>
+          <span class="print"><img decoding="async" data-src="assets/covers/bunny.svg" alt=""></span>
         </a>
         <a class="entry reveal" href="#notes">
           <span class="entry-top">04 / Notebook <svg><use href="#arrow"/></svg></span>
-          <strong>碎碎念</strong><span>论文与技术报告<br>15 篇技术深读</span>
-          <span class="print"><img loading="lazy" src="assets/figures/agentmemory-4.webp" alt=""></span>
+          <strong>碎碎念</strong><span>论文与技术博客<br>15 篇阅读笔记</span>
+          <span class="print"><img decoding="async" data-src="assets/figures/agentmemory-4.webp" alt=""></span>
         </a>
       </div>
     </section>
@@ -106,19 +124,19 @@
     <section id="internship" class="shell chapter">
       <div class="eyebrow reveal">02 / INTERNSHIP</div>
       <div class="job-heading reveal">
-        <h2>在百度做风控策略智能体<span class="dot">。</span></h2>
-        <p>反作弊团队 · Agent 开发实习生<span>2026.06 — 至今</span></p>
+        <h2>百度<span class="divider"> / </span>反作弊团队</h2>
+        <p>AI Agent 研发实习生<span>2026.06 — 至今</span></p>
       </div>
-      <p class="mission reveal">值班同学拿到一条流量报警，得找出异常集中在哪里、拦截条件怎么写、会不会影响正常用户。我负责策略 Agent 的执行框架、上下文和恢复机制，也参与核查评测为什么会出错。系统涉及 3 条产线、260 多个特征。</p>
+      <p class="mission reveal">我们研发的反作弊助手从异常流量中提炼拦截规则，再用样本排查误伤。系统覆盖 3 条业务线，涉及 260 多个特征。我负责智能体的执行框架、上下文管理和中断恢复，也参与了策略评测。</p>
       <div class="experience-list">
         <article class="case-spread reveal" id="generation">
           <div class="case-text">
             <p class="folio">01 <span></span> 风控策略生成 Agent</p>
-            <h3>怎样让策略助手少走重复的弯路？</h3>
+            <h3>为什么模型连续试了 14 个阈值？</h3>
             <dl>
-              <dt>起因</dt><dd>在一段运行记录里，模型连试了 14 个阈值，想排掉最后一条误伤。若下一轮只记得上次改了什么，就可能又走回同一条路。</dd>
-              <dt>设计</dt><dd>我把试算放在内层，验收放在外层。Harness 每轮从记录里提取改动、指标变化和误伤理由，保留明细供回查，避免上一轮的猜测变成下一轮的事实。</dd>
-              <dt>验证</dt><dd>模型可以直接比较目标组和正常组的命中数，避免因工具只返回文件名而重复搜索。一次覆盖提议、提交提醒、人工决定和中断恢复的定向回归中，<strong>118 项已有单元测试全部通过</strong>。</dd>
+              <dt>问题</dt><dd>为了排除最后一条误伤，模型在同一个特征上连试了 14 个阈值。正常和异常请求的取值本来就有重叠，再把小数点往后挪一位也很难分开。</dd>
+              <dt>设计</dt><dd>我限制了每轮请求模型的次数。以 25 次为例，第 10 次还没提交就提醒模型整理结果，到第 24 次只保留提交工具。程序再独立验证规则，把命中数和误伤样本交给下一轮。</dd>
+              <dt>验证</dt><dd>我在两个网关、两个模型版本上核对了每一步实际可用的工具。覆盖策略提交、人工决策、中断恢复等环节的 <strong>118 项单元测试全部通过</strong>。</dd>
             </dl>
             <div class="case-links"><button class="pill" data-panel="harness">读项目复盘 <svg><use href="#external"/></svg></button><button data-panel="recovery">凌晨停机后怎么接手 <svg><use href="#arrow"/></svg></button></div>
           </div>
@@ -127,11 +145,11 @@
         <article class="case-spread reveal" id="assessment">
           <div class="case-text">
             <p class="folio">02 <span></span> 策略 Agent 评测与自改进</p>
-            <h3>哪些错误值得交给 Agent 自己改？</h3>
+            <h3>抽了 100 条样本，为什么只拿到 32 条？</h3>
             <dl>
-              <dt>起因</dt><dd>有次查询显示成功，请求了 100 条明细却只回了 32 行。拿这份结果继续评测，下一轮可能就照着一条错误的建议去改策略。</dd>
-              <dt>排查</dt><dd>我沿候选版本回查抽样、请求和返回。确认编号没有漏发后，加上行数检查。缺行会在打分前被拦下，取数失败也有了单独的记录。</dd>
-              <dt>设计</dt><dd>307 条重评记录里有 4 条翻转，但稳定的判断也可能一直错。我据此设计了人工校准和 RSI 流程，只把核验过的失败交给复盘助手，修改后另留一批任务验收。</dd>
+              <dt>问题</dt><dd>一次查询显示成功，返回的明细却少了 68 条。直接用剩下的样本打分，很可能把数据缺失误判成策略退步。</dd>
+              <dt>排查</dt><dd>我对照了抽样清单、请求和返回结果，确认 100 个编号都发了出去。于是我在评分前加了一道检查，行数对不上就暂停评分，单独记录取数故障。</dd>
+              <dt>设计</dt><dd>我又对比了 307 条重评记录，只有 4 条结论发生变化。两次都判错的样本怎么办？我设计了一套自改进流程，先由人核实误判，再让助手修改检查步骤，最后用另一批样本验收。</dd>
             </dl>
             <div class="case-links"><button class="pill" data-panel="evaluation">读项目复盘 <svg><use href="#external"/></svg></button><button data-panel="sample">抽到 99% 够不够 <svg><use href="#arrow"/></svg></button></div>
           </div>
@@ -146,7 +164,7 @@
             <div class="case-links"><button class="pill" data-panel="rsi">读完整设计 <svg><use href="#external"/></svg></button><button class="expand-loop">放大流程图 <svg><use href="#external"/></svg></button></div>
           </div>
           <figure class="loop-figure reveal">
-            <button class="diagram-link expand-loop" aria-label="放大查看 RSI 循环"><img class="wide-loop" src="assets/figures/rsi-process.svg" alt="从误判到复盘、独立验证与更新，再由新版助手复盘下一次误判。"><img class="phone-loop" src="assets/figures/rsi-stacked.svg" alt="策略评测中的三轮改进"></button>
+            <button class="diagram-link expand-loop" aria-label="放大查看 RSI 循环"><img class="wide-loop" width="1320" height="804" decoding="async" loading="lazy" src="assets/figures/rsi-process.svg" alt="从误判到复盘、独立验证与更新，再由新版助手复盘下一次误判。"><img class="phone-loop" width="705" height="1480" decoding="async" loading="lazy" src="assets/figures/rsi-stacked.svg" alt="策略评测中的三轮改进"></button>
             <figcaption>三轮案例推演。橙色箭头表示，经过验证的复盘方法重新参与下一轮查错。</figcaption>
           </figure>
         </article>
@@ -156,7 +174,7 @@
     <section id="work" class="shell chapter">
       <div class="eyebrow reveal">03 / SELECTED WORK</div>
       <div class="chapter-title reveal">
-        <h2>我做的开源工具<span class="dot">。</span></h2>
+        <h2>开源项目<span class="dot">。</span></h2>
         <a class="profile-link" href="https://github.com/LISAooo1234" target="_blank" rel="noopener noreferrer">GitHub / LISAooo1234 <svg><use href="#external"/></svg></a>
       </div>
       <div class="projects">
@@ -179,7 +197,7 @@
             <span class="poster-action">看项目 <svg><use href="#external"/></svg></span>
           </span>
           <span class="project-title"><strong>Bunny Byte <span>/</span> 编程助手</strong><svg><use href="#external"/></svg></span>
-          <span class="description">独立开发的终端智能体。每一步读写都有记录，关掉终端也能接着做。</span>
+          <span class="description">独立研发的终端智能体。每一步读写都有记录，关掉终端也能接着做。</span>
         </button>
         <button data-panel="scroll" class="project reveal">
           <span class="poster lesson-cover" aria-hidden="true">
@@ -204,7 +222,7 @@
       <div class="projects lab">
         <button data-panel="trace" class="project reveal">
           <span class="poster trace">
-            <span class="poster-id">03 / AI DEVELOPMENT</span>
+            <span class="poster-id">03 / CODE WALKTHROUGH</span>
             <span class="console">
               <span class="console-head"><i></i><i></i><i></i>Trace</span>
               <span class="console-line"><b>›</b> 给收藏按钮加上心跳动效</span>
@@ -233,7 +251,7 @@
       <div class="eyebrow reveal">04 / NOTEBOOK</div>
       <div class="chapter-title reveal">
         <div><h2>碎碎念<span class="dot">。</span></h2>
-          <p>关于智能体如何执行、记忆和改进的 15 篇读书笔记。</p>
+          <p>读论文和技术博客时写下的 15 篇笔记。</p>
         </div>
         <div class="filters" role="group" aria-label="按主题筛选文章"></div>
       </div>

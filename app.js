@@ -61,7 +61,7 @@ const pages={
     section:'RÉSUMÉ / 朱鲁悦',title:'朱鲁悦 · 个人简历'
   },
   bunny:{
-    section:'01 / CODING AGENT',title:'Bunny Byte · 终端编程助手',lead:'独立开发　/　Python · CLI · TUI',
+    section:'01 / CODING AGENT',title:'Bunny Byte · 终端编程助手',lead:'独立研发　/　Python · CLI · TUI',
     repo:'Bunny-Byte',skill:'bunny-byte-skill.zip',skillTitle:'下载配套 Skill',
     rows:[
       ['为什么做','关掉终端，明天还能接着昨天的决定吗？','我经常在读代码、改文件、跑测试之间来回切换。第二天重新打开项目，最难找回来的是上次已经验证过什么、又为什么放弃了某种做法。于是我把模型调用、工具执行和任务记忆放进了同一个终端。'],
@@ -90,7 +90,7 @@ const pages={
     rows:[['一个小问题','','只用短线，怎样让人看到风？我把画面拆成许多互相靠近的点，每个点只决定一根线的方向。邻近的线一起偏转，眼睛就会把它们连成一股风。'],['试试看','','把指尖放在同一个地方，再缓缓移动。试试涟漪和漩涡，看看同一个动作怎样画出不同的轨迹。']]
   },
   talk:{
-    section:'Q & A / LUYUE',title:'很高兴认识你。',lead:'挑一个问题，看看我提前写下的回答。',
+    section:'Q & A / LUYUE',title:'实习问答',lead:'一些面试中被问到的问题，以及我对这些设计的思考。',
     questions:[
       ['只说“帮我看看”怎么办？','先从报警和当前页面找线索。如果只读查询就能缩小范围，我会先给一份事实摘要。要是两条报警都符合“昨晚”，就先问清哪一条。没确认要写策略以前，只开放调查工具。'],
       ['半夜停机了呢？','恢复时先拿运行锁，再查最后一条完整轮次记录。只写了策略、没有评估的结果不能直接用。若历史已记下最终决定，只补齐状态，不重复测量。'],
@@ -110,13 +110,14 @@ function openPanel(id,restoring=false){
   $('.panel-bar>span').textContent=p.section;
   body.innerHTML='<h2 id="panel-title">'+p.title+'</h2><p>'+p.lead+'</p>';
   if(id==='resume'){
-    body.innerHTML='<h2 class="sr-only" id="panel-title">'+p.title+'</h2><div class="resume-sheet"><button class="enlarge" aria-label="放大简历" aria-pressed="false"><img src="assets/documents/resume.webp" alt="朱鲁悦，电子科技大学电子信息硕士在读，百度 Agent 开发实习生，个人项目 Bunny Byte。"></button></div>';
+    body.innerHTML='<h2 class="sr-only" id="panel-title">'+p.title+'</h2><div class="resume-sheet"><button class="enlarge" aria-label="放大简历" aria-pressed="false"><img decoding="async" src="'+assetPath(innerWidth<=700?'assets/previews/resume.webp':'assets/documents/resume.webp')+'" alt="朱鲁悦，电子科技大学电子信息硕士在读，百度 Agent 研发实习生，个人项目 Bunny Byte。"></button></div>';
     const btn=$('.enlarge',body);
     btn.onclick=()=>{
       const expanded=btn.getAttribute('aria-pressed')!=='true';
       btn.setAttribute('aria-pressed',expanded);
       btn.setAttribute('aria-label',expanded?'缩小简历':'放大简历');
-      if(!expanded) $('.resume-sheet').scrollLeft=0;
+      if(expanded) $('img',btn).src=assetPath('assets/documents/resume.webp');
+      else $('.resume-sheet').scrollLeft=0;
     };
   }
   if(p.repo){
@@ -177,7 +178,7 @@ function openPanel(id,restoring=false){
   }
   revealPage();
 }
-for (const b of $$('[data-panel]')) b.onclick=()=>openPanel(b.dataset.panel);
+for (const b of $$('[data-panel],[data-project]')) b.onclick=()=>openPanel(b.dataset.panel||b.dataset.project);
 
 let noticeTimer;
 function notice(message){

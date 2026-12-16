@@ -1,4 +1,7 @@
 // A cover can open any project, essay, or case without losing the current page position.
+const writings=[...cases,...notes];
+for (const item of writings) coverTitles[item.id]=item.title;
+for (const {el} of frames) el.setAttribute('aria-label','打开'+coverTitle(el.dataset.key));
 const readingTrail=[];
 const byId=id=>writings.find(w=>w.id===id);
 const back=$('.back-page',detail);
@@ -70,6 +73,20 @@ function wordCount(entry){
   const words=[entry.lead,...entry.sections.flat()].join('').replace(/\s/g,'').length;
   return '约 '+Math.max(2,Math.ceil(words/330))+' 分钟';
 }
+// Only load index previews close to the viewport. The reader always uses the original figures.
+const thumbnails=new IntersectionObserver(entries=>{
+  for (const {target,isIntersecting} of entries) {
+    if(!isIntersecting || detail.open) continue;
+    target.src=assetPath(target.dataset.src);
+    target.removeAttribute('data-src');
+    thumbnails.unobserve(target);
+  }
+},{rootMargin:'300px 0px'});
+function watchThumbnails(){
+  thumbnails.disconnect();
+  if(!detail.open) for(const img of $$('main img[data-src]')) thumbnails.observe(img);
+}
+detail.addEventListener('close',watchThumbnails);
 const filters=$('.filters'),library=$('.library');
 let activeTopic='全部';
 function noteButton(entry){
@@ -78,7 +95,7 @@ function noteButton(entry){
   button.dataset.note=entry.id;
   const figure=entry.figures.find(f=>f.file===entry.cover);
   const fill=['team','prune'].includes(entry.id);
-  button.innerHTML='<span class="print-plate '+(fill?'bleed':'')+'"><img loading="lazy" alt="" src="'+figureURL(entry.cover)+'"></span>'+
+  button.innerHTML='<span class="print-plate '+(fill?'bleed':'')+'"><img decoding="async" alt="" data-src="assets/previews/'+entry.id+'.webp"></span>'+
     '<span class="print-meta"><span>'+entry.author+'<i></i>'+entry.year+'</span>'+wordCount(entry)+'</span>'+
     '<strong>'+entry.title+'</strong><span class="standfirst">'+entry.deck+'</span>';
   if(figure) $('.print-plate',button).setAttribute('title',entry.work+' · '+figure.label);
@@ -90,6 +107,7 @@ function selectTopic(key){
   const selected=key==='全部'?notes:notes.filter(n=>n.tag===key);
   for(const btn of filters.children)btn.setAttribute('aria-pressed',btn.dataset.topic===key);
   library.replaceChildren(...selected.map(noteButton));
+  watchThumbnails();
   if(!motion.matches) [...library.children].forEach((el,i)=>el.animate(
     [{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
     {duration:460,delay:45*(i%3),fill:'backwards'}));
@@ -119,11 +137,54 @@ function openFigure(file,description){
 zoomImage.onclick=toggle.onclick=()=>zoomLevel(toggle.getAttribute('aria-pressed')==='false');
 $('.circle',zoom).onclick=()=>zoom.close();
 zoomArea.onclick=e=>{if(e.target===zoomArea)zoom.close()};
+// Reserve the original aspect ratio before a deferred diagram arrives, including TOC jumps.
+const figureSizes={
+  'agentmemory-10.webp':[2560, 1168],
+  'agentmemory-4.webp':[2560, 1696],
+  'agentmemory-14.webp':[2560, 1214],
+  'rsi-scatter.webp':[980, 676],
+  'rsi-audit.webp':[1856, 700],
+  'engineering-1.webp':[1600, 1562],
+  'engineering-4.webp':[1600, 1625],
+  'rsi-2.webp':[2200, 1276],
+  'rsi-0.webp':[2200, 1276],
+  'managed-2.webp':[760, 200],
+  'managed-0.webp':[1080, 1080],
+  'longmem-6.webp':[1636, 400],
+  'longmem-4.webp':[1772, 480],
+  'longmem-t3.webp':[1528, 844],
+  'prune.webp':[1999, 1007],
+  'prune-2.webp':[1999, 1010],
+  'f-memory1.webp':[2000, 1064],
+  'f-memory2.webp':[1816, 656],
+  'five-layers.png':[1080, 729],
+  'judge-filter.png':[1080, 170],
+  'team.webp':[2560, 2071],
+  'team-2.webp':[2560, 2560],
+  'f-wiki5.webp':[1876, 588],
+  'f-wiki11.webp':[888, 740],
+  'f-judge5.webp':[1672, 448],
+  'f-judge2.webp':[1564, 400],
+  'f-search6.webp':[1896, 712],
+  'f-search2.webp':[1816, 1180],
+  'f-learn6.webp':[1660, 744],
+  'f-learn8.webp':[1384, 864],
+  'budget-2.webp':[1920, 1080],
+  'harness-design.svg':[1110, 696],
+  'judge-design.svg':[1110, 658],
+  'rsi-process.svg':[1320, 804],
+  'rsi-stacked.svg':[705, 1480]
+};
+function figureImage(file,description){
+  const [width,height]=figureSizes[file]||[];
+  const size=width?' width="'+width+'" height="'+height+'"':'';
+  return '<img loading="lazy" decoding="async"'+size+' alt="'+description+'" src="'+figureURL(file)+'">';
+}
 function figureElement(item,figure){
   const frame=document.createElement('figure');
   frame.className="source-figure";
   const where=item.author+' · '+figure.label;
-  frame.innerHTML='<button aria-label="放大查看'+where+'"><img alt="'+where+'" src="'+figureURL(figure.file)+'"><span>放大 '+external+'</span></button><figcaption><a href="'+(figure.url||item.refs[0][1])+'" target="_blank" rel="noopener noreferrer">'+where+external+'</a>'+figure.caption+'</figcaption>';
+  frame.innerHTML='<button aria-label="放大查看'+where+'">'+figureImage(figure.file,where)+'<span>放大 '+external+'</span></button><figcaption><a href="'+(figure.url||item.refs[0][1])+'" target="_blank" rel="noopener noreferrer">'+where+external+'</a>'+figure.caption+'</figcaption>';
   $('button',frame).onclick=()=>openFigure(figure.file,where);
   $('img',frame).onload=refreshProgress;
   return frame;
@@ -259,7 +320,7 @@ function studyGraphic(id){
     const [filename,title,caption]=caseDiagrams[id];
     const file=id==='rsi' && innerWidth<=600?'rsi-stacked.svg':filename;
     const figure=document.createElement('figure');figure.className='source-figure';
-    figure.innerHTML='<button aria-label="放大查看'+title+'"><img alt="'+title+'" src="'+figureURL(file)+'"><span>放大 '+external+'</span></button><figcaption>'+caption+'</figcaption>';
+    figure.innerHTML='<button aria-label="放大查看'+title+'">'+figureImage(file,title)+'<span>放大 '+external+'</span></button><figcaption>'+caption+'</figcaption>';
     $('button',figure).onclick=()=>openFigure(file,title);
     $('img',figure).onload=refreshProgress;
     return figure;

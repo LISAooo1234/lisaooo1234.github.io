@@ -9,16 +9,54 @@ const mix = (a,b,t) => a+(b-a)*t;
 const circle = Math.PI*2;
 const cover = $('.cover'), orbit = $('.orbit'), greeting = $('.hello');
 const layouts = $$('.layouts button');
+const ink=$('h1 .ink'), coverTools=$('.cover-tools');
 const count = covers.length;
+// The shared image contains six columns in the same order as orbitItems.
+const columns = 6;
 const frames = Array.from({length:count}, (_,i) => {
   const el = document.createElement('button');
   el.className = 'frame';
   el.dataset.key=covers[i];
   el.setAttribute('aria-label', '打开'+coverTitle(covers[i]));
-  el.innerHTML = '<span class="mat"><img alt="" draggable="false" src="'+coverURL(covers[i])+'"><span class="cover-label">'+coverLabels[covers[i]]+'</span></span>';
+  el.innerHTML = '<span class="mat"><img class="tile" alt="" draggable="false"><span class="cover-label">'+coverLabels[covers[i]]+'</span></span>';
+  const img = $('img',el);
+  img.style.left = -(i%columns)*100+'%';
+  img.style.top = -Math.floor(i/columns)*100+'%';
+  img.onerror = () => {
+    img.onerror = null;
+    img.classList.remove('tile');
+    img.src = coverURL(covers[i]);
+  };
   orbit.append(el);
-  return {el, lift:0};
+  return {el, img, lift:0};
 });
+
+let previewStarted=false, hdStarted=false;
+function loadCovers(){
+  if(previewStarted) return;
+  previewStarted=true;
+  const src=assetPath('assets/previews/orbit.webp');
+  for(const {img} of frames) img.src=src;
+}
+async function loadHighResCovers(){
+  if(hdStarted) return;
+  hdStarted=true;
+  const sheet=new Image();
+  sheet.src=assetPath('assets/previews/orbit-hd.webp');
+  try {
+    await sheet.decode();
+    for(const {img} of frames){
+      img.classList.add('tile');
+      img.src=sheet.src;
+    }
+  } catch { hdStarted=false; } // Keep the small covers visible on a slow or failed request.
+}
+// A direct article link should not compete with the ring for bandwidth.
+let entryReady=!location.hash || location.hash==='#home';
+if(!entryReady) window.addEventListener('load',()=>{
+  entryReady=true;
+  requestAnimationFrame(onScroll);
+},{once:true});
 
 let diameter, height, width, travel;
 let progress = 0, turn = 0, velocity = 0, cursorX = 0, cursorY = 0, parallaxX = 0, parallaxY = 0;
@@ -35,20 +73,27 @@ function measure(){
 function onScroll(){
   progress = clamp(scrollY / Math.max(1,travel));
   active = scrollY < height && !document.hidden && !document.querySelector('dialog[open]');
-  if(active) spin();
+  if(active && entryReady){
+    loadCovers();
+    spin();
+  }
 }
 function choose(i) {
   if (current === i) return;
   if (current !== -1) frames[current].el.classList.remove('pointed');
   if (i !== -1) frames[i].el.classList.add('pointed');
   current = i;
-  if (i>=0) caption.textContent=coverTitle(covers[i]);
+  if (i>=0) {
+    caption.textContent=coverTitle(covers[i]);
+    if(diameter*.1355*1.6*devicePixelRatio>184 && matchMedia('(hover:hover)').matches) loadHighResCovers();
+  }
   caption.classList.toggle('visible', i>=0);
   spin();
 }
 function changeLayout(n){
   if(layout === n) return;
   layout = n;
+  if(n) loadHighResCovers();
   choose(-1);
   velocity = 0;
   angleAtSwitch = turn;
@@ -91,13 +136,13 @@ function draw(now){
   const pitch = Math.min(width*(cols===6 ? .8 : .88)/cols, (height-Math.min(height*.32,218))/(rows*.72),205);
   const size = diameter*.1355;
   const words = clamp((intro-.22)*1.65)*(1-clamp(grid*3))*(1-clamp(curtain*1.8));
-  $('h1 .ink').style.strokeDashoffset = 1-clamp((intro-.64)/.33)*words;
+  ink.style.strokeDashoffset = 1-clamp((intro-.64)/.33)*words;
   greeting.style.opacity = words;
   greeting.style.transform = 'translateY('+(12*(1-words))+'px) scale('+(.95+.05*words)+')';
   greeting.style.filter = words===1||words===0 ? 'none' : 'blur('+((1-words)*7)+'px)';
   greeting.inert = words < .5;
-  $('.cover-tools').style.opacity=1-clamp(curtain*3);
-  $('.cover-tools').style.visibility=curtain>.33?'hidden':'visible';
+  coverTools.style.opacity=1-clamp(curtain*3);
+  coverTools.style.visibility=curtain>.33?'hidden':'visible';
   orbit.style.visibility = 'visible';
   orbit.style.opacity = 1-clamp((curtain-.38)/.62);
   orbit.inert = curtain>.9;
@@ -129,7 +174,6 @@ function draw(now){
     if (hover) x = mix(x,Math.max(-bound,Math.min(bound,x)),hover);
     f.el.style.zIndex = hover>.01 ? String(80+Math.round(hover*60)):String(i+1);
     f.el.style.transform = 'translate3d('+x+'px,'+y+'px,0) rotate('+a+'rad) scale('+(scale/2)+')';
-    f.el.style.cursor = layout ? 'zoom-in':'';
   }
   if (!still && (!introDone || !layout && current===-1 || animating || Math.abs(cursorX-parallaxX)>.02 || Math.abs(cursorY-parallaxY)>.02)) spin();
 }
@@ -178,7 +222,10 @@ window.addEventListener('pointercancel',endDrag);
 cover.addEventListener('pointerleave',()=>{choose(-1);cursorX=cursorY=0;spin()});
 orbit.addEventListener('click',e=>{
   const i=targetIndex(e);
-  if(i!==-1 && !blockClick){choose(-1);openPanel(covers[i]);}
+  if(i===-1 || blockClick) return;
+  choose(-1);
+  if(typeof rememberPage==='function') openPanel(covers[i]);
+  else document.addEventListener('DOMContentLoaded',()=>openPanel(covers[i]),{once:true});
 });
 orbit.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')) choose(targetIndex(e))});
 orbit.addEventListener('focusout',()=>choose(-1));

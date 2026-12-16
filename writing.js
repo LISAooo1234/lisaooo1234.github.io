@@ -1,5 +1,4 @@
 // Every orbit entry uses a detail from its own article, project or report.
-const writings=[...cases,...notes];
 const projectNames={bunny:'Bunny Byte · 终端编程助手',scroll:'Scroll2Learn · 碎片成课',trace:'Trace · 代码智能体演示',field:'Field · 风场',study:'教育背景'};
 const orbitItems={
   'agentmemory':['记忆的纠错','agentmemory-4.webp'],
@@ -23,7 +22,8 @@ const orbitItems={
 };
 const covers=Object.keys(orbitItems);
 const coverLabels=Object.fromEntries(covers.map(id=>[id,orbitItems[id][0]]));
-const coverTitle=id=>projectNames[id]||writings.find(x=>x.id===id).title;
+const coverTitles={...coverLabels,...projectNames};
+const coverTitle=id=>coverTitles[id];
 const assetPath=path=>window.packedFiles?.[path]||path;
 const coverFiles=new Set(['bunny.svg','harness.png','field.png','study.jpg','team.webp','prune.webp','scroll.png','trace.png']);
 const figureURL=file=>assetPath((coverFiles.has(file)?'assets/covers/':'assets/figures/')+file);

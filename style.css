@@ -160,7 +160,13 @@ h1 em{margin-left:.06em;font-size:1.17em;letter-spacing:-.045em;line-height:1}
 .dot{color:var(--orange)}
 .intro,.chapter-title,.project-title,.entry-top,.endline,.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .intro{align-items:flex-start}
-.intro>div{width:43%;max-width:490px;padding-top:6px}
+.intro>div{width:47%;max-width:538px;padding-top:6px}
+.identity h2{display:flex;align-items:baseline;gap:.34em}
+.identity em{font-size:1.13em;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.intro .identity p{font-size:clamp(13px,1.16vw,16px);margin-top:10px}
+.intro p :is(a,button){font-weight:550;line-height:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:#c2bfb7;text-underline-offset:.25em;text-decoration-thickness:1px;white-space:nowrap;transition:text-decoration-color .2s}
+.intro p :is(a,button):hover{text-decoration-color:var(--orange)}
+.job-heading .divider{color:var(--orange);font-weight:400;margin-inline:.11em;font-size:.88em}
 .intro p,.description,.chapter-title p,.prose p{color:var(--muted);font-size:16px;line-height:1.95;text-wrap:pretty}
 .intro p+p{margin-top:10px}
 .text-button{font-weight:550;font-size:15px;display:inline-flex;align-items:center;gap:9px;border-bottom:1px solid currentColor;margin-top:20px;padding-bottom:4px}
@@ -274,7 +280,7 @@ dialog[open],dialog[open]::backdrop{animation:fade .32s var(--ease)}
 }
 @media(max-width:760px){
  .intro{flex-direction:column;gap:15px}
- .intro h2{font-size:clamp(26px,6.7vw,45px)}
+ .intro h2{font-size:clamp(29px,8.4vw,45px)}
  .intro>div{width:100%;max-width:none}
  .chapter-title{gap:9px;flex-wrap:wrap;margin-bottom:28px}
  #work .chapter-title{flex-direction:column;align-items:flex-start}
@@ -461,7 +467,7 @@ svg.clip{position:absolute;width:6cqw;height:14cqw;right:6.3cqw;top:-4.7cqw;stro
 .orbit-caption.visible{opacity:1;translate:0 0}
 .frame .mat,.frame img{border-radius:9% / 12.8%}
 .frame .mat{position:relative}
-.frame .mat:after,.note-cover:after,.print:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url(assets/paper.svg);background-size:164px;opacity:.15;mix-blend-mode:soft-light}
+.note-cover:after,.print:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url(assets/paper.svg);background-size:164px;opacity:.15;mix-blend-mode:soft-light}
 .print{position:relative}
 .print img{aspect-ratio:1.36}
 .frame.pointed{cursor:pointer}
@@ -613,7 +619,7 @@ body:has(dialog[open]) .orbit-caption{display:none}
 .reading figure,.reading .workbench{margin:32px 0 38px}
 .reading .source-figure{margin:34px 0 39px}
 .reading .source-figure button{display:block;width:100%;position:relative;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:white;cursor:zoom-in}
-.source-figure img{display:block;width:100%;max-height:580px;object-fit:contain;margin-inline:auto}
+.source-figure img{display:block;width:100%;height:auto;max-height:580px;object-fit:contain;margin-inline:auto}
 .source-figure button span{position:absolute;bottom:10px;right:10px;background:#181918e8;color:#fff;border-radius:35px;font-weight:500;display:flex;align-items:center;gap:6px;padding:6px 12px;opacity:0;transition:opacity .25s;font-size:12px;line-height:1.45}
 .source-figure button:is(:hover,:focus-visible) span{opacity:1}
 .source-figure figcaption{font-size:14px;color:#67665f;margin-top:13px;line-height:1.85}
@@ -746,29 +752,10 @@ body:has(dialog[open]) .orbit-caption{display:none}
 }
 
 /* Artwork in the index is a detail from the item it opens. */
-.frame .mat img{transition:transform .42s var(--ease);border-radius:0}
-.frame[data-key=agentmemory] img{transform:scale(1.46);transform-origin:43% 31%}
-.frame[data-key=longmem] img{transform:scale(1.55);transform-origin:22% 50%}
-.frame[data-key=engineering] img{transform:scale(1.47);transform-origin:50% 65%}
-.frame[data-key=search] img{transform:scale(1.18);transform-origin:right;object-position:100% 50%}
-.frame[data-key=team] img{transform:scale(1.33)}
-.frame[data-key=memory] img{transform:scale(1.65);transform-origin:55% 35%}
-.frame[data-key=prune] img{transform:scale(1.9);transform-origin:43% 50%}
-.frame[data-key=trace] img{transform:scale(1.52);transform-origin:72% 45%}
-.frame[data-key=rsi] img{transform:scale(1.63);transform-origin:11% 62%}
-.frame[data-key=evaluation] img{transform:scale(1.96);transform-origin:right 33%}
-.frame[data-key=pace] img{transform:scale(1.36)}
-.frame[data-key=budget] img{transform:scale(1.33);transform-origin:20% 50%}
-.frame[data-key=harness] img{transform:scale(1.25)}
-.frame[data-key=recursive] img{transform:scale(1.3)}
-.frame[data-key=field] img{transform:scale(1.7)}
-.frame[data-key=scroll] img{transform:scale(1.32)}
+.frame .mat img{border-radius:0}
+.frame .mat img.tile{position:absolute;width:600%;height:300%;max-width:none;object-fit:fill}
+.orbit.grid .frame{cursor:zoom-in}
 .frame .mat{box-shadow:0 0 0 1.5px #22221b17,0 6px 10px -5px #2228201a,0 13px 28px -12px #26232230}
-.frame[data-key=engineering] img,.frame[data-key=recursive] img,.frame[data-key=longmem] img,.frame[data-key=memory] img{mix-blend-mode:multiply;background:white}
-.frame[data-key=engineering] .mat{background:#e6ecde}
-.frame[data-key=recursive] .mat{background:#cfe5e5}
-.frame[data-key=memory] .mat{background:#d8e6f8}
-.frame[data-key=longmem] .mat{background:#eeeed8}
 .frame .cover-label{z-index:2}
 .case-study figure{margin:0}
 .case-study .source-figure button,.diagram-link{width:100%;cursor:zoom-in;background:#fff;border:1px solid #e5e3dd;display:block;position:relative;border-radius:9px;overflow:hidden;transition:box-shadow .25s}
@@ -791,7 +778,6 @@ body:has(dialog[open]) .orbit-caption{display:none}
 .entry-note.longmem .print-plate{background:#dfeaf3}
 .entry-note.recursive img,.entry-note.engineering img{width:auto;max-width:92%;max-height:87%}
 .entry-note.managed img{padding:6.5% 2.2%;background:#fff}
-.frame[data-key=scroll] .mat img{background:#f2dfca}
 #generation,#assessment{scroll-margin-top:45px}
 @media(max-width:1080px){
  .rsi-feature{grid-template-columns:1fr}
