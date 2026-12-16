@@ -12,6 +12,9 @@ function contentsVisible(expanded) {
   tocButton.textContent=expanded?'收起':'目录';
 }
 tocButton.onclick=()=>contentsVisible(!detail.classList.contains('with-toc'));
+detail.addEventListener('click',event=>{
+  if(detail.classList.contains('with-toc')&&!event.target.closest('.toc,.toc-toggle'))contentsVisible(false);
+});
 detail.addEventListener('cancel',event=>{
   if(detail.classList.contains('with-toc')){event.preventDefault();contentsVisible(false)}
 });
@@ -21,20 +24,39 @@ const external='<svg aria-hidden="true"><use href="#external"/></svg>';
 function setAddress(hash){
   try {history.replaceState(null,'',location.pathname+location.search+hash)}catch{}
 }
+// Use the browser's history for project links so a phone's Back gesture and the
+// reader's Back button restore the same article. Keep the local trail for file previews.
+function pushCase(id){
+  if(location.protocol==='file:')return false;
+  try{
+    const previous=history.state?.caseDepth ? history.state : null;
+    if(previous)history.replaceState({...previous,position:detail.scrollTop},'');
+    history.pushState({caseDepth:(previous?.caseDepth||0)+1,origin:initialHash,id},'','#internship/'+id);
+    return true;
+  }catch{return false}
+}
 function rememberPage(id) {
-  if(detail.open && currentPage!==id)readingTrail.push({id:currentPage,y:detail.scrollTop});
   if(!detail.open)initialHash=location.hash;
+  if(groupFor(id)&&pushCase(id)){
+    currentPage=id;
+    return;
+  }
+  if(detail.open && currentPage!==id)readingTrail.push({id:currentPage,y:detail.scrollTop});
   currentPage=id;
-  if(byId(id))setAddress((cases.includes(byId(id))?'#internship/':'#notes/')+id);
+  if(byId(id))setAddress((groupFor(id)?'#internship/':'#notes/')+id);
   else if(detail.open)setAddress(initialHash);
 }
 function endReading(){
+  contentsVisible(false);
   readingTrail.length=0;currentPage='';
-  if(location.hash.includes('/'))setAddress(initialHash);
+  const depth=history.state?.caseDepth;
+  if(depth){
+    history.go(-depth);
+  }else if(location.hash.includes('/'))setAddress(initialHash);
 }
 function revealPage(){
   contentsVisible(false);
-  back.hidden=!readingTrail.length;
+  back.hidden=!readingTrail.length && !(history.state?.caseDepth>1);
   if(!detail.open)show(detail);
   else{
     detail.scrollTop=0;
@@ -45,6 +67,7 @@ function revealPage(){
   requestAnimationFrame(refreshProgress);
 }
 back.onclick=()=>{
+  if(history.state?.caseDepth>1){history.back();return}
   const prior=readingTrail.pop();
   if(!prior)return;
   currentPage=prior.id;
@@ -203,16 +226,147 @@ function renderCredits(){
   renderSources(body, notes.map(n=>n.refs[0]),'文章与图表');
   revealPage();
 }
+// An article always belongs to one project, even when opened from the orbit or a shared URL.
+const groupFor=id=>caseGroups.find(group=>group.entries.includes(id));
+function openCaseLink(event){
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const id=event.currentTarget.hash.split('/')[1];
+  if(id!==currentPage)openPanel(id);
+  else{
+    contentsVisible(false);
+    detail.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});
+  }
+}
+function caseAnchor(id,html,active=false){
+  const link=document.createElement('a');
+  link.href='#internship/'+id;
+  link.dataset.case=id;
+  link.innerHTML=html;
+  link.title=byId(id).title;
+  if(active)link.setAttribute('aria-current','page');
+  link.onclick=openCaseLink;
+  return link;
+}
+function buildCaseDirectory(){
+  for(const link of $$('.case-jumps a,.case-volume h3 a'))link.onclick=openCaseLink;
+  for(const group of caseGroups){
+    const list=$('#'+group.id+' .case-list');
+    for(const id of group.entries){
+      const item=byId(id);
+      const link=caseAnchor(id,'<small>'+item.label+'</small><span>'+item.teaser+'</span>'+arrow);
+      link.dataset.panel=id;
+      list.append(link);
+    }
+  }
+  for(const b of $$('.case-map')){
+    const [file,title]=caseDiagrams[b.dataset.diagram];
+    b.onclick=()=>openFigure(file,title);
+  }
+  $('[data-design="rsi"]').onclick=()=>openPanel('rsi');
+}
+function caseNavigation(item,group,layout){
+  const rail=document.createElement('aside');
+  rail.setAttribute('aria-label','全部实习复盘与专题');
+  rail.className='case-rail';
+  const bar=$('.panel-bar',detail);
+  const heading=$('span',bar);
+  const index=document.createElement('button');
+  index.className='case-index';
+  index.innerHTML=arrow+'实习总览';
+  index.onclick=()=>{
+    const toIndex=()=>{
+      setAddress('#internship');
+      $('#internship').scrollIntoView({behavior:'instant'});
+    };
+    if(history.state?.caseDepth)window.addEventListener('hashchange',toIndex,{once:true});
+    else{initialHash='#internship';toIndex()}
+    detail.close();
+  };
+  heading.replaceChildren(index);
+  const mobile=document.createElement('div');
+  mobile.className='project-tabs';
+  mobile.setAttribute('role','navigation');
+  mobile.setAttribute('aria-label','切换实习项目');
+  const strip=document.createElement('div');
+  strip.className='topic-strip';
+  strip.setAttribute('role','navigation');
+  strip.setAttribute('aria-label',group.name+'的复盘与专题');
+  for(const [i,project] of caseGroups.entries()){
+    const name='<small>'+num(i+1)+'</small>'+project.name;
+    const section=document.createElement('div');
+    const title=caseAnchor(project.entries[0],name);
+    title.className='rail-heading';
+    section.append(title);
+    const tab=caseAnchor(project.entries[0],name);
+    if(project===group)tab.setAttribute('aria-current','true');
+    mobile.append(tab);
+    for(const id of project.entries){
+      const entry=byId(id),active=id===item.id;
+      const link=caseAnchor(id,entry.label,active);
+      link.setAttribute('aria-label',project.name+' · '+entry.label);
+      link.className='rail-item';
+      section.append(link);
+      if(project===group)strip.append(caseAnchor(id,entry.label,active));
+    }
+    rail.append(section);
+  }
+  layout.prepend(rail);
+  const selected=$('[aria-current]',rail);
+  if(selected)rail.scrollTop=Math.max(0,selected.offsetTop-rail.clientHeight+selected.offsetHeight+8);
+  bar.prepend(mobile);
+  bar.append(strip);
+}
+function caseFooter(container,item,group){
+  const other=caseGroups.find(g=>g!==group);
+  const index=group.entries.indexOf(item.id);
+  const last=index===group.entries.length-1;
+  const sibling=group.entries[last?index-1:index+1];
+  container.classList.add('case-footer');
+  for(const [id,label] of [[sibling,(last?'上一篇':'下一篇')+' · '+byId(sibling).label],[other.entries[0],'另一个项目 · '+other.name]]){
+    const link=caseAnchor(id,'<span><small>'+label+'</small><strong>'+byId(id).teaser+'</strong></span>'+arrow);
+    link.className='read-more';
+    container.append(link);
+  }
+}
+// A compact, labelled example for each technical note. These are illustrative, not production logs.
+const caseExamples={
+  tools:['同一批请求，两种统计窗口',['统计窗口','命中异常','误拦正常'],['最近一分钟','甲','丙'],['最近一小时','乙','丁']],
+  context:['从第二轮重新开始',['来源','保留的内容','用途'],['第二轮','按账号统计','继续修改的起点'],['第三轮','共用设备误伤','排除的方向'],['人工复核','暂不用设备总量','下一轮的约束']],
+  observability:['两次评分，待复核的请求变了',['样本','初评','重评'],['请求 A','正常','异常'],['请求 B','异常','正常'],['其余 98 条','异常','异常']]
+};
+function exampleTable(id){
+  const [caption,headings,...rows]=caseExamples[id];
+  const table=document.createElement('table');
+  table.className='case-example';
+  table.innerHTML='<caption>示例　'+caption+'</caption><thead><tr>'+headings.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(([key,...values])=>'<tr><th scope="row">'+key+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  return table;
+}
+function resetCaseNavigation(){
+  delete detail.dataset.case;
+  $$('.panel-bar .project-tabs,.panel-bar .topic-strip',detail).forEach(el=>el.remove());
+}
+detail.addEventListener('close',resetCaseNavigation);
 function renderArticle(item){
-  const article=$('.panel-body',detail),isCase=cases.includes(item);
+  resetCaseNavigation();
+  const article=$('.panel-body',detail),group=groupFor(item.id),isCase=!!group;
   detail.dataset.page='article';
-  $('.panel-bar>span',detail).textContent=isCase?'实习复盘 / '+item.tag:'碎碎念 / '+item.tag;
-  const source=isCase?(['rsi','sample'].includes(item.id)?'百度实习 · 方案推演':'百度实习 · 工程复盘'):item.author+'　/　'+item.year;
-  article.innerHTML='<div class="reader-layout"><aside class="toc" id="article-sections"><small>本篇目录</small></aside><article class="reading"><header class="reader-head"><span class="note-meta">'+
+  let source;
+  if(group){
+    detail.dataset.case=item.id;
+    const type=['rsi','sample'].includes(item.id)?'方案推演':item.label;
+    source='百度实习　/　'+type;
+  }else{
+    $('.panel-bar>span',detail).textContent='碎碎念 / '+item.tag;
+    source=item.author+'　/　'+item.year;
+  }
+  article.innerHTML='<div class="reader-layout"><aside class="toc" aria-label="本篇目录" id="article-sections"><small>本篇目录</small></aside><article class="reading"><header class="reader-head"><span class="note-meta">'+
     source+'<i></i>'+wordCount(item)+'</span><h2 id="panel-title">'+item.title+'</h2>'+
     (isCase?'':'<a target="_blank" rel="noopener noreferrer" href="'+item.refs[0][1]+'">'+item.work+external+'</a>')+
     '</header><p class="opening">'+item.lead+'</p></article></div>';
   const body=$('.reading',article),toc=$('.toc',article);
+  if(group)caseNavigation(item,group,$('.reader-layout',article));
   for(const [idx,[title,...paras]] of item.sections.entries()){
     const section=document.createElement('section');
     const jump=document.createElement('button');
@@ -222,6 +376,7 @@ function renderArticle(item){
     const h=document.createElement('h3');h.textContent=title;section.append(h);
     for(const para of paras){const p=document.createElement('p');p.textContent=para;section.append(p)}
     body.append(section);
+    if(caseExamples[item.id]&&idx===0)body.append(exampleTable(item.id));
     if(isCase&&item.figureAfter===idx)body.append(studyGraphic(item.id));
     if(item.id==='harness' && idx===2)body.append(harnessGraphic());
     if(item.id==='evaluation' && idx===4)body.append(studyGraphic('knowledge'));
@@ -229,10 +384,7 @@ function renderArticle(item){
   }
   if(item.refs?.length)renderSources(body,item.refs,isCase?'方法参考':'原文与资料');
   const links=document.createElement('div');links.className='next-entries';
-  if(isCase){
-    links.append(readMore(item.id==='evaluation'?'评测驱动的自改进 · 方案设计':'同一项目 · 继续阅读',item.related));
-    if(item.id==='evaluation')links.append(readMore('验收的统计依据','sample'));
-  }
+  if(group)caseFooter(links,item,group);
   else{
     const pool=activeTopic!=='全部'&&activeTopic===item.tag?notes.filter(el=>el.tag===item.tag):notes;
     links.append(readMore('下一篇碎碎念',pool[(pool.indexOf(item)+1)%pool.length].id));
@@ -332,16 +484,32 @@ function studyGraphic(id){
     ['终态已记录','补齐状态，停止执行','历史已经给出最终结论，只更新还没写完的状态，不再重复测量。']
   ],'恢复逻辑');
 }
-$('#generation-study').append(studyGraphic('harness'));
-$('#evaluation-study').append(studyGraphic('evaluation'));
+buildCaseDirectory();
 $$('.expand-loop').forEach(b=>b.onclick=()=>openFigure(innerWidth<=600?'rsi-stacked.svg':'rsi-process.svg',caseDiagrams.rsi[1]));
 function openFromHash(){
   if(location.hash==='#gallery') {setAddress('#notes');$('#notes').scrollIntoView();return}
   const target=/^#(notes|internship)\/([a-z]+)$/.exec(location.hash);
-  if(!target||!byId(target[2]))return;
-  const key=target[2],anchor=cases.includes(byId(key))?'#internship':'#notes';
-  $(key==='rsi'?'#rsi':['evaluation','sample'].includes(key)?'#assessment':anchor).scrollIntoView({behavior:'instant'});
-  initialHash=anchor;currentPage=key;openPanel(key,true);
+  if(!target || !byId(target[2])){
+    if(detail.open&&detail.dataset.case)detail.close();
+    return;
+  }
+  const key=target[2],group=groupFor(key),anchor=group?'#internship':'#notes';
+  const state=history.state;
+  if(group && state?.caseDepth && state.id===key){
+    initialHash=state.origin;currentPage=key;
+    openPanel(key,true);
+    detail.scrollTop=state.position||0;
+    return;
+  }
+  $(anchor).scrollIntoView({behavior:'instant'});
+  initialHash=anchor;
+  if(group && !detail.open){
+    setAddress(anchor);
+    openPanel(key);
+  }else{
+    currentPage=key;
+    openPanel(key,true);
+  }
 }
 openFromHash();
 window.addEventListener('hashchange',openFromHash);

@@ -21,13 +21,13 @@
       document.head.append(preview);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
   <script src="writing.js?v=2" defer></script>
   <script src="orbit.js?v=2" defer></script>
-  <script src="cases.js" fetchpriority="low" defer></script>
+  <script src="cases.js?v=4" fetchpriority="low" defer></script>
   <script src="essays.js" fetchpriority="low" defer></script>
   <script src="app.js?v=3" defer></script>
-  <script src="reader.js?v=2" defer></script>
+  <script src="reader.js?v=4" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -105,7 +105,7 @@
         </button>
         <a class="entry reveal" href="#internship">
           <span class="entry-top">02 / Experience <svg><use href="#arrow"/></svg></span>
-          <strong>实习经历</strong><span>百度反作弊团队<br>智能体研发与评测</span>
+          <strong>实习经历</strong><span>策略生成与评测<br>2 个项目 · 8 篇复盘与专题</span>
           <span class="print"><img decoding="async" data-src="assets/figures/harness-design.svg" alt=""></span>
         </a>
         <a class="entry reveal" href="#work">
@@ -128,40 +128,36 @@
         <p>AI Agent 研发实习生<span>2026.06 — 至今</span></p>
       </div>
       <p class="mission reveal">我们研发的反作弊助手从异常流量中提炼拦截规则，再用样本排查误伤。系统覆盖 3 条业务线，涉及 260 多个特征。我负责智能体的执行框架、上下文管理和中断恢复，也参与了策略评测。</p>
+      <div class="case-jumps reveal" role="navigation" aria-label="直接阅读项目复盘">
+        <a href="#internship/harness"><small>01</small> 策略生成 <svg><use href="#external"/></svg></a>
+        <a href="#internship/evaluation"><small>02</small> 策略评测 <svg><use href="#external"/></svg></a>
+      </div>
       <div class="experience-list">
-        <article class="case-spread reveal" id="generation">
-          <div class="case-text">
-            <p class="folio">01 <span></span> 风控策略生成 Agent</p>
-            <h3>为什么模型连续试了 14 个阈值？</h3>
-            <dl>
-              <dt>问题</dt><dd>为了排除最后一条误伤，模型在同一个特征上连试了 14 个阈值。正常和异常请求的取值本来就有重叠，再把小数点往后挪一位也很难分开。</dd>
-              <dt>设计</dt><dd>我限制了每轮请求模型的次数。以 25 次为例，第 10 次还没提交就提醒模型整理结果，到第 24 次只保留提交工具。程序再独立验证规则，把命中数和误伤样本交给下一轮。</dd>
-              <dt>验证</dt><dd>我在两个网关、两个模型版本上核对了每一步实际可用的工具。覆盖策略提交、人工决策、中断恢复等环节的 <strong>118 项单元测试全部通过</strong>。</dd>
-            </dl>
-            <div class="case-links"><button class="pill" data-panel="harness">读项目复盘 <svg><use href="#external"/></svg></button><button data-panel="recovery">凌晨停机后怎么接手 <svg><use href="#arrow"/></svg></button></div>
-          </div>
-          <div class="case-study" id="generation-study"></div>
-        </article>
-        <article class="case-spread reveal" id="assessment">
-          <div class="case-text">
-            <p class="folio">02 <span></span> 策略 Agent 评测与自改进</p>
-            <h3>抽了 100 条样本，为什么只拿到 32 条？</h3>
-            <dl>
-              <dt>问题</dt><dd>一次查询显示成功，返回的明细却少了 68 条。直接用剩下的样本打分，很可能把数据缺失误判成策略退步。</dd>
-              <dt>排查</dt><dd>我对照了抽样清单、请求和返回结果，确认 100 个编号都发了出去。于是我在评分前加了一道检查，行数对不上就暂停评分，单独记录取数故障。</dd>
-              <dt>设计</dt><dd>我又对比了 307 条重评记录，只有 4 条结论发生变化。两次都判错的样本怎么办？我设计了一套自改进流程，先由人核实误判，再让助手修改检查步骤，最后用另一批样本验收。</dd>
-            </dl>
-            <div class="case-links"><button class="pill" data-panel="evaluation">读项目复盘 <svg><use href="#external"/></svg></button><button data-panel="sample">抽到 99% 够不够 <svg><use href="#arrow"/></svg></button></div>
-          </div>
-          <div class="case-study" id="evaluation-study"></div>
-        </article>
+        <div class="case-shelf reveal" aria-label="两个实习项目" role="group">
+          <article class="case-volume" id="generation">
+            <header>
+              <h3><span>01</span><a href="#internship/harness">风控策略生成 Agent</a></h3>
+              <button class="case-map" data-diagram="harness">架构图 <svg><use href="#external"/></svg></button>
+            </header>
+            <p>为了排除一条误伤，模型连续试了 <strong>14 个阈值</strong>。我给每轮探索设了上限，把试算和正式验收分开。覆盖提交提醒、人工决策和中断恢复等环节的 118 项单元测试全部通过。</p>
+            <div class="case-list" role="navigation" aria-label="策略生成复盘与专题"></div>
+          </article>
+          <article class="case-volume" id="assessment">
+            <header>
+              <h3><span>02</span><a href="#internship/evaluation">策略 Agent 评测体系</a></h3>
+              <button class="case-map" data-diagram="evaluation">评测图 <svg><use href="#external"/></svg></button>
+            </header>
+            <p>抽了 100 条样本，接口显示成功，却只返回 <strong>32 条明细</strong>。我在评分前加了完整性检查，又对照 307 条重评记录，分析评测模型在哪些样本上改变了判断。</p>
+            <div class="case-list" role="navigation" aria-label="策略评测复盘与专题"></div>
+          </article>
+        </div>
         <article id="rsi" class="rsi-feature">
           <div class="rsi-lead reveal">
             <p class="folio">项目二专题 <span></span> RSI 方案设计</p>
             <h3>让复盘助手改进<br>自己的查错方法</h3>
             <p>园区培训时，很多员工共用同一个网络出口。总请求量很高，每个人却只登录了一两次。只给这个园区加个例外，下一次遇到共用设备，还会犯同样的错。</p>
-            <p>我设计的改进流程允许复盘助手修改自己的检查步骤。通过独立测试后，<strong>新版助手接手下一轮复盘</strong>，再拿遇到的新问题检验、修订这套方法。</p>
-            <div class="case-links"><button class="pill" data-panel="rsi">读完整设计 <svg><use href="#external"/></svg></button><button class="expand-loop">放大流程图 <svg><use href="#external"/></svg></button></div>
+            <p>在这套方案里，助手可以修改自己的检查步骤。通过独立测试后，<strong>新版助手接手下一轮复盘</strong>，再拿遇到的新问题检验、修订这套方法。</p>
+            <div class="case-links"><button class="pill" data-design="rsi">读完整设计 <svg><use href="#external"/></svg></button><button class="expand-loop">放大流程图 <svg><use href="#external"/></svg></button></div>
           </div>
           <figure class="loop-figure reveal">
             <button class="diagram-link expand-loop" aria-label="放大查看 RSI 循环"><img class="wide-loop" width="1320" height="804" decoding="async" loading="lazy" src="assets/figures/rsi-process.svg" alt="从误判到复盘、独立验证与更新，再由新版助手复盘下一次误判。"><img class="phone-loop" width="705" height="1480" decoding="async" loading="lazy" src="assets/figures/rsi-stacked.svg" alt="策略评测中的三轮改进"></button>
@@ -267,7 +263,7 @@
     </footer>
   </main>
   <dialog id="detail" aria-labelledby="panel-title">
-    <div class="panel-bar"><span></span><button type="button" class="back-page" aria-label="返回之前的页面">‹ 返回</button><button class="toc-toggle" aria-expanded="false" aria-controls="article-sections">目录</button><div class="meter"></div><a class="pdf-download pill" href="assets/documents/resume.pdf?v=ae2a343d" download="电子科技大学-朱鲁悦-6个月及以上.pdf">下载 PDF <svg><use href="#arrow"/></svg></a><button class="circle close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
+    <div class="panel-bar"><span></span><button type="button" class="back-page" aria-label="返回上一篇"><svg aria-hidden="true"><use href="#arrow"/></svg><span>返回</span></button><button class="toc-toggle" aria-expanded="false" aria-controls="article-sections">目录</button><div class="meter"></div><a class="pdf-download pill" href="assets/documents/resume.pdf?v=ae2a343d" download="电子科技大学-朱鲁悦-6个月及以上.pdf">下载 PDF <svg><use href="#arrow"/></svg></a><button class="circle close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
     <div class="panel-body"></div>
   </dialog>
   <dialog id="zoom" aria-label="查看原图">
