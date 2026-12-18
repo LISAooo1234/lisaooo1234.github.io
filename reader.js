@@ -93,7 +93,8 @@ function readMore(label,id){
   return btn;
 }
 function wordCount(entry){
-  const words=[entry.lead,...entry.sections.flat()].join('').replace(/\s/g,'').length;
+  const text=part=>typeof part==='string'?part:part.table?part.table.flat().join('')+(part.note||''):'';
+  const words=[entry.lead,...(entry.verdict||[]),...entry.sections.flat()].map(text).join('').replace(/\s/g,'').length;
   return '约 '+Math.max(2,Math.ceil(words/330))+' 分钟';
 }
 // Only load index previews close to the viewport. The reader always uses the original figures.
@@ -130,23 +131,33 @@ function noteButton(entry){
   button.onclick=()=>openPanel(entry.id);
   return button;
 }
+// Recruiters usually read one or two notes. The default view shows the ones worth reading first.
+const picks=notes.filter(n=>n.pick).sort((a,b)=>a.pick-b.pick);
+const topicNotes=key=>key==='推荐'?picks:key==='全部'?notes:notes.filter(n=>n.tag===key);
 function selectTopic(key){
   activeTopic=key;
-  const selected=key==='全部'?notes:notes.filter(n=>n.tag===key);
+  const selected=topicNotes(key);
   for(const btn of filters.children)btn.setAttribute('aria-pressed',btn.dataset.topic===key);
   library.replaceChildren(...selected.map(noteButton));
+  if(key==='推荐'){
+    const more=document.createElement('button');
+    more.type='button';more.className='library-more';
+    more.innerHTML='查看全部 '+notes.length+' 篇'+arrow;
+    more.onclick=()=>selectTopic('全部');
+    library.append(more);
+  }
   watchThumbnails();
   if(!motion.matches) [...library.children].forEach((el,i)=>el.animate(
     [{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
     {duration:460,delay:45*(i%3),fill:'backwards'}));
 }
-for(const topic of ['全部','Harness','Memory','RSI','评测','研究']){
+for(const topic of ['推荐','全部','Harness','Memory','RSI','评测','研究']){
   const btn=document.createElement('button');
-  btn.dataset.topic=topic;btn.textContent=topic==='研究'?'其他研究':topic;
+  btn.dataset.topic=topic;btn.textContent={推荐:'推荐先读',研究:'其他研究'}[topic]||topic;
   btn.onclick=()=>selectTopic(topic);
   filters.append(btn);
 }
-selectTopic('全部');
+selectTopic('推荐');
 
 const zoom=$('#zoom'),zoomArea=$('.zoom-area',zoom),zoomImage=$('img',zoomArea),toggle=$('.zoom-toggle',zoom);
 function zoomLevel(large){
@@ -683,8 +694,8 @@ function timerExample(){
   return fig;
 }
 const noteExercises={
-  pace:[4,1,researchTime],
-  search:[2,2,taskPlacement],
+  pace:[1,3,researchTime],
+  search:[2,1,taskPlacement],
   budget:[3,1,resourceScore],
   learn:[4,2,timerExample]
 };
@@ -705,6 +716,52 @@ function conceptFigure(data){
   for(const button of $$('button',figure))button.onclick=expand;
   $('img',figure).onload=refreshProgress;
   return figure;
+}
+
+// The verdict states the article's conclusion before the detailed reading.
+function verdictBox(points){
+  const box=document.createElement('aside');
+  box.className='verdict';
+  box.innerHTML='<strong>读完的判断</strong><ol></ol>';
+  for(const point of points){const li=document.createElement('li');li.textContent=point;$('ol',box).append(li)}
+  return box;
+}
+// A paragraph may be {table:[header,...rows], note}. Numbers that compare conditions read better as rows.
+function dataTable({table,note}){
+  const fig=document.createElement('figure');
+  fig.className='data-table';
+  const wrap=document.createElement('div');
+  const t=document.createElement('table');
+  // Short values stay on one line. Tables with long prose cells stack into cards on phones.
+  const long=table.slice(1).some(row=>row.slice(1).some(cell=>cell.length>14));
+  if(long)fig.classList.add('stack');
+  table.forEach((row,r)=>{
+    const tr=document.createElement('tr');
+    row.forEach((cell,k)=>{
+      const c=document.createElement(r?'td':'th');c.textContent=cell;
+      if(r){c.dataset.label=table[0][k];if(k&&cell.length<=14)c.className='short'}
+      tr.append(c);
+    });
+    (r?(t.tBodies[0]||t.createTBody()):t.createTHead()).append(tr);
+  });
+  wrap.append(t);fig.append(wrap);
+  if(note){const cap=document.createElement('figcaption');cap.textContent=note;fig.append(cap)}
+  return fig;
+}
+function relatedNotes(list){
+  const box=document.createElement('div');
+  box.className='related-notes';
+  box.innerHTML='<h3>相关笔记</h3>';
+  for(const [id,why] of list){
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.innerHTML='<strong></strong><span></span>'+arrow;
+    $('strong',btn).textContent=byId(id).title;
+    $('span',btn).textContent=why;
+    btn.onclick=()=>openPanel(id);
+    box.append(btn);
+  }
+  return box;
 }
 
 function renderArticle(item){
@@ -732,6 +789,7 @@ function renderArticle(item){
     body.classList.add('with-concept');
     const overview=item.concept?conceptFigure(item.concept):studyGraphic('rsi');
     body.append(overview);
+    if(item.verdict)body.append(verdictBox(item.verdict));
     const jump=document.createElement('button');
     jump.className='concept-jump';
     jump.innerHTML='<svg aria-hidden="true"><use href="#arrow"/></svg>'+(item.concept?.kind||'总体架构');
@@ -745,15 +803,18 @@ function renderArticle(item){
     jump.onclick=()=>{contentsVisible(false);section.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})};
     toc.append(jump);
     const h=document.createElement('h3');h.textContent=title;section.append(h);
-    for(const para of paras){const p=document.createElement('p');p.textContent=para;section.append(p)}
+    for(const para of paras){
+      if(typeof para==='string'){const p=document.createElement('p');p.textContent=para;section.append(p)}
+      else section.append(dataTable(para));
+    }
     body.append(section);
     const exercise=noteExercises[item.id];
     if(exercise&&idx===exercise[0])section.insertBefore(exercise[2](),section.querySelectorAll('p')[exercise[1]]||null);
     if(item.id==='dreaming'&&idx===5)section.insertBefore(scheduleExample(),section.querySelectorAll('p')[2]);
     if(item.id==='improver'){
-      if(idx===0)section.insertBefore(rsiBallot(),section.querySelectorAll('p')[1]);
-      if(idx===2)section.insertBefore(reconciliationReplay(),section.querySelectorAll('p')[3]);
-      if(idx===5)section.insertBefore(reviewChart(),section.querySelectorAll('p')[2]);
+      if(idx===1)section.insertBefore(rsiBallot(),section.querySelectorAll('p')[1]);
+      if(idx===2)section.insertBefore(reconciliationReplay(),section.querySelectorAll('p')[2]);
+      if(idx===3)section.insertBefore(reviewChart(),section.querySelectorAll('p')[1]);
     }
     if(caseExamples[item.id]&&idx===0)body.append(exampleTable(item.id));
     if(isCase&&item.figureAfter===idx)body.append(studyGraphic(item.diagram||item.id));
@@ -761,11 +822,12 @@ function renderArticle(item){
     if(item.id==='diagnosis' && idx===4)body.append(studyGraphic('knowledge'));
     if(!isCase) for(const fig of item.figures.filter(f=>f.after===idx))body.append(figureElement(item,fig));
   }
+  if(item.related)body.append(relatedNotes(item.related));
   if(item.refs?.length)renderSources(body,item.refs,isCase?'方法参考':'原文与资料');
   const links=document.createElement('div');links.className='next-entries';
   if(group)caseFooter(links,item,group);
   else{
-    const pool=activeTopic!=='全部'&&activeTopic===item.tag?notes.filter(el=>el.tag===item.tag):notes;
+    const current=topicNotes(activeTopic),pool=current.includes(item)?current:notes;
     links.append(readMore('下一篇碎碎念',pool[(pool.indexOf(item)+1)%pool.length].id));
   }
   body.append(links);revealPage();

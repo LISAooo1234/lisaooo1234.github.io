@@ -1328,3 +1328,45 @@ dialog::backdrop{backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filt
  .reading.with-concept .reader-meta a{flex:none;font-size:11px;gap:3px}
  .reading.with-concept .note-meta{letter-spacing:0;font-size:12px}
 }
+/* Verdict, comparison tables and related notes inside a reading note */
+.reading .verdict{margin:30px 0 40px;padding:22px 26px 20px;background:var(--surface);border-radius:16px;font-size:16px;line-height:1.85}
+.verdict strong{display:block;font-size:13px;letter-spacing:.12em;font-weight:600;color:var(--muted)}
+.verdict ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:verdict}
+.verdict li{counter-increment:verdict;position:relative;padding-left:28px;color:var(--ink);text-wrap:pretty}
+.verdict li+li{margin-top:9px}
+.verdict li:before{content:counter(verdict);position:absolute;left:0;top:.34em;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:600}
+.reading .data-table{margin:22px 0 26px}
+.data-table>div{overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+.data-table table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6;font-variant-numeric:tabular-nums}
+.data-table th,.data-table td{padding:10px 14px;text-align:left;vertical-align:top}
+.data-table th{background:var(--surface);font-weight:560;color:var(--secondary);font-size:13px;white-space:nowrap}
+.data-table td{border-top:1px solid var(--line)}
+.data-table td:first-child{color:var(--secondary)}
+.data-table td.short{white-space:nowrap}
+.data-table th{white-space:normal}
+.reading .data-table figcaption{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.7}
+.related-notes{border-top:1px solid var(--line);padding:26px 0 6px;margin-top:44px}
+.reading .related-notes h3{font-size:16px;margin-bottom:6px}
+.related-notes button{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;width:100%;text-align:left;padding:12px 0;font-size:15px;line-height:1.6;position:relative;padding-right:30px}
+.related-notes button+button{border-top:1px solid var(--line)}
+.related-notes strong{font-weight:560}
+.related-notes span{color:var(--muted);font-size:14px}
+.related-notes svg{position:absolute;right:2px;top:16px;width:17px;height:17px;transition:transform .25s}
+.related-notes button:hover{color:var(--accent)}
+.related-notes button:hover svg{transform:translateX(3px)}
+.library-more{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:520;padding:12px 24px;border:1px solid var(--line);border-radius:40px;transition:border-color .25s,color .25s}
+.library-more svg{width:17px;height:17px}
+.library-more:hover{color:var(--accent);border-color:var(--accent)}
+@media(max-width:600px){
+ .reading .verdict{padding:18px 18px 16px;margin:24px 0 30px;font-size:15px}
+ .data-table table{font-size:13.5px}
+ .data-table th,.data-table td{padding:9px 11px}
+ .data-table.stack>div{border:0;border-radius:0;overflow:visible}
+ .data-table.stack thead{display:none}
+ .data-table.stack tr{display:block;border:1px solid var(--line);border-radius:12px;padding:6px 0;margin-bottom:9px}
+ .data-table.stack td{display:grid;grid-template-columns:5.6em 1fr;gap:10px;border:0;padding:5px 13px;white-space:normal}
+ .data-table.stack td:before{content:attr(data-label);color:var(--muted);font-size:12px;line-height:1.9}
+ .data-table.stack td:first-child{grid-template-columns:1fr;font-weight:560;color:var(--ink)}
+ .data-table.stack td:first-child:before{display:none}
+ .library-more{justify-self:stretch;justify-content:center}
+}
