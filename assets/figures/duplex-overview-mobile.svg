@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 680" width="880" height="1360" role="img" aria-labelledby="title desc">
+<title id="title">GPT-Live 的两层：说话与干活</title><desc id="desc">用户与 GPT-Live 之间是同时进行的双向音频。GPT-Live 发出委托事件，应用的 Harness 根据转写和任务状态组装请求，调用后端模型和工具，再把结果用三种追加事件送回：念出来的、只供参考的、改变当前行为的。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="680" fill="#f5f5f7"/>
+<text x="20" y="30" fill="#525761" font-size="15" font-weight="600" text-anchor="start">对话层 · 持续进行</text>
+<rect x="20" y="44" width="170" height="104" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="35" y="80.0" fill="#1d1d1f" font-size="18" font-weight="620" text-anchor="start">用户</text>
+<text x="35" y="107.4" fill="#525761" font-size="14" font-weight="430" text-anchor="start">随时打断</text>
+<text x="35" y="128.4" fill="#525761" font-size="14" font-weight="430" text-anchor="start">或改需求</text>
+<rect x="250" y="44" width="170" height="104" rx="12" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="265" y="80.0" fill="#fff" font-size="18" font-weight="620" text-anchor="start">GPT-Live</text>
+<text x="265" y="107.4" fill="#d5e4f8" font-size="14" font-weight="430" text-anchor="start">边听边说</text>
+<text x="265" y="128.4" fill="#d5e4f8" font-size="14" font-weight="430" text-anchor="start">决定何时委托</text>
+<path d="M192 82H247" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M248 112H193" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="220" y="70" fill="#525761" font-size="13" font-weight="500" text-anchor="middle">音频</text>
+<text x="220" y="134" fill="#06c" font-size="13" font-weight="520" text-anchor="middle">同时</text>
+<path d="M335 150V190" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="345" y="176" fill="#525761" font-size="13" font-weight="500" text-anchor="start">委托事件</text>
+<path d="M20 202L420 202" stroke="#c8ccd3" stroke-width="1.3" fill="none" stroke-dasharray="5 6"/>
+<text x="20" y="228" fill="#525761" font-size="15" font-weight="600" text-anchor="start">任务层 · 在后台跑</text>
+<rect x="20" y="242" width="400" height="110" rx="12" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="35" y="281.0" fill="#06c" font-size="18" font-weight="620" text-anchor="start">应用 Harness</text>
+<text x="35" y="308.4" fill="#525761" font-size="14" font-weight="430" text-anchor="start">用转写拼出任务，检查权限和确认</text>
+<text x="35" y="329.4" fill="#525761" font-size="14" font-weight="430" text-anchor="start">保存任务状态与修订号</text>
+<path d="M220 354V378" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="20" y="382" width="400" height="76" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="35" y="414.5" fill="#1d1d1f" font-size="18" font-weight="620" text-anchor="start">后端 agent</text>
+<text x="35" y="441.9" fill="#525761" font-size="14" font-weight="430" text-anchor="start">模型、工具、业务规则</text>
+<path d="M220 460V474" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="20" y="478" width="400" height="96" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="35" y="510.7" fill="#1d1d1f" font-size="18" font-weight="620" text-anchor="start">三种回写 GPT-Live</text>
+<text x="35" y="537.4" fill="#525761" font-size="13.5" font-weight="430" text-anchor="start">commentary 念出来 · thinking 只参考</text>
+<text x="35" y="557.7" fill="#525761" font-size="13.5" font-weight="430" text-anchor="start">instructions 改变当前行为</text>
+<rect x="20" y="592" width="400" height="72" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="36" y="620" fill="#1d1d1f" font-size="15" font-weight="610" text-anchor="start">打断说话 ≠ 取消任务</text>
+<text x="36" y="648" fill="#1d1d1f" font-size="15" font-weight="610" text-anchor="start">后端完成 ≠ 用户听到</text>
+</svg>

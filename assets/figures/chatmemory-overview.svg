@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-labelledby="title desc">
+<title id="title">ChatGPT 记忆的三代</title><desc id="desc">三代 ChatGPT 记忆。2024 年 saved memories 只在对话中写入。2025 年加入 dreaming 第一版，后台从聊天历史补充记忆。2026 年 Dreaming V3 成为独立的记忆系统，后台定期读取多段对话、重新整理记忆状态。底部是三项评测的变化。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="700" fill="#f5f5f7"/>
+<text x="40" y="54" fill="#525761" font-size="22" font-weight="640" text-anchor="start">2024</text>
+<rect x="40" y="72" width="288" height="196" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="134.1" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">Saved memories</text>
+<text x="64" y="171.6" fill="#525761" font-size="19" font-weight="430" text-anchor="start">只在对话中写入</text>
+<text x="64" y="200.1" fill="#525761" font-size="19" font-weight="430" text-anchor="start">靠明确提示触发</text>
+<text x="64" y="228.6" fill="#525761" font-size="19" font-weight="430" text-anchor="start">写完无人回头改</text>
+<path d="M330 170H353" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="356" y="54" fill="#525761" font-size="22" font-weight="640" text-anchor="start">2025</text>
+<rect x="356" y="72" width="288" height="196" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="380" y="134.1" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">加入 Dreaming V0</text>
+<text x="380" y="171.6" fill="#525761" font-size="19" font-weight="430" text-anchor="start">后台读聊天历史</text>
+<text x="380" y="200.1" fill="#525761" font-size="19" font-weight="430" text-anchor="start">补充对话中的上下文</text>
+<text x="380" y="228.6" fill="#525761" font-size="19" font-weight="430" text-anchor="start">仍要配合 saved</text>
+<path d="M646 170H669" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="672" y="54" fill="#06c" font-size="22" font-weight="640" text-anchor="start">2026</text>
+<rect x="672" y="72" width="288" height="196" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="696" y="134.1" fill="#06c" font-size="25" font-weight="620" text-anchor="start">Dreaming V3</text>
+<text x="696" y="171.6" fill="#525761" font-size="19" font-weight="430" text-anchor="start">后台定期重新整理</text>
+<text x="696" y="200.1" fill="#525761" font-size="19" font-weight="430" text-anchor="start">单独承担记忆系统</text>
+<text x="696" y="228.6" fill="#525761" font-size="19" font-weight="430" text-anchor="start">免费用户算力降 5 倍</text>
+<text x="40" y="326" fill="#525761" font-size="19" font-weight="600" text-anchor="start">三项评测（OpenAI 公布）</text>
+<rect x="40" y="356" width="920" height="82" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="405" fill="#1d1d1f" font-size="20" font-weight="610" text-anchor="start">携带上下文</text>
+<rect x="300" y="386" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="300" y="386" width="62.2" height="14" rx="7" fill="#8b99ab"/>
+<text x="458" y="400" fill="#525761" font-size="17" font-weight="600" text-anchor="start">41.5%</text>
+<rect x="520" y="386" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="520" y="386" width="101.8" height="14" rx="7" fill="#8b99ab"/>
+<text x="678" y="400" fill="#525761" font-size="17" font-weight="600" text-anchor="start">67.9%</text>
+<rect x="740" y="386" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="740" y="386" width="124.2" height="14" rx="7" fill="#06c"/>
+<text x="898" y="400" fill="#06c" font-size="17" font-weight="600" text-anchor="start">82.8%</text>
+<rect x="40" y="454" width="920" height="82" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="503" fill="#1d1d1f" font-size="20" font-weight="610" text-anchor="start">遵循偏好</text>
+<rect x="300" y="484" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="300" y="484" width="47.1" height="14" rx="7" fill="#8b99ab"/>
+<text x="458" y="498" fill="#525761" font-size="17" font-weight="600" text-anchor="start">31.4%</text>
+<rect x="520" y="484" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="520" y="484" width="83.0" height="14" rx="7" fill="#8b99ab"/>
+<text x="678" y="498" fill="#525761" font-size="17" font-weight="600" text-anchor="start">55.3%</text>
+<rect x="740" y="484" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="740" y="484" width="107.0" height="14" rx="7" fill="#06c"/>
+<text x="898" y="498" fill="#06c" font-size="17" font-weight="600" text-anchor="start">71.3%</text>
+<rect x="40" y="552" width="920" height="82" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="601" fill="#1d1d1f" font-size="20" font-weight="610" text-anchor="start">随时间保持最新</text>
+<rect x="300" y="582" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="300" y="582" width="14.1" height="14" rx="7" fill="#8b99ab"/>
+<text x="458" y="596" fill="#525761" font-size="17" font-weight="600" text-anchor="start">9.4%</text>
+<rect x="520" y="582" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="520" y="582" width="78.3" height="14" rx="7" fill="#8b99ab"/>
+<text x="678" y="596" fill="#525761" font-size="17" font-weight="600" text-anchor="start">52.2%</text>
+<rect x="740" y="582" width="150" height="14" rx="7" fill="#e6e9ee"/>
+<rect x="740" y="582" width="112.7" height="14" rx="7" fill="#06c"/>
+<text x="898" y="596" fill="#06c" font-size="17" font-weight="600" text-anchor="start">75.1%</text>
+<text x="40" y="676" fill="#525761" font-size="16" font-weight="430" text-anchor="start">评测对象为 Plus 与 Pro 用户的记忆系统，三根条依次对应 2024、2025、2026。</text>
+</svg>

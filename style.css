@@ -1370,3 +1370,9 @@ dialog::backdrop{backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filt
  .data-table.stack td:first-child:before{display:none}
  .library-more{justify-self:stretch;justify-content:center}
 }
+/* Internship Q&A: multi-paragraph answers with a link to the matching topic */
+.response .answer{animation:fade .45s;min-width:0}
+.response .answer p+p{margin-top:10px}
+.response .answer-topic{margin-top:12px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.response .answer-topic svg{width:14px;height:14px}
+@media(max-width:600px){.response .answer-topic{font-size:14px}}

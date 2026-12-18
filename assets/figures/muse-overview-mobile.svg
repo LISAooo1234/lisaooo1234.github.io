@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 720" width="880" height="1440" role="img" aria-labelledby="title desc">
+<title id="title">Muse 的两个隔离安全域</title><desc id="desc">一台云端虚拟机分成两个安全域。左侧运行单元里是 agent harness、工作区和工具，处理不可信数据。右侧安全服务包括安全分类器、凭据服务、特权分离的连接器 worker 和 Sentinel。agent 只能提出动作，Sentinel 根据用户策略决定允许、拒绝或询问用户，审批弹窗直接发到客户端。所有网络出口经过 Sentinel，真实凭据在出口处替换替身令牌。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="720" fill="#f5f5f7"/>
+<text x="20" y="30" fill="#525761" font-size="15" font-weight="600" text-anchor="start">每个用户一台云端虚拟机</text>
+<rect x="20" y="44" width="400" height="216" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="36" y="74" fill="#1d1d1f" font-size="15.5" font-weight="620" text-anchor="start">运行单元 · 处理不可信内容</text>
+<rect x="36" y="88" width="368" height="62" rx="12" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="51" y="125.1" fill="#06c" font-size="17" font-weight="620" text-anchor="start">Agent Harness</text>
+<text x="36" y="180" fill="#525761" font-size="14" font-weight="430" text-anchor="start">工作区、工具、浏览器子 agent</text>
+<text x="36" y="208" fill="#06c" font-size="14" font-weight="600" text-anchor="start">只拿得到替身令牌</text>
+<text x="36" y="236" fill="#525761" font-size="14" font-weight="430" text-anchor="start">读过用户数据的进程被标记</text>
+<path d="M150 262V292" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="162" y="284" fill="#525761" font-size="13" font-weight="500" text-anchor="start">提出动作</text>
+<path d="M290 292V262" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="302" y="284" fill="#06c" font-size="13" font-weight="520" text-anchor="start">允许 / 拒绝</text>
+<rect x="20" y="296" width="400" height="236" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="36" y="326" fill="#1d1d1f" font-size="15.5" font-weight="620" text-anchor="start">安全服务 · agent 改不了</text>
+<rect x="36" y="340" width="368" height="62" rx="12" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="51" y="376.8" fill="#fff" font-size="16" font-weight="620" text-anchor="start">Sentinel · 唯一权限机构</text>
+<text x="36" y="434" fill="#525761" font-size="14" font-weight="430" text-anchor="start">凭据服务：存真令牌，签发替身</text>
+<text x="36" y="464" fill="#525761" font-size="14" font-weight="430" text-anchor="start">连接器 worker：特权分离</text>
+<text x="36" y="494" fill="#525761" font-size="14" font-weight="430" text-anchor="start">安全分类器：检查模型输入输出</text>
+<path d="M220 534V556" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="20" y="560" width="190" height="100" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="35" y="604.6" fill="#1d1d1f" font-size="16" font-weight="620" text-anchor="start">客户端审批</text>
+<text x="35" y="630.3" fill="#525761" font-size="13.5" font-weight="430" text-anchor="start">不经过对话</text>
+<rect x="230" y="560" width="190" height="100" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="245" y="604.6" fill="#1d1d1f" font-size="16" font-weight="620" text-anchor="start">外部服务</text>
+<text x="245" y="630.3" fill="#525761" font-size="13.5" font-weight="430" text-anchor="start">出口才换真令牌</text>
+<text x="20" y="694" fill="#525761" font-size="14" font-weight="500" text-anchor="start">授权可以是一次、任务级、限时或永久</text>
+</svg>

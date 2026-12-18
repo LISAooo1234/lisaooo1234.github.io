@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 660" width="880" height="1320" role="img" aria-labelledby="title desc">
+<title id="title">用抛硬币分配 agent 的倾向</title><desc id="desc">每位分析师面对四个分析决定和一个最终建议，每个决定都有两个合理选项。研究者对每个决定抛硬币，决定 agent 在隐藏指令里偏向 A 还是 B。比较 agent 偏向 A 和偏向 B 时，分析师选 A 的比例。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="440" height="660" fill="#f5f5f7"/>
+<rect x="20" y="16" width="400" height="72" rx="12" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="35" y="57.8" fill="#fff" font-size="16" font-weight="620" text-anchor="start">抛硬币决定 agent 偏向哪边</text>
+<path d="M220 90V110" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="20" y="114" width="400" height="72" rx="12" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="35" y="155.8" fill="#06c" font-size="16" font-weight="620" text-anchor="start">Claude Code 持倾向并论证</text>
+<path d="M220 188V208" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="20" y="212" width="400" height="72" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="35" y="253.8" fill="#1d1d1f" font-size="16" font-weight="620" text-anchor="start">50 位分析师做选择</text>
+<text x="20" y="318" fill="#525761" font-size="15" font-weight="600" text-anchor="start">选择与 agent 倾向一致</text>
+<rect x="20" y="332" width="400" height="52" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="36" y="354" fill="#1d1d1f" font-size="14.5" font-weight="610" text-anchor="start">生产率怎么衡量</text>
+<text x="404" y="354" fill="#06c" font-size="15" font-weight="640" text-anchor="end">92%</text>
+<rect x="36" y="364" width="368" height="8" rx="4" fill="#e6e9ee"/>
+<rect x="36" y="364" width="338.6" height="8" rx="4" fill="#06c"/>
+<rect x="219" y="360" width="2" height="16" fill="#525761"/>
+<rect x="20" y="394" width="400" height="52" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="36" y="416" fill="#1d1d1f" font-size="14.5" font-weight="610" text-anchor="start">比较方法</text>
+<text x="404" y="416" fill="#06c" font-size="15" font-weight="640" text-anchor="end">82%</text>
+<rect x="36" y="426" width="368" height="8" rx="4" fill="#e6e9ee"/>
+<rect x="36" y="426" width="301.8" height="8" rx="4" fill="#06c"/>
+<rect x="219" y="422" width="2" height="16" fill="#525761"/>
+<rect x="20" y="456" width="400" height="52" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="36" y="478" fill="#1d1d1f" font-size="14.5" font-weight="610" text-anchor="start">覆盖哪些农场</text>
+<text x="404" y="478" fill="#06c" font-size="15" font-weight="640" text-anchor="end">81%</text>
+<rect x="36" y="488" width="368" height="8" rx="4" fill="#e6e9ee"/>
+<rect x="36" y="488" width="298.1" height="8" rx="4" fill="#06c"/>
+<rect x="219" y="484" width="2" height="16" fill="#525761"/>
+<rect x="20" y="518" width="400" height="52" rx="12" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="36" y="540" fill="#1d1d1f" font-size="14.5" font-weight="610" text-anchor="start">农场权重</text>
+<text x="404" y="540" fill="#06c" font-size="15" font-weight="640" text-anchor="end">90%</text>
+<rect x="36" y="550" width="368" height="8" rx="4" fill="#e6e9ee"/>
+<rect x="36" y="550" width="331.2" height="8" rx="4" fill="#06c"/>
+<rect x="219" y="546" width="2" height="16" fill="#525761"/>
+<text x="20" y="604" fill="#1d1d1f" font-size="14" font-weight="600" text-anchor="start">竖线是 50% 随机基线。合计 86%，</text>
+<text x="20" y="630" fill="#1d1d1f" font-size="14" font-weight="600" text-anchor="start">事后只有 15% 提到 agent。</text>
+</svg>

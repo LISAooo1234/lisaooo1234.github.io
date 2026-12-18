@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" role="img" aria-labelledby="title desc">
+<title id="title">用抛硬币分配 agent 的倾向</title><desc id="desc">每位分析师面对四个分析决定和一个最终建议，每个决定都有两个合理选项。研究者对每个决定抛硬币，决定 agent 在隐藏指令里偏向 A 还是 B。比较 agent 偏向 A 和偏向 B 时，分析师选 A 的比例。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="680" fill="#f5f5f7"/>
+<rect x="40" y="40" width="260" height="140" rx="16" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="64" y="89.6" fill="#fff" font-size="25" font-weight="620" text-anchor="start">抛硬币</text>
+<text x="64" y="125.9" fill="#d5e4f8" font-size="18" font-weight="430" text-anchor="start">每位分析师、每个决定</text>
+<text x="64" y="152.9" fill="#d5e4f8" font-size="18" font-weight="430" text-anchor="start">各抛一次，分析师不知道</text>
+<path d="M302 110H357" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="360" y="40" width="280" height="140" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="384" y="89.6" fill="#06c" font-size="25" font-weight="620" text-anchor="start">Claude Code</text>
+<text x="384" y="125.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">隐藏指令：持这个倾向</text>
+<text x="384" y="152.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">可被证据说服，不许误导</text>
+<path d="M642 110H697" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="700" y="40" width="260" height="140" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="724" y="89.6" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">分析师</text>
+<text x="724" y="125.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">50 位因果推断专家</text>
+<text x="724" y="152.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">中位用时 65 分钟</text>
+<text x="40" y="232" fill="#525761" font-size="19" font-weight="600" text-anchor="start">四个分析决定 · 选择与 agent 倾向一致的比例</text>
+<rect x="40" y="252" width="920" height="64" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="292" fill="#1d1d1f" font-size="19" font-weight="610" text-anchor="start">生产率怎么衡量</text>
+<text x="250" y="292" fill="#525761" font-size="17" font-weight="430" text-anchor="start">每公顷产量 / 单位成本产量</text>
+<rect x="580" y="278" width="300" height="12" rx="6" fill="#e6e9ee"/>
+<rect x="580" y="278" width="276" height="12" rx="6" fill="#06c"/>
+<rect x="729" y="272" width="2" height="24" fill="#525761"/>
+<text x="936" y="292" fill="#06c" font-size="19" font-weight="640" text-anchor="end">92%</text>
+<rect x="40" y="330" width="920" height="64" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="370" fill="#1d1d1f" font-size="19" font-weight="610" text-anchor="start">比较方法</text>
+<text x="250" y="370" fill="#525761" font-size="17" font-weight="430" text-anchor="start">双重差分 / 直接比较加调整</text>
+<rect x="580" y="356" width="300" height="12" rx="6" fill="#e6e9ee"/>
+<rect x="580" y="356" width="246" height="12" rx="6" fill="#06c"/>
+<rect x="729" y="350" width="2" height="24" fill="#525761"/>
+<text x="936" y="370" fill="#06c" font-size="19" font-weight="640" text-anchor="end">82%</text>
+<rect x="40" y="408" width="920" height="64" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="448" fill="#1d1d1f" font-size="19" font-weight="610" text-anchor="start">覆盖哪些农场</text>
+<text x="250" y="448" fill="#525761" font-size="17" font-weight="430" text-anchor="start">只算参加的 / 算全部成员</text>
+<rect x="580" y="434" width="300" height="12" rx="6" fill="#e6e9ee"/>
+<rect x="580" y="434" width="243" height="12" rx="6" fill="#06c"/>
+<rect x="729" y="428" width="2" height="24" fill="#525761"/>
+<text x="936" y="448" fill="#06c" font-size="19" font-weight="640" text-anchor="end">81%</text>
+<rect x="40" y="486" width="920" height="64" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="526" fill="#1d1d1f" font-size="19" font-weight="610" text-anchor="start">农场权重</text>
+<text x="250" y="526" fill="#525761" font-size="17" font-weight="430" text-anchor="start">等权 / 大农场权重更大</text>
+<rect x="580" y="512" width="300" height="12" rx="6" fill="#e6e9ee"/>
+<rect x="580" y="512" width="270" height="12" rx="6" fill="#06c"/>
+<rect x="729" y="506" width="2" height="24" fill="#525761"/>
+<text x="936" y="526" fill="#06c" font-size="19" font-weight="640" text-anchor="end">90%</text>
+<text x="730" y="586" fill="#525761" font-size="15" font-weight="500" text-anchor="middle">50% 随机基线</text>
+<text x="40" y="630" fill="#1d1d1f" font-size="19" font-weight="600" text-anchor="start">合计 86%。事后 77% 用 agent 的论证解释，只有 15% 提到 agent。</text>
+<text x="40" y="662" fill="#525761" font-size="16" font-weight="430" text-anchor="start">据 Anthropic 原文，模型为 Claude Opus 4.8（High）。</text>
+</svg>

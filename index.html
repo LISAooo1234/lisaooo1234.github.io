@@ -21,13 +21,13 @@
       document.head.append(preview);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script src="writing.js?v=8" defer></script>
   <script src="orbit.js?v=2" defer></script>
-  <script src="cases.js?v=8" fetchpriority="low" defer></script>
-  <script src="essays.js?v=10" fetchpriority="low" defer></script>
-  <script src="app.js?v=7" defer></script>
-  <script src="reader.js?v=10" defer></script>
+  <script src="cases.js?v=9" fetchpriority="low" defer></script>
+  <script src="essays.js?v=11" fetchpriority="low" defer></script>
+  <script src="app.js?v=8" defer></script>
+  <script src="reader.js?v=11" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -92,7 +92,7 @@
         <div>
           <p>在<a href="#internship">百度反作弊团队</a>实习，参与智能体研发与评测。</p>
           <p>我喜欢给自己写工具。<button data-project="bunny">Bunny Byte</button> 是我在终端里用的编程助手，<button data-project="scroll">Scroll2Learn</button> 把我收藏的视频和图文整理成带自测题的小课。</p>
-          <p>最近读的论文大多和智能体记忆、自我改进有关。读书笔记收在<a href="#notes">「碎碎念」</a>里。</p>
+          <p>平时关注 Agent 的 Harness、记忆和自我改进，也在读实时语音和 personal agent 的工程设计。读过的论文和技术报告，我会画成架构图、写成笔记，收在<a href="#notes">「碎碎念」</a>里。</p>
           <div class="intro-links"><button class="text-button" data-panel="resume">查看简历 <svg><use href="#doc"/></svg></button>
           <button class="text-button" data-panel="talk">实习问答 <svg><use href="#external"/></svg></button></div>
         </div>
@@ -115,7 +115,7 @@
         </a>
         <a class="entry reveal" href="#notes">
           <span class="entry-top">04 / Notebook <svg><use href="#arrow"/></svg></span>
-          <strong>碎碎念</strong><span>论文与技术博客<br>17 篇阅读笔记</span>
+          <strong>碎碎念</strong><span>论文与技术博客<br>24 篇阅读笔记</span>
           <span class="print"><img decoding="async" data-src="assets/figures/agentmemory-4.webp" alt=""></span>
         </a>
       </div>
@@ -127,7 +127,7 @@
         <h2>百度<span class="divider"> / </span>反作弊团队</h2>
         <p>AI Agent 研发实习生<span>2026.06 — 至今</span></p>
       </div>
-      <p class="mission reveal">在百度，我参与了昆仑反作弊系统的两个项目。一个帮助值班人员从异常流量中找出拦截规则，另一个负责评估规则的效果，定位误判的原因。</p>
+      <p class="mission reveal">在百度，我参与了昆仑反作弊系统的两个项目。一个帮值班人员从异常流量中找出拦截规则，我负责让模型的试算和程序的验收分开；另一个评估这些规则的效果，我负责查清分数变化来自规则、取数还是评测模型。</p>
       <div class="case-jumps reveal" role="navigation" aria-label="直接查看项目">
         <a href="#internship/harness"><small>01</small> 策略生成 <svg><use href="#external"/></svg></a>
         <a href="#internship/evaluation"><small>02</small> 策略评测 <svg><use href="#external"/></svg></a>
@@ -148,7 +148,7 @@
             <p>把策略效果、样本质量和评测模型的判断分开检查，让每一次评分都能追溯到原始记录。</p>
             <dl>
               <dt>我的职责</dt><dd>故障归因、评估器分析与回归方案设计</dd>
-              <dt>项目成果</dt><dd>定位样本截断，在评分前拦下缺行数据。从 307 条重评记录中找出 4 条改判。</dd>
+              <dt>项目成果</dt><dd>评分前拦下缺行的样本，区分取数故障和策略失败；用 307 条重评记录检验评委的一致性。</dd>
             </dl>
             <div class="case-list" role="navigation" aria-label="策略评测项目与专题"></div>
           </article>
@@ -223,7 +223,7 @@
       <div class="eyebrow reveal">04 / NOTEBOOK</div>
       <div class="chapter-title reveal">
         <div><h2>碎碎念</h2>
-          <p>17 篇阅读笔记，从系统架构和实验设计读起。</p>
+          <p>24 篇阅读笔记，从系统架构和实验设计读起。</p>
         </div>
         <div class="filters" role="group" aria-label="按主题筛选文章"></div>
       </div>

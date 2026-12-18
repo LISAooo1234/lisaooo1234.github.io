@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" width="1000" height="760" role="img" aria-labelledby="title desc">
+<title id="title">Muse 的两个隔离安全域</title><desc id="desc">一台云端虚拟机分成两个安全域。左侧运行单元里是 agent harness、工作区和工具，处理不可信数据。右侧安全服务包括安全分类器、凭据服务、特权分离的连接器 worker 和 Sentinel。agent 只能提出动作，Sentinel 根据用户策略决定允许、拒绝或询问用户，审批弹窗直接发到客户端。所有网络出口经过 Sentinel，真实凭据在出口处替换替身令牌。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="760" fill="#f5f5f7"/>
+<rect x="24" y="24" width="952" height="520" rx="16" fill="#eef0f3" stroke="#d6dae0" stroke-width="1.4"/>
+<text x="48" y="62" fill="#525761" font-size="19" font-weight="600" text-anchor="start">每个用户一台云端虚拟机</text>
+<rect x="48" y="84" width="380" height="432" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="72" y="309.0" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start"></text>
+<text x="72" y="124" fill="#1d1d1f" font-size="21" font-weight="620" text-anchor="start">运行单元 · 处理不可信内容</text>
+<rect x="72" y="148" width="332" height="92" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="96" y="187.1" fill="#06c" font-size="25" font-weight="620" text-anchor="start">Agent Harness</text>
+<text x="96" y="223.4" fill="#525761" font-size="18" font-weight="430" text-anchor="start">主 agent 与子 agent</text>
+<rect x="72" y="256" width="332" height="78" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="96" y="288.6" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">工作区与工具</text>
+<text x="96" y="323.6" fill="#525761" font-size="17" font-weight="430" text-anchor="start">文件、命令行、技能</text>
+<rect x="72" y="350" width="332" height="78" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="96" y="382.6" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">浏览器子 agent</text>
+<text x="96" y="417.6" fill="#525761" font-size="17" font-weight="430" text-anchor="start">只看无障碍树，不能跑 JS</text>
+<text x="72" y="470" fill="#06c" font-size="18" font-weight="600" text-anchor="start">只拿得到替身令牌</text>
+<text x="72" y="498" fill="#525761" font-size="17" font-weight="430" text-anchor="start">读过用户数据的进程会被标记</text>
+<rect x="572" y="84" width="380" height="432" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="596" y="309.0" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start"></text>
+<text x="596" y="124" fill="#1d1d1f" font-size="21" font-weight="620" text-anchor="start">安全服务 · agent 改不了</text>
+<rect x="596" y="148" width="332" height="92" rx="16" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="620" y="187.1" fill="#fff" font-size="25" font-weight="620" text-anchor="start">Sentinel</text>
+<text x="620" y="223.4" fill="#d5e4f8" font-size="18" font-weight="430" text-anchor="start">唯一的动作与出口权限</text>
+<rect x="596" y="256" width="332" height="74" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="620" y="286.6" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="start">凭据服务</text>
+<text x="620" y="317.1" fill="#525761" font-size="16" font-weight="430" text-anchor="start">存真令牌，签发替身</text>
+<rect x="596" y="342" width="332" height="74" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="620" y="372.6" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="start">连接器 worker</text>
+<text x="620" y="403.1" fill="#525761" font-size="16" font-weight="430" text-anchor="start">特权分离，凭据白名单</text>
+<rect x="596" y="428" width="332" height="74" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="620" y="458.6" fill="#1d1d1f" font-size="19" font-weight="620" text-anchor="start">安全分类器</text>
+<text x="620" y="489.1" fill="#525761" font-size="16" font-weight="430" text-anchor="start">检查模型的输入与输出</text>
+<path d="M406 194H593" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="500" y="182" fill="#525761" font-size="17" font-weight="500" text-anchor="middle" stroke="#f5f5f7" stroke-width="7" stroke-linejoin="round" paint-order="stroke">提出动作</text>
+<path d="M594 216H407" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<text x="500" y="240" fill="#06c" font-size="17" font-weight="520" text-anchor="middle" stroke="#f5f5f7" stroke-width="7" stroke-linejoin="round" paint-order="stroke">允许 / 拒绝</text>
+<rect x="48" y="580" width="280" height="148" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="72" y="633.6" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">客户端审批</text>
+<text x="72" y="669.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">弹窗不经过对话</text>
+<text x="72" y="696.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">答复直接回 Sentinel</text>
+<rect x="372" y="580" width="280" height="148" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="396" y="633.6" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">外部服务</text>
+<text x="396" y="669.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">真令牌在出口才替换</text>
+<text x="396" y="696.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">逐个请求检查目的地</text>
+<rect x="696" y="580" width="256" height="148" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="720" y="633.6" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">用户策略</text>
+<text x="720" y="669.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">一次、任务、限时</text>
+<text x="720" y="696.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">或永久授权</text>
+<path d="M640 518V556H190V577" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M640 556H512V577" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="352" y="550" fill="#525761" font-size="16" font-weight="500" text-anchor="middle" stroke="#f5f5f7" stroke-width="7" stroke-linejoin="round" paint-order="stroke">审批请求与网络出口</text>
+<path d="M824 577V520" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+</svg>

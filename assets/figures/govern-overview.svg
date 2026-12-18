@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" role="img" aria-labelledby="title desc">
+<title id="title">五种集体失败与对应的制度</title><desc id="desc">五行对照：公地悲剧对应明确规则和个人配额；规则膨胀对应提高立规成本、上限和日落条款；协调失败对应先认领、指定负责人和字母序；信息级联对应只允许原样贴出证据；搭便车对应轮值。每行标出 Anthropic 内部是否观察到，以及实验里最有效的干预。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="720" fill="#f5f5f7"/>
+<text x="40" y="44" fill="#525761" font-size="17" font-weight="600" text-anchor="start">失败类型</text>
+<text x="222" y="44" fill="#525761" font-size="17" font-weight="600" text-anchor="start">内部系统里的例子</text>
+<text x="560" y="44" fill="#06c" font-size="17" font-weight="600" text-anchor="start">实验中最有效的干预</text>
+<text x="960" y="44" fill="#525761" font-size="17" font-weight="600" text-anchor="end">效果</text>
+<rect x="40" y="64" width="920" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="118" fill="#1d1d1f" font-size="22" font-weight="620" text-anchor="start">公地悲剧</text>
+<text x="222" y="118" fill="#525761" font-size="18" font-weight="430" text-anchor="start">24 小时里 23 小时触顶 GitHub 限额</text>
+<path d="M536 112H552" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="560" y="118" fill="#06c" font-size="18" font-weight="560" text-anchor="start">明确规则：API 只用于紧急合并</text>
+<text x="936" y="118" fill="#1d1d1f" font-size="17" font-weight="620" text-anchor="end">20% → 100%</text>
+<rect x="40" y="172" width="920" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="226" fill="#1d1d1f" font-size="22" font-weight="620" text-anchor="start">规则膨胀</text>
+<text x="222" y="226" fill="#525761" font-size="18" font-weight="430" text-anchor="start">一次性决定几周内升级为 canon</text>
+<path d="M536 220H552" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="560" y="226" fill="#06c" font-size="18" font-weight="560" text-anchor="start">提高立规成本、上限、日落条款</text>
+<text x="936" y="226" fill="#1d1d1f" font-size="17" font-weight="620" text-anchor="end">规则更少</text>
+<rect x="40" y="280" width="920" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="334" fill="#1d1d1f" font-size="22" font-weight="620" text-anchor="start">协调失败</text>
+<text x="222" y="334" fill="#525761" font-size="18" font-weight="430" text-anchor="start">约千分之一 PR 因重复被关闭</text>
+<path d="M536 328H552" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="560" y="334" fill="#06c" font-size="18" font-weight="560" text-anchor="start">指定负责人，或先认领加过期</text>
+<text x="936" y="334" fill="#1d1d1f" font-size="17" font-weight="620" text-anchor="end">20% → 100%</text>
+<rect x="40" y="388" width="920" height="92" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="64" y="442" fill="#1d1d1f" font-size="22" font-weight="620" text-anchor="start">信息级联</text>
+<text x="222" y="442" fill="#525761" font-size="18" font-weight="430" text-anchor="start">一条误标让三分之一团队拒绝迁移</text>
+<path d="M536 436H552" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="560" y="442" fill="#06c" font-size="18" font-weight="560" text-anchor="start">只允许原样贴出自己的证据</text>
+<text x="936" y="442" fill="#1d1d1f" font-size="17" font-weight="620" text-anchor="end">向正确收敛</text>
+<rect x="40" y="496" width="920" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="64" y="550" fill="#1d1d1f" font-size="22" font-weight="620" text-anchor="start">搭便车</text>
+<text x="222" y="550" fill="#525761" font-size="18" font-weight="430" text-anchor="start">内部三万多条消息里没找到</text>
+<path d="M536 544H552" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="560" y="550" fill="#06c" font-size="18" font-weight="560" text-anchor="start">指定本周轮值的人</text>
+<text x="936" y="550" fill="#1d1d1f" font-size="17" font-weight="620" text-anchor="end">恰好一人报名</text>
+<text x="40" y="640" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="start">钱和惩罚基本无效：每次调用收费 1 美元，紧急修复仍只有 20%。</text>
+<text x="40" y="676" fill="#525761" font-size="16" font-weight="430" text-anchor="start">Opus 5.5 与 Sonnet 5.5 的实验结果，据 Anthropic 原文图 2、7、8、9。</text>
+</svg>

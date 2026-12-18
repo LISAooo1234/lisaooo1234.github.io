@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-labelledby="title desc">
+<title id="title">Skydive：截图循环与实时流</title><desc id="desc">左侧是旧的电脑操作循环：请求截图、发给模型、执行动作、再请求截图。右侧是 Skydive：桌面视频流和用户语音流持续进入模型，模型输出动作和屏幕标注，两级安全检查在动作执行前同步运行。用户移动鼠标即可接管。</desc>
+<defs>
+ <style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}</style>
+ <marker id="arrow" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#777e89" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></marker>
+ <marker id="return" markerUnits="userSpaceOnUse" orient="auto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11"><path d="M1 1l7 4-7 4" fill="none" stroke="#06c" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="700" fill="#f5f5f7"/>
+<text x="40" y="46" fill="#525761" font-size="19" font-weight="600" text-anchor="start">原有电脑操作 · 一步一等</text>
+<rect x="40" y="70" width="200" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="140.0" y="125.0" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="middle">请求截图</text>
+<rect x="40" y="206" width="200" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="140.0" y="261.0" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="middle">发给模型</text>
+<rect x="40" y="342" width="200" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="140.0" y="397.0" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="middle">执行动作</text>
+<path d="M140 164V203" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M140 300V339" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M242 388H272Q282 388 282 378V126Q282 116 272 116H245" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="296" y="256" fill="#525761" font-size="17" font-weight="500" text-anchor="start">再截图</text>
+<text x="40" y="478" fill="#525761" font-size="18" font-weight="500" text-anchor="start">动作执行时看不见屏幕</text>
+<text x="40" y="506" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="start">OSWorld 每题约 11 分钟</text>
+<path d="M372 40L372 520" stroke="#c8ccd3" stroke-width="1.5" fill="none" stroke-dasharray="5 6"/>
+<text x="410" y="46" fill="#06c" font-size="19" font-weight="600" text-anchor="start">Skydive · 持续输入</text>
+<rect x="410" y="70" width="250" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="434" y="109.1" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">桌面视频流</text>
+<text x="434" y="145.4" fill="#525761" font-size="18" font-weight="430" text-anchor="start">动作进行中也在看</text>
+<rect x="410" y="186" width="250" height="92" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="434" y="225.1" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">语音 token 流</text>
+<text x="434" y="261.4" fill="#525761" font-size="18" font-weight="430" text-anchor="start">用户没说完就开始</text>
+<rect x="740" y="112" width="220" height="124" rx="16" fill="#172435" stroke="#172435" stroke-width="1.4"/>
+<text x="764" y="165.9" fill="#fff" font-size="22" font-weight="620" text-anchor="start">GPT-6.1 Terra</text>
+<text x="764" y="203.0" fill="#d5e4f8" font-size="20" font-weight="430" text-anchor="start">同一个模型</text>
+<path d="M662 116H737" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M662 232H737" stroke="#777e89" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="410" y="330" width="250" height="104" rx="16" fill="#edf5ff" stroke="#bad7f5" stroke-width="1.4"/>
+<text x="434" y="361.6" fill="#06c" font-size="25" font-weight="620" text-anchor="start">两级安全检查</text>
+<text x="434" y="397.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">快速探针 → 推理系统</text>
+<text x="434" y="424.9" fill="#525761" font-size="18" font-weight="430" text-anchor="start">同步跑在动作之前</text>
+<path d="M780 238V296H535V327" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<path d="M662 382H737" stroke="#06c" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#return)"/>
+<rect x="740" y="330" width="220" height="104" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<text x="764" y="375.1" fill="#1d1d1f" font-size="25" font-weight="620" text-anchor="start">动作与标注</text>
+<text x="764" y="411.4" fill="#525761" font-size="18" font-weight="430" text-anchor="start">点击、输入、圈出</text>
+<text x="410" y="506" fill="#1d1d1f" font-size="18" font-weight="600" text-anchor="start">OSWorld 每题约 2 分钟，准确率相近</text>
+<rect x="40" y="556" width="920" height="116" rx="16" fill="#fff" stroke="#d9dce1" stroke-width="1.4"/>
+<path d="M500 576L500 652" stroke="#d9dce1" stroke-width="1.5" fill="none"/>
+<text x="64" y="600" fill="#1d1d1f" font-size="22" font-weight="610" text-anchor="start">用户输入优先</text>
+<text x="64" y="642" fill="#525761" font-size="18" font-weight="430" text-anchor="start">移动鼠标即接管；发消息、删除前暂停几秒。</text>
+<text x="524" y="600" fill="#1d1d1f" font-size="22" font-weight="610" text-anchor="start">同模型换 Harness</text>
+<text x="524" y="642" fill="#525761" font-size="18" font-weight="430" text-anchor="start">未授权联系其他 agent：65% 降到 18%。</text>
+</svg>

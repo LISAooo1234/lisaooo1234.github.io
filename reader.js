@@ -37,6 +37,8 @@ function pushCase(id){
 }
 function rememberPage(id) {
   if(!detail.open)initialHash=location.hash;
+  // A topic opened from a note or the Q&A panel keeps that panel as its way back.
+  if(groupFor(id)&&detail.open&&currentPage&&!groupFor(currentPage))readingTrail.push({id:currentPage,y:detail.scrollTop});
   if(groupFor(id)&&pushCase(id)){
     currentPage=id;
     return;
@@ -214,6 +216,8 @@ const figureSizes={
   'f-learn6.webp':[1660, 744],
   'f-learn8.webp':[1384, 864],
   'budget-2.webp':[1920, 1080],
+  'govern-rules.webp':[1600, 815],
+  'defer-lean.webp':[1600, 772],
   'harness-design.svg':[1110, 696],
   'judge-design.svg':[1110, 658],
   'rsi-process.svg':[1040, 719],
@@ -719,10 +723,10 @@ function conceptFigure(data){
 }
 
 // The verdict states the article's conclusion before the detailed reading.
-function verdictBox(points){
+function verdictBox(points,label='读完的判断'){
   const box=document.createElement('aside');
   box.className='verdict';
-  box.innerHTML='<strong>读完的判断</strong><ol></ol>';
+  box.innerHTML='<strong>'+label+'</strong><ol></ol>';
   for(const point of points){const li=document.createElement('li');li.textContent=point;$('ol',box).append(li)}
   return box;
 }
@@ -789,13 +793,13 @@ function renderArticle(item){
     body.classList.add('with-concept');
     const overview=item.concept?conceptFigure(item.concept):studyGraphic('rsi');
     body.append(overview);
-    if(item.verdict)body.append(verdictBox(item.verdict));
     const jump=document.createElement('button');
     jump.className='concept-jump';
     jump.innerHTML='<svg aria-hidden="true"><use href="#arrow"/></svg>'+(item.concept?.kind||'总体架构');
     jump.onclick=()=>{contentsVisible(false);detail.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})};
     toc.append(jump);
   }
+  if(item.verdict)body.append(verdictBox(item.verdict,isCase?'这篇讲了什么':'读完的判断'));
   for(const [idx,[title,...paras]] of item.sections.entries()){
     const section=document.createElement('section');
     const jump=document.createElement('button');
